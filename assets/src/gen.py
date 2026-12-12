@@ -64,12 +64,20 @@ def hero(m):
     o.append(t(70,160,"Build AI Workers",58,c['ink'],800,'start'))
     o.append(t(70,228,"from Bricks",58,c['ink'],800,'start'))
     o.append(t(70,282,"Run Anywhere, Connect to Anyone",28,c['muted'],600,'start'))
-    tag=["Build the bricks once.","Swap only the runtime.","Connect to workers, partners, people and money.","Prove it with the same golden set."]
-    for i,s in enumerate(tag): o.append(t(70,350+i*36,s,23,c['ink'],500,'start'))
+    tag=["Build the bricks once.","Swap only the runtime.","Use it in Claude, ChatGPT and any MCP client.","Connect to workers, partners, people and money.","Prove it with the same golden set."]
+    for i,s in enumerate(tag): o.append(t(70,340+i*34,s,22,c['ink'],500,'start'))
     o.append(t(70,560,"For Academy or CCDV-F Part II graduates · prepares you for PCSF-P",17,c['muted'],400,'start'))
     o.append(t(70,588,"Claude or open runtimes · one Role Contract · one golden set · KSoR knows · SSoR tracks · DSoR acts",15,c['muted'],400,'start'))
     # wall of bricks right side
-    bw,bh=160,62; x0=690; y=110
+    bw,bh=160,56; x0=690
+    # where people use the worker: AI apps, through one MCP server (messages to people are the Contact brick)
+    cl=["Claude","ChatGPT","Any MCP client"]; cw=171
+    for i,n in enumerate(cl):
+        o.append(f"<rect x='{x0+i*(cw+14)}' y='40' width='{cw}' height='44' rx='22' fill='{c['bg']}' stroke='{c['connS']}' stroke-width='2.5'/>")
+        o.append(t(x0+i*(cw+14)+cw/2,68,n,16,c['ink'],700))
+    o.append(f"<line x1='{x0-10}' y1='104' x2='{x0+3*bw+70}' y2='104' stroke='{c['connS']}' stroke-width='4' stroke-dasharray='14 8'/>")
+    o.append(t(x0+(3*bw+60)/2,126,"universal AI app: MCP, MCP Apps, Agent Skills, Skills over MCP",14,c['connS'],800))
+    y=148
     names=[["Partner","Contact","Commerce"],["Role Contract","Tools","Skills"],["KSoR","SSoR","DSoR door"],["Memory","Evals","Observability"]]
     for r,row in enumerate(names):
         off=0 if r%2==0 else 30
@@ -77,17 +85,18 @@ def hero(m):
             k='gov' if n in("KSoR","SSoR","DSoR door") else ('conn' if n in("Partner","Contact","Commerce") else 'brick')
             f,s={'brick':(c['brick'],c['brickS']),'gov':(c['gov'],c['govS']),'conn':(c['conn'],c['connS'])}[k]
             o.append(brick(x0+off+i*(bw+14),y,bw,bh,n,None,f,s,c))
-        y+=bh+22
-    yp=y+6
+        y+=bh+18
+    yp=y+16
     o.append(f"<line x1='{x0-10}' y1='{yp}' x2='{x0+3*bw+70}' y2='{yp}' stroke='{c['port']}' stroke-width='4' stroke-dasharray='14 8'/>")
     o.append(t(x0+ (3*bw+60)/2,yp-10,"runtime port",15,c['port'],800))
     y2=yp+30
-    rts=["Managed Agents","Agent SDK","Pi Durable","OpenAI Agents"]
+    rts=[("Claude","Managed Agents"),("Claude","Agent SDK"),("Pi Durable","on Cloudflare"),("OpenAI","Agents SDK")]
     rw=128
-    for i,n in enumerate(rts):
-        o.append(f"<rect x='{x0+i*(rw+10)}' y='{y2}' width='{rw}' height='50' rx='10' fill='{c['rt']}' stroke='{c['rtS']}' stroke-width='2.5'/>")
-        o.append(t(x0+i*(rw+10)+rw/2,y2+31,n,14,c['ink'],700))
-    o.append(t(x0+ (4*rw+30)/2,y2+80,"swap one, keep the rest",15,c['muted'],500))
+    for i,(n1,n2) in enumerate(rts):
+        o.append(f"<rect x='{x0+i*(rw+10)}' y='{y2}' width='{rw}' height='58' rx='10' fill='{c['rt']}' stroke='{c['rtS']}' stroke-width='2.5'/>")
+        o.append(t(x0+i*(rw+10)+rw/2,y2+25,n1,15,c['ink'],800))
+        o.append(t(x0+i*(rw+10)+rw/2,y2+45,n2,13,c['ink'],600))
+    o.append(t(x0+ (4*rw+30)/2,y2+86,"swap one, keep the rest",15,c['muted'],500))
     o.append("</svg>"); return "\n".join(o)
 import sys
 out=sys.argv[1]
