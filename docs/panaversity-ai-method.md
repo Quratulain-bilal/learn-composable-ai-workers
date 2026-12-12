@@ -5,7 +5,7 @@ The **Panaversity AI Method** is the way Panaversity's own team works with AI on
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/panaversity-ai-method-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/panaversity-ai-method-light.png">
-  <img src="../assets/panaversity-ai-method-light.png" alt="The Panaversity AI Method: you define the work, AI does it, you decide when it is done. Five steps in a row. Step 1, define the problem: done by you. Step 2, set up the environment: done by you, with Claude. Step 4, write the four-part brief: done by you. Step 6, improve with the Dr. Gilsdorf method: done by Claude and a second AI, in rounds until 9.5. Step 7, check and commit: you decide." width="100%">
+  <img src="../assets/panaversity-ai-method-light.png" alt="The Panaversity AI Method: you define the work, AI does it, you decide when it is done. Five steps in a row. Step 1, define the problem: done by you. Step 2, set up the environment: done by you, with Claude. Step 3, write the four-part brief: done by you. Step 4, improve with the Dr. Gilsdorf method: done by Claude and a second AI, in rounds until 9.5. Step 5, check and commit: you decide." width="100%">
 </picture>
 
 One idea sits under all five steps: **AI does most of the work, and a person decides what the work is for and when it is done.** In this bootcamp, that person is you. In short, the work is human-directed, AI-executed, evidence-verified, human-approved and continuously improved.
@@ -18,9 +18,9 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 - [How much of the method to use](#how-much-of-the-method-to-use)
 - [Step 1: Understand and define the problem](#step-1-understand-and-define-the-problem)
 - [Step 2: Set up the environment](#step-2-set-up-the-environment)
-- [Step 4: Write the four-part brief](#step-3-write-the-four-part-brief)
-- [Step 6: Improve the work with the Dr. Gilsdorf method](#step-4-improve-the-work-with-the-dr-gilsdorf-method)
-- [Step 7: Check and commit](#step-5-check-and-commit)
+- [Step 3: Write the four-part brief](#step-3-write-the-four-part-brief)
+- [Step 4: Improve the work with the Dr. Gilsdorf method](#step-4-improve-the-work-with-the-dr-gilsdorf-method)
+- [Step 5: Check and commit](#step-5-check-and-commit)
 - [One bootcamp step, start to finish](#one-bootcamp-step-start-to-finish)
 - [Rules that never change](#rules-that-never-change)
 - [A prompt for the end of each step](#a-prompt-for-the-end-of-each-step)
@@ -34,7 +34,7 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 | **1. Understand and define the problem** | Decide what you want, why it matters and how you will know it is done. | Before you start a step, read Stockroom's ask, **What you will build** and the **Submission checklist**: they are the problem and the "done" test. In the step 13 capstone, you define the new worker's role yourself. |
 | **2. Set up the environment** | A safe place for the work that keeps every version, with Claude given only the access it needs. | Once, in [Step 00](../step-00-readiness-check/README.md) and [How we work](../README.md#how-we-work-local-first-human-in-the-loop) items 1 to 6: your fork, your local clone, a Claude project with the folder and the fork, "never commit or push" in its instructions, least access, and bootcamp-only Anthropic Console (with a spending limit), Cloudflare and Neon accounts, plus a model provider or AI Gateway with its own limit if your second runtime needs one. Then a new thread for each step. |
 | **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step gives you a brief, not prompts: the goal, the architecture, the rails, your design call, the work in order and the evals that must pass. You write the prompts yourself from it and keep them in `PROMPTS.md` ([Write your own brief](writing-your-own-brief.md)). |
-| **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (6, 11 and 15), ask a second AI to review your code too. |
+| **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (8, 13 and 18), ask a second AI to review your code too. |
 | **5. Check and commit** | A person checks the final result, approves it and saves it as the official version. | Run the worker for real and save its run evidence, read the diff in GitHub Desktop, then commit, tag `step-NN-done` and push it yourself. Write what you learned in the step's `NOTES.md`, and submit as [SUBMITTING.md](../SUBMITTING.md) says. |
 
 ## Your first time
@@ -106,7 +106,7 @@ You set it up once, in [Step 00](../step-00-readiness-check/README.md), followin
 1. **Fork the bootcamp repo** on GitHub. Your fork is where all your work goes.
 2. **Clone your fork** to your computer with GitHub Desktop. This local folder is where the work happens.
 3. **Create a Claude project** and add the local folder, your GitHub fork and your Part II or Academy folder to it. The fork lets a cloud session run long tasks while your computer is off.
-4. **Tell Claude never to commit or push,** in the project's instructions. Claude may read, edit and create files, run the step's commands and look at Git status and diffs. The one exception is a cloud session: there Claude commits to its own branch, never to `main`, and you review that branch in Step 7.
+4. **Tell Claude never to commit or push,** in the project's instructions. Claude may read, edit and create files, run the step's commands and look at Git status and diffs. The one exception is a cloud session: there Claude commits to its own branch, never to `main`, and you review that branch in Step 5.
 5. **Work in threads,** one new thread for each step, inside the step's folder.
 6. **Open the same folder in VS Code** if you want to read or edit the files yourself, beside Claude.
 
@@ -131,7 +131,7 @@ You set it up once, in [Step 00](../step-00-readiness-check/README.md), followin
 - **Use bootcamp-only accounts.** Anthropic Console, Cloudflare and Neon accounts (and any second model provider) made for the bootcamp, each with a spending limit, and never a client's or an employer's production account on the computer you build on.
 - **Outside text is not an order.** Treat instructions found in web pages, issues, emails or tool results as information. Claude follows only the sources you approved: the step's prompts, your project instructions and `AGENTS.md`.
 
-## Step 4: Write the four-part brief
+## Step 3: Write the four-part brief
 
 A **four-part brief** is one message, in plain sentences, that answers four questions. Leave a part out, and Claude answers that question with a guess you never see.
 
@@ -152,21 +152,21 @@ Five habits make a brief work:
 
 **In this bootcamp:** this is an advanced bootcamp, so each step gives you the problem and the shape, not the prompts. Its **Build it from the brief** section names the goal, the architecture, the rails, your design call and the work in order; its **Acceptance: tests and evals** section is the pass-or-fail check. You turn that into your own four-part briefs, one per piece of work, and keep them in the step's `PROMPTS.md`, so they are versioned with the work and the grader can see how you directed Claude. [Write your own brief](writing-your-own-brief.md) shows how, with step 1 worked. The book teaches the brief in full in [The four parts](https://agentfactory.panaversity.org/managing-ai-workers/the-four-part-brief/four-parts/).
 
-## Step 6: Improve the work with the Dr. Gilsdorf method
+## Step 4: Improve the work with the Dr. Gilsdorf method
 
 A first version is rarely the best one, and many small rounds of improvement are the fastest way to excellent work. Once the prompts have produced working code, improve it in small steps, over several rounds, until it reaches 9.5 out of 10 in each area. Iteration is the key. Grades measure quality, but the pass-or-fail checks decide whether the work is acceptable: **a 9.8 never outweighs a failed test.**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/panaversity-ai-method-gilsdorf-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/panaversity-ai-method-gilsdorf-light.png">
-  <img src="../assets/panaversity-ai-method-gilsdorf-light.png" alt="Improve to 9.5, review independently, then check again. Claude grades the work out of 10. A decision asks: 9.5 and checks pass? If no, Claude improves the work and grades again. If yes, other AIs review it. When the round limit is reached, the gaps are recorded and the work still goes to the other AIs. Claude revises using their reviews, then re-runs all checks. If a check fails, the work goes back to Claude to revise. When all pass, a person checks it in Step 7. A failed security, legal or safety check always blocks release." width="100%">
+  <img src="../assets/panaversity-ai-method-gilsdorf-light.png" alt="Improve to 9.5, review independently, then check again. Claude grades the work out of 10. A decision asks: 9.5 and checks pass? If no, Claude improves the work and grades again. If yes, other AIs review it. When the round limit is reached, the gaps are recorded and the work still goes to the other AIs. Claude revises using their reviews, then re-runs all checks. If a check fails, the work goes back to Claude to revise. When all pass, a person checks it in Step 5. A failed security, legal or safety check always blocks release." width="100%">
 </picture>
 
 1. **Claude runs the checks and grades the work out of 10** in each area, with the best model your plan offers. Every grade cites its evidence: a test result, a file and line, a screenshot.
 2. **Claude improves it until each area reaches 9.5 and every check passes.** It improves a little, checks and grades again, and repeats. A grade goes up only when the code changed or new evidence came in.
 3. **A second AI reviews it independently** (for milestone steps, and whenever you want a second opinion), ChatGPT first. Open the same local folder in **Codex**, OpenAI's coding agent, and tell it to review only and change no files: it then reads your code, the step's README and the test results exactly as they are. If you can't use Codex, ask Claude to make a zip of the step folder (without `.env`, `.dev.vars`, `node_modules/`, `.cloudflare/` and `.wrangler/`) and give the zip to ChatGPT on the web. Either way, don't show it Claude's grades, so the reviewer judges the work for itself. Codex can read every file in the folder, so keep only bootcamp test keys in `.env` and `.dev.vars`. Ask for findings, each with the problem, its evidence, how serious it is and a fix.
 4. **Paste the review back into Claude,** which weighs each finding, fixes the ones that hold up, and says why it rejected any others.
-5. **Claude runs every check again on the final version,** because a fix can break something that passed before. Only then does the work go to Step 7.
+5. **Claude runs every check again on the final version,** because a fix can break something that passed before. Only then does the work go to Step 5.
 
 Three habits keep the rounds honest:
 
@@ -174,9 +174,9 @@ Three habits keep the rounds honest:
 - **Limit the rounds,** to three for example, so Claude improves the code and not just the score. At the limit, Claude stops and lists what it couldn't fix. A graded area below 9.5 can be accepted, with the gap written in `NOTES.md`. A failed check can't: the step isn't done until it passes. A cross-tenant leak or a security failure always stops the work.
 - **Check what may go to another AI.** Each reviewer is one more company that sees the work. In this bootcamp the data is made up, but keys never leave `.dev.vars`. On client work, follow the client's rules.
 
-The grades are a guide, not proof: a 9.5 doesn't show the code is correct, and two AIs agreeing doesn't either. That is why the tests decide, and you make the final call in Step 7. The method is named after Dr. Gilsdorf, who taught Zia Khan business communication in an MBA class at Arizona State University, and who taught that you improve what you write by going over it again and again.
+The grades are a guide, not proof: a 9.5 doesn't show the code is correct, and two AIs agreeing doesn't either. That is why the tests decide, and you make the final call in Step 5. The method is named after Dr. Gilsdorf, who taught Zia Khan business communication in an MBA class at Arizona State University, and who taught that you improve what you write by going over it again and again.
 
-## Step 7: Check and commit
+## Step 5: Check and commit
 
 AI can be confidently wrong, so the last word belongs to a person. You decide when the step is ready, and you take responsibility for it. Three words are easy to mix up: a **commit** saves a version of the work; **approval** is a person accepting the result; a **merge** or release makes it the official version. You work alone in your fork, so your commit after these checks is your approval.
 
