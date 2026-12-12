@@ -15,9 +15,10 @@ Coming from the Academy? Run the ledger for your venture's own worker and its ow
 - [9.6 The worker in a shared room](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/shared-room/) and [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/). Who may ask a worker for what in a team, and the rules for work it proposes on its own.
 - [27.2 Workflow patterns](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-patterns/). The evaluator pattern behind a second worker that checks the first.
 
-**Optional reading** (Anthropic describing its own practice, so read its claims as Anthropic's):
+**Optional reading** (each is its author's own view, so read the claims as theirs):
 
 - [Lessons from Anthropic on building effective human-agent teams](https://claude.com/resources/articles/building-effective-human-agent-teams) (Anthropic, June 2026). Work in public, one roster of people and agents with written roles, a north star, and trust built over time: autonomy granted in proportion to shown reliability and tracked per task type, a doer and a verifier, weekly "lessons and missteps", escalations batched, and a daily limit on agent work so people stay engaged. This step builds each of those as code you can test.
+- [Software Factories, Light and Dark](https://addyo.substack.com/p/software-factories-light-and-dark) (Addy Osmani, July 2026; one practitioner's view, not a study). Osmani argues that coding agents should get only "as much autonomy as you can cheaply and reliably verify." He contrasts a lit factory, where people still judge the important decisions and changes, with a dark factory, where code ships without anyone reading it. He writes about coding agents; this step applies the same principle to AI Workers, and your autonomy ledger records what each worker has earned from evidence on its own tasks. The article explains the reasoning; your ledger decides the autonomy.
 
 ## Why this step matters
 
