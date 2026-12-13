@@ -109,6 +109,14 @@ The class teaches three things at once:
 
 # Part 1: The bootcamp and how classes work
 
+## The big idea: outcome as a service
+
+Clients don't pay for software. They pay for work that is done, and done right. In a [short keynote](https://www.facebook.com/share/v/1FLUJtzSXp/) in December 2026, the innovation strategist Shawn Kanungo put it this way: "SaaS is dead," and "long live outcome as a service." It is one speaker's view, not proof, but it is the economic theme of *The AI Agent Factory* and of this bootcamp. The book's [outcome as a service](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book) section makes the full case.
+
+> **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
+
+In this bootcamp the client buys the outcome, not the runtime. You keep the worker's rules, records and evals in bricks you own, swap the runtime underneath, and prove with the same golden set that the outcome didn't change. Reused, tested bricks are also where the margin comes from: each new client starts from parts whose quality you have already proved.
+
 ## What this bootcamp is
 
 A bootcamp is a hands-on program in which you learn a practical skill by doing real work, step by step, instead of listening to lectures. This one is **Part II of the AI-Native Founders Academy**: Step 00, twenty building steps and an exam-preparation step, fewer than the Academy's own steps, because it doesn't build a worker. It **rebuilds the one you already have**.

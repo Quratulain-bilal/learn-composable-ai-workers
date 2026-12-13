@@ -27,6 +27,12 @@ It is the hands-on companion to [The AI Agent Factory, Second Edition](https://a
 - **Briefs, not prompts.** This is an advanced bootcamp, so after step 1 no step gives you prompts. Each step gives you a **brief**: the goal, the architecture, the rails, the evals that must pass and the evidence to commit. You write your own prompts, and keep them in `PROMPTS.md`. [Write your own brief](docs/writing-your-own-brief.md) shows how.
 - **Evals first, and in every step.** Step 2 builds the eval contract and a regression gate before any brick moves, every brick step adds its own eval suite, and step 9 tests the evaluator itself before you swap a runtime.
 
+## The big idea: outcome as a service
+
+Customers don't want to be in the software business. They want the work done. In a [short keynote](https://www.facebook.com/share/v/1FLUJtzSXp/) in December 2026, the innovation strategist Shawn Kanungo argued that they want to pay for "outcomes," and that software is going headless, used by AI agents in the background. That is one speaker's view, not proof, but *The AI Agent Factory* makes [outcome as a service](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book) its main theme. Bricks are how you deliver it across clients: the client buys the outcome, not the runtime. So you keep the worker's rules, records and evals in bricks you own, swap the runtime underneath, and prove with the same golden set that the outcome didn't change. Reused, tested bricks are also where the margin comes from: every new client and every new worker starts from parts whose quality you have already proved, so each accepted outcome costs less to deliver.
+
+> **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
+
 ## The bricks
 
 **What a brick is.** A brick is a **reusable component**: code in your repo (for example `src/records/`, `src/observability/`, `src/commerce/`) that every worker you build, on every runtime, uses as it is. What makes it a brick rather than just some code is its **studs**, the **contract** it is held to: a versioned Zod 4 schema in `src/contracts/`, a contract test, and an eval suite that must pass on every runtime adapter. Two more words keep the idea honest:
