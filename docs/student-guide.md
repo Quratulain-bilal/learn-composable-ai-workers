@@ -130,6 +130,16 @@ A bootcamp is a hands-on program in which you learn a practical skill by doing r
 - **Your own copy.** You fork the repository and commit your code to it. There is no starter or solution code. The fork becomes a portfolio piece: proof that you can move a worker between runtimes without breaking it.
 - **A book beside it.** The [shared brick guide](worker-bricks.md) explains the architecture, and each step's **Learn first** links the book lessons on [The AI Agent Factory](https://agentfactory.panaversity.org/).
 
+## How you learn: Read, Build, Defend
+
+This bootcamp is taught with the **Panaversity AI Learning Framework (PALF): Read, Build, Defend**:
+
+- **Read** the book at home, before class, for understanding.
+- **Build** the step in class and at home, in your own fork, for skill.
+- **Defend** your work, through eval suites, project defences, AI-free challenges and grading against a public rubric, for proof.
+
+That is why the classes follow the steps, not the book's chapters. The reading moves home, and class time goes to building, where the instructor helps most. Come to class having read, or you will spend it catching up instead of building. [The Panaversity AI Learning Framework](ai-learning-framework.md) explains each stage for this bootcamp.
+
 ## Your client: Stockroom
 
 **Stockroom** sells AI-native back-office services to small distributors and retailers; its customers, such as Karachi Foods and Lahore Traders, are the companies (tenants) your worker serves. Its AP desk worker sells well, and now its customers want different things from the runtime underneath: a big prospect wants Claude Managed Agents, another wants everything on its own Cloudflare account, and an auditor wants to know nothing changes when the runtime does. Each step opens with **🏬 Stockroom's ask**, the business reason for the step. Read it first.
@@ -168,7 +178,7 @@ Your work stays in your own fork. Never open a pull request to the bootcamp's re
 - **In class, you build.** You turn the step's brief into your own prompts, plan the step with Claude in your own thread, write the contract tests and eval cases, build, and check. The instructor shows how to check: read the diff, run the architecture check, act as another company, and compare a trace with the record.
 - **Peer check: try to break a classmate's bricks.** You swap seats: look for a runtime import outside `src/runtime/`, a rule that lives in a prompt, an action that skips the door, an eval that never fails, or a run for another company that works. Tell them what you found before they commit.
 - **A few practice questions together.** The instructor picks homework questions students find hard and explains the deciding clue.
-- **Every class ends with a commit.** Nobody leaves until the work done in class is checked, committed and pushed.
+- **Every class ends with a check and a commit.** Before the class ends, check, commit and push the work done in class where you can. If you need more time, agree a completion plan with your instructor.
 - **The rest is done at home:** what the class didn't finish, the run evidence, the practice questions without AI, the reflection in `NOTES.md`, and the reading for the next class.
 
 <picture>

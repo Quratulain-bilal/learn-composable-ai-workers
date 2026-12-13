@@ -102,6 +102,10 @@ The skill that lasts is teaching yourself the next tool, and runtimes change fas
 
 Claude writes most of the code, but it doesn't make your decisions. Some rules are **rails** (only the adapter imports a runtime; everything that governs lives outside it). The stack and names are **defaults** you may change with a reason. And every step has a **design call** that is yours: you write your options and your choice first and commit them, then Claude challenges it, and you decide. **[Be the architect](docs/design-calls.md)** explains how.
 
+## How you learn: Read, Build, Defend
+
+This bootcamp is taught with the **[Panaversity AI Learning Framework (PALF): Read, Build, Defend](docs/ai-learning-framework.md)**, the way the book and every Panaversity program work together. **Read** the book at home, for understanding. **Build** each step in your own fork, in a class or on your own, for skill. **Defend** your work, through eval suites, project defences, AI-free challenges and grading against a public rubric, for proof that someone else can check. Classes follow the steps, not the book's chapters: you read before class, and class time goes to building, with the instructor beside you. Competence first; the certificate follows.
+
 ## Your client: Stockroom
 
 Stockroom, the startup from Part I and Part II that sells AI-native back-office software to small distributors and retailers, is signing bigger customers. One insists its data and model calls stay on its own cloud account; another wants the cheapest model that meets the accuracy target; Stockroom itself wants a second worker (a collections desk, say) without building a second platform. You are its FDE. Each step opens with **🏬 Stockroom's ask**.
