@@ -109,7 +109,7 @@ Yours: the folders for the other bricks, whether your MCP server, your worker an
 
 **Evals**
 
-- The reference day and the three quiet days, run with the runner you already have, score as they did at Part II's `step-19-done`. Write the scores in `NOTES.md`: step 2 turns them into the baseline every later step is measured against. With a Domain Switch Fork, your venture day too.
+- The reference day and the three quiet days, run with the runner you already have, score as they did at Part II's `step-19-done`. Write the scores in `NOTES.md`: step 2 turns them into the baseline every later step is measured against.
 
 ## Practice questions
 

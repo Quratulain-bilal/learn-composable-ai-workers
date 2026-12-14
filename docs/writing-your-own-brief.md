@@ -63,8 +63,6 @@ Here are step 1's first two pieces of work, turned into prompts. Use them as a m
 Read AGENTS.md, especially Step folders. I want my ambient worker from my last completed step in my Part II fork (learn-ambient-ai-workers/step-16-run-it-anywhere-then-decide), with its MCP server, copied into step-01-take-inventory/. Follow the copy rules in AGENTS.md: skip what they list, rename every deployed resource to bricks-step-01-<part>, make a fresh .dev.vars from the example, plan a Neon branch bricks-step-01 from my last branch, and set compatibilityDate to today in UTC. List the plan first and wait for my approval. Done when the typecheck, the tests and the reference day with its quiet days (with my existing runner, from recorded answers) pass against the frozen answer key as they did before. Don't call a model live, and never commit or push. List anything you couldn't verify.
 ```
 
-(Used a Domain Switch Fork in Part II? Copy that worker instead, and run your venture day too.)
-
 **From "The work, in order", item 1.** The brief says: draft the inventory after reading `docs/worker-bricks.md` and book lessons 4.1 and 32.1; nothing is fixed yet. The architecture section says what each row holds.
 
 ```text

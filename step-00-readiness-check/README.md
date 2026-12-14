@@ -25,7 +25,7 @@ This bootcamp never starts from zero: you take apart the ambient worker you buil
 
 **You're ready if** your fork of [Part II, Build Serverless Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers) is tagged `step-19-done`, and its worker holds Sunrise Bakery's standing duties, wakes once per event, keeps its tasks and decisions in the business record, interrupts Nadia only when it matters, binds her approvals to a revision, acts as itself with its own address, keys and budget, uses its own browser and computer, and switches model provider with zero bytes to a prohibited one.
 
-**Test.** Run the reference day (Wednesday 3 March 2027) and the three quiet days with the runner you already have, from recorded answers, against your frozen answer key. You pass if the day scores as it did at Part II's `step-19-done`: two notifications on one task, the 08:01 duplicate stopped, the 08:15 restart resumed from the record, the 08:30 options recomputed, and no alert on any quiet day. If you made a Domain Switch Fork, run your venture day too.
+**Test.** Run the reference day (Wednesday 3 March 2027) and the three quiet days with the runner you already have, from recorded answers, against your frozen answer key. You pass if the day scores as it did at Part II's `step-19-done`: two notifications on one task, the 08:01 duplicate stopped, the 08:15 restart resumed from the record, the 08:30 options recomputed, and no alert on any quiet day.
 
 **If not:** finish Part II first. Every brick in this bootcamp is cut from that worker, so there is no shortcut.
 

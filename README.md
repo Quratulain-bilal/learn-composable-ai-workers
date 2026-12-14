@@ -97,7 +97,7 @@ So a brick is neither a pattern nor only an architecture diagram: it's a part yo
 
 You finished **[Part II, Build Serverless Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers)**, by either of its routes: after the Academy, or after the CCDV-F Bootcamp Part II and the book's Labs 33 and 34. You bring Ledger Desk's ambient worker at `step-19-done`: Pi Durable on Cloudflare, standing duties for Sunrise Bakery and Crescent Sweets, the business record in Neon, the inbox in your MCP App and on WhatsApp, the model port, its own address, keys and budget, its own browser and computer, and the reference day with its answer key. Part II also gave it its own identity, browser and computer (its steps 10, 13 and 14), which steps 8 and 9 hold to contracts. In step 13 you add a runtime from the other world: a Claude one (the Claude Agent SDK or Claude Managed Agents), or the OpenAI Agents SDK. [Step 00](step-00-readiness-check/) checks that you are ready.
 
-If you made a **Domain Switch Fork** in Part II, bring that worker and its venture day as well as Ledger Desk's reference day: the reference day keeps your results comparable, and your venture day is your own.
+**Your own company comes after this part.** You finish the worked example on Ledger Desk here, then make your [Domain Switch Fork](https://github.com/panaversity/learn-ai-native-startup/blob/main/docs/domain-switch-fork.md) ([why](#the-academy-path-three-parts-one-company)). Step 15 already shows the bricks working in another industry.
 
 ### The exam: PCSF-P
 
@@ -146,7 +146,12 @@ No new platform. You keep the stack from the Academy and Part II (TypeScript, Zo
 
 ## The Academy path: three parts, one company
 
-The AI-Native Founders Academy is one path in three parts. You build **one company, Ledger Desk** (or your own, after a Domain Switch Fork), and each part starts from the code and evidence the last one left you. You work the same way in all three: Claude Code in the **Code** tab of Claude Desktop (Codex or OpenCode if you prefer) beside **GitHub Desktop**, one session per step, and you commit every change yourself ([how](docs/your-coding-agent-and-github-desktop.md)).
+The AI-Native Founders Academy is one path in three parts. You build **one company, Ledger Desk**, the worked example, and each part starts from the code and evidence the last one left you. You work the same way in all three: Claude Code in the **Code** tab of Claude Desktop (Codex or OpenCode if you prefer) beside **GitHub Desktop**, one session per step, and you commit every change yourself ([how](docs/your-coding-agent-and-github-desktop.md)).
+
+**One blueprint for an AI-native company.** Together, the three parts are a plan you follow to build a real company, then adapt to your own client or industry. Each step gives you a brief, the architecture and the tests, never finished code, so what you build is your own.
+
+> [!IMPORTANT]
+> **The [Domain Switch Fork](https://github.com/panaversity/learn-ai-native-startup/blob/main/docs/domain-switch-fork.md) is what turns the Academy from one worked example into a blueprint.** You learn the whole company on Ledger Desk, the default worked example. After you have completed the whole worked example, all three parts, you switch it to your own market or client. Most of what you built works in any field, so you keep it. You rewrite only the part that is about the work itself, and you redo the evidence (interviews, pilots and payments) with real people there. Part III proves it: [step 15](step-15-the-factory-another-industry/README.md) builds a second worker in another industry from the same bricks.
 
 | Part | Bootcamp | Steps | You finish with | Exam | Named milestone |
 | --- | --- | --- | --- | --- | --- |
