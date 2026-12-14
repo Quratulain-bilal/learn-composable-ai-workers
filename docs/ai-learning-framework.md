@@ -17,33 +17,45 @@ This bootcamp is taught with the **Panaversity AI Learning Framework (PALF): Rea
 | Stage | Where it happens | What you do | What it gives you |
 | --- | --- | --- | --- |
 | **Read** | *The AI Agent Factory* and the [shared brick guide](worker-bricks.md), at home | Read the lessons each step's **Learn first** section names, then check that you understood them | **Understanding:** the ideas, the words and the reasons behind them |
-| **Build** | Steps 1 to 20, in your own fork, in class or on your own | Write your own prompts from each step's brief, write the evals first, and rebuild your worker from bricks | **Skill:** you can do the work, not only describe it |
+| **Build** | Steps 1 to 21, in your own fork, in class or on your own | Write your own prompts from each step's brief, write the evals first, and rebuild your worker from bricks | **Skill:** you can do the work, not only describe it |
 | **Defend** | Your fork, its eval reports and your defence videos, reviewed by a grader | Prove each brick with its evals, explain your own worker in project defences, and pass the rubric | **Proof:** evidence that someone else can check |
 
 ## Read: the book, at home
 
-- Each step's **Learn first** section links what to read before you build: lessons from [*The AI Agent Factory*](https://agentfactory.panaversity.org/) (chapters 2, 3, 4, 7, 9, 21 to 25 and 32 to 38) and the [shared brick guide](worker-bricks.md), which explains the architecture.
+- Each step's **Learn first** section links what to read before you build: lessons from [*The AI Agent Factory*](https://agentfactory.panaversity.org/) (chapters 2, 3, 4, 7, 9, 15 to 18, 21 to 25, 27, 28, 31, 32 to 37 and 40, with Chapters 38 and 39 once they are published) and the [shared brick guide](worker-bricks.md), which explains the architecture.
 - In a class, the [Student Guide](student-guide.md) lists the reading at the end of the class before.
 - Check that you understood before you build. This bootcamp gives you briefs, not prompts, so you can't write a good prompt for an idea you haven't understood.
 
 ## Build: the steps, in your fork
 
-- Step 1 copies in the worker you built in Part II or the Academy. Every later step turns one more part of it into a **brick** behind a written contract, with tests and an eval suite, while a regression gate keeps passing.
+- Step 1 copies in the ambient worker you built in Part II (Ledger Desk's worker for Sunrise Bakery). Every later step turns one more part of it into a **brick** behind a written contract, with tests and an eval suite, while a regression gate keeps passing.
 - **Briefs, not prompts.** Each step gives the goal and the architecture. You write your own prompts and keep them in `PROMPTS.md` ([Write your own brief](writing-your-own-brief.md)).
 - Every step has **your design call**, written with every AI app closed and committed before Claude challenges it ([Design calls](design-calls.md)). You follow the [Panaversity AI Method](panaversity-ai-method.md) and commit, tag and push your work yourself.
 - In class, a classmate tries to break your bricks before you commit. Each class ends with a check of your work: finish, check, commit and push it before the class ends where you can, and if you need more time, agree a completion plan with your instructor.
 
 ## Defend: proof that someone else can check
 
-- **Evals as evidence:** every brick step adds an eval suite, and the same golden set has to pass on two runtimes. Your claims are only as good as the evals behind them.
-- **Project defences** at steps 8, 13 and 18, each pass or fail ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)).
-- **Reasoning without AI:** the AI-free challenges in classes 5, 8, 13, 14 and 15, your design calls, and the practice questions at the end of every step.
+- **Evals as evidence:** every brick step adds an eval suite, and the same reference day, quiet days included, has to pass on two runtimes. Your claims are only as good as the evals behind them.
+- **Project defences** at steps 9, 14 and 19, each pass or fail ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)).
+- **Reasoning without AI:** the AI-free challenges in classes 6, 10, 15 and 17, your design calls, and the practice questions at the end of every step.
 - **Grading** against the public rubric in [SUBMITTING.md, section 9](../SUBMITTING.md#9-how-each-step-is-graded).
-- **The exam:** step 21 prepares you for PCSF-P with two timed mocks and a readiness gate.
+- **The exam:** step 22 prepares you for PCSF-P with two timed mocks and a readiness gate.
 
 What you couldn't explain or show in a defence, a challenge or a practice question tells you what to study, practise and improve next, so the three stages turn into a loop.
 
 A finished project shows what was produced; a defence helps show what you understand. No single defence catches everything, which is why there is one at each milestone and an exam at the end.
+
+### What Defend means
+
+Defend doesn't mean you wrote every line yourself, or that you can recite every line AI wrote for you. It means you can show that you **understand** what you submitted, that you **checked** it, and that you **take responsibility** for it. In a defence, be ready to explain:
+
+- **Why:** why you chose this solution, and what problem it solves for the client.
+- **How it works:** the architecture at a high level, how the bricks interact through their contracts, and how data flows through them.
+- **What it can do:** the tools, APIs, workflows and MCP capabilities your worker offers, and what each brick returns.
+- **How you checked it:** how you tested and validated the result, and why you trust it.
+- **Its limits:** the risks and trade-offs, and what could go wrong.
+
+You don't need to know every line by heart, but you should be able to open any part when asked and walk through it: for example, where a brick’s contract is enforced, or why one of its evals fails. Nobody expects you to become an expert in every detail overnight; you are expected to understand, verify and stand behind what you hand in.
 
 **What if you can't defend your work?** Your grader tells you what to improve. Go back to the reading your grader recommends and revise your work before you try again. The goal is to learn, not to pass on the first attempt.
 

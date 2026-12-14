@@ -1,12 +1,12 @@
 # Field Case Pack: Indus Wholesale
 
-Step 20 asks for two human discovery conversations. Use real people wherever you can: a finance or operations person at a business you know, or your own venture's customer if you came from the Academy. When you can't, two classmates can play the two roles below. Each role player reads **only their own card**, never the other's, and the learner reads neither until the step is graded. Claude never plays a stakeholder: an AI can't count as either conversation.
+Step 21 asks for two human discovery conversations. Use real people wherever you can: a finance or operations person at a business you know, or your own venture's customer if you came from the Academy. When you can't, two classmates can play the two roles below. Each role player reads **only their own card**, never the other's, and the learner reads neither until the step is graded. Claude never plays a stakeholder: an AI can't count as either conversation.
 
-Results from role-played conversations are **simulation evidence**. Label them so in every file of step 20, and never present them as a customer's.
+Results from role-played conversations are **simulation evidence**. Label them so in every file of step 21, and never present them as a customer's.
 
 ## The opening (the learner may read this)
 
-Indus Wholesale is a distributor of household goods in Lahore and Karachi, with about 1,400 retail customers and 220 suppliers. It is Stockroom's newest prospect. Its finance director wrote one line to Stockroom: *"Our finance operations are too slow, and exceptions eat the team's week. We think AI can help."* That is all you are told. You have two conversations: one with the person who runs the work, and one with the person who owns the result and the budget.
+Indus Wholesale is a distributor of household goods in Lahore and Karachi, with about 1,400 retail customers and 220 suppliers. It is Ledger Desk's newest prospect, far bigger than Sunrise Bakery, and Ledger Desk would run an ambient worker on its books. Its finance director wrote one line to Ledger Desk: *"Our finance operations are too slow, and exceptions eat the team's week. We think AI can help."* That is all you are told. You have two conversations: one with the person who runs the work, and one with the person who owns the result and the budget.
 
 ## Card 1: Sana, accounts payable lead (role player only)
 
@@ -22,11 +22,11 @@ You have run accounts payable for six years with three clerks. Answer the learne
 
 ## Card 2: Faraz, finance director (role player only)
 
-You own finance, the budget and the auditors' findings. You signed the line to Stockroom. Answer honestly and briefly; you are busy.
+You own finance, the budget and the auditors' findings. You signed the line to Ledger Desk. Answer honestly and briefly; you are busy.
 
 - What you want: month-end close two days faster (it takes eight working days now), and no repeat of last year's audit finding on duplicate payments.
 - You believe the clerks spend most of their time on clean invoices. (They don't: Card 1 knows better. Don't resolve this yourself; if the learner shows you the numbers, accept them.)
-- Budget: you would pay for a pilot of one month if it is priced per invoice processed or per exception closed, not per seat. You need IT security's approval (the head of IT, Bilal, reviews every vendor) and procurement's standard contract.
+- Budget: you would pay for a pilot of one month if it is priced per invoice processed or per exception closed, not per seat. You need IT security's approval (the head of IT, Kamran, reviews every vendor) and procurement's standard contract.
 - Constraints: data must stay in Pakistan or an approved cloud region; the ERP can be read through its reporting database, but writing to it needs IT's sign-off; no AI may change a supplier's bank details or release a payment.
 - What success means to you: close in six days, and the audit finding closed. What would make you stop: one wrong payment the worker caused, or the clerks refusing to use it.
 
@@ -36,4 +36,4 @@ The two cards disagree on purpose: the director thinks clean invoices are the co
 
 ---
 
-[Back to the README](../README.md) · [Step 20](../step-20-discovery-to-adopted-outcome/)
+[Back to the README](../README.md) · [Step 21](../step-21-discovery-to-adopted-outcome/)

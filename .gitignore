@@ -21,3 +21,6 @@ coverage/
 
 # Hyperdrive request with a database password (docs/cloudflare-cli-with-your-agent.md)
 hyperdrive.json
+
+# Your coding agent's own permission rules (docs/your-coding-agent-and-github-desktop.md)
+.claude/settings.local.json

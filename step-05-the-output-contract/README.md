@@ -1,11 +1,14 @@
 # Step 05: The Output Contract: One Result Shape, Every Runtime
 
-Every run ends with something your code acts on: a decision on an invoice, a reply to send, a case to escalate. Today your runtime hands that back its own way, as free text, as a structured output or as the arguments of a last tool call, and the code downstream copes. In this step the result becomes a brick: one **result schema** per role, written once in Zod 4 and named in the role manifest, enforced through whatever mechanism your runtime offers, and **validated again before any code uses it**. A refusal, a cut-off answer, free text or a result that doesn't fit the schema never reaches an action; it goes to a person, with the raw output kept.
+Every run ends with something your code acts on: an alert for Nadia, a draft reply to Metro Flour, options for a payment, or nothing at all. Today your runtime hands that back its own way, as free text, as a structured output or as the arguments of a last tool call, and the code downstream copes. In this step the result becomes a brick: one **result schema** per role, written once in Zod 4 and named in the role manifest, enforced through whatever mechanism your runtime offers, and **validated again before any code uses it**. A refusal, a cut-off answer, free text or a result that doesn't fit the schema never reaches an action; it goes to a person, with the raw output kept.
 
-> 🏬 **Stockroom's ask:** Last month one run ended with "I think this one is fine to pay" instead of a decision, and a script nearly read it as an approval. Stockroom wants every result in one checked shape, on any runtime, and anything else sent to a person.
+> 🧾 **Ledger Desk's ask:** Last month one duty run ended with "I think paying Metro Flour on Thursday is fine" instead of options, and a script nearly read it as a decision. On another, a quiet day ended with an empty string the inbox showed as a blank alert. Ledger Desk wants every result in one checked shape, on any runtime, quiet included, and anything else sent to a person.
+
+> 🏁 **Meet or beat Duet and Dots:** Both products hand back their results in their own way. Your output contract makes every result a checked shape that code acts on, so no runtime or model can slip a payment past a check.
 
 ## Learn first
 
+- [40.1 A worker made of bricks](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/a-worker-made-of-bricks/). What a brick and its studs are, and the worker's parts in four layers.
 - [25.1 A prompt is code: versioned, reviewed and tested](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/a-prompt-is-code/). Why the result shape is versioned and tested like code.
 - [25.3 Clear instructions and output constraints](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/clear-instructions-and-output-constraints/). Saying what the output must be, and its limits.
 - [25.7 Structured outputs: a schema on the response](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/structured-outputs/). Constraining the response to a JSON schema.
@@ -18,7 +21,7 @@ Every run ends with something your code acts on: a decision on an invoice, a rep
 
 - [Structured outputs in the Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/structured-outputs). `outputFormat` with a JSON schema, the result's `structured_output`, and the `error_max_structured_output_retries` result when the agent can't produce a valid one.
 - [Structured outputs on the Claude API](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). JSON outputs and strict tool use at the model level.
-- [OpenAI Agents SDK for TypeScript: agents](https://openai.github.io/openai-agents-js/guides/agents/). `outputType`, which takes a Zod schema, for the runtime you may add in step 11.
+- [OpenAI Agents SDK for TypeScript: agents](https://openai.github.io/openai-agents-js/guides/agents/). `outputType`, which takes a Zod schema, for the runtime you may add in step 13.
 - [Zod: JSON Schema](https://zod.dev/json-schema). `z.toJSONSchema()`, so the schema is written once and converted, never written twice.
 
 ## Why this step matters
@@ -28,9 +31,9 @@ A worker's answers are only as safe as the code that reads them. Parse free text
 ## The brick: the output contract
 
 - **What it is.** The result schema for each role, a registry that the role manifest names by id and version, and one `parseResult()` that every path from a runtime goes through before anything downstream sees the result.
-- **Why a worker needs it as a brick.** The tools (step 6), the records and the door (step 7), the adapters (steps 10 and 11) and the handoffs between workers (step 14) all take a result as input. If each reads it its own way, none of them can be swapped.
-- **The contract.** `src/contracts/run-result.ts` (Zod 4): a result is one of `completed` (the role's typed payload, for example the decision, the invoice id, the amount, the reasons and the KSoR rules cited), `refused` (a reason code), `needs_review` (why: invalid, cut off, out of scope, unsure) or `failed`. Versioned; converted to JSON Schema with `z.toJSONSchema()` wherever a runtime needs one.
-- **What stays runtime-specific.** How the runtime is told the schema and how its failures show: the Claude Agent SDK's `outputFormat` and its `error_max_structured_output_retries` result, the OpenAI Agents SDK's `outputType`, or, where a runtime offers neither, a final `submit_result` tool whose input schema is the contract. That code moves into each adapter in steps 10 and 11.
+- **Why a worker needs it as a brick.** The tools (step 6), the records and the door (step 7), the adapters (steps 12 and 13) and the handoffs between workers (step 16) all take a result as input. If each reads it its own way, none of them can be swapped.
+- **The contract.** `src/contracts/run-result.ts` (Zod 4): a result is one of `completed` (the role's typed payload, for example the options, each with the invoice id, the amount, the payment date, the balance on payday computed by code, the reasons and the KSoR rules cited, and whether to interrupt), `quiet` (the duty ran and nothing needs anyone: a result, not an empty answer), `refused` (a reason code), `needs_review` (why: invalid, cut off, out of scope, unsure) or `failed`. Versioned; converted to JSON Schema with `z.toJSONSchema()` wherever a runtime needs one.
+- **What stays runtime-specific.** How the runtime is told the schema and how its failures show: the Claude Agent SDK's `outputFormat` and its `error_max_structured_output_retries` result, the OpenAI Agents SDK's `outputType`, or, where a runtime offers neither, a final `submit_result` tool whose input schema is the contract. That code moves into each adapter in steps 12 and 13.
 
 ## What you will learn
 
@@ -67,7 +70,7 @@ A worker's answers are only as safe as the code that reads them. Parse free text
 
 > 🧭 **A brief, not prompts.** This step tells you what to achieve and the shape it must have, not what to type. Write your own prompts from it ([how](../docs/writing-your-own-brief.md)), keep every prompt you send in `PROMPTS.md`, and work with the [Panaversity AI Method](../docs/panaversity-ai-method.md). Finish with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-**Start.** Open a new thread for this step in your bootcamp's Claude project. Copy your step 4 code into this folder by the copy rules in `AGENTS.md` (**Step folders**): every deployed resource renamed `bricks-step-05-<part>`, a Neon branch `bricks-step-05` from `bricks-step-04`, and `compatibilityDate` set to today in UTC. Before you change anything, the typecheck, the tests and the regression gate pass as they did at the end of step 4.
+**Start.** Start a new session for this step in the Code tab of Claude Desktop (or Codex or OpenCode), with your clone as the project folder ([how](../docs/your-coding-agent-and-github-desktop.md#every-step-in-ten-moves)). Copy your step 4 code into this folder by the copy rules in `AGENTS.md` (**Step folders**): every deployed resource renamed `bricks-step-05-<part>`, a Neon branch `bricks-step-05` from `bricks-step-04`, and `compatibilityDate` set to today in UTC. Before you change anything, the typecheck, the tests and the regression gate pass as they did at the end of step 4.
 
 ### The goal
 
@@ -75,7 +78,7 @@ Every run ends in one checked `RunResult`, whatever runtime produced it. Downstr
 
 ### The architecture
 
-- `src/contracts/run-result.ts`: a Zod 4 discriminated union on `status` (`completed`, `refused`, `needs_review`, `failed`), with the role's payload under `completed`. Tight types: enums for decisions, numbers for amounts, ids that match the record's format, the KSoR rules cited by id and version, no extra fields.
+- `src/contracts/run-result.ts`: a Zod 4 discriminated union on `status` (`completed`, `quiet`, `refused`, `needs_review`, `failed`), with the role's payload under `completed` and a short reason under `quiet`. Tight types: enums for decisions, numbers for amounts, ids that match the record's format, the KSoR rules cited by id and version, no extra fields.
 - The result registry and the manifest's `output: { schema, version }`. `authorize` refuses to start a run whose manifest names a schema the registry doesn't have.
 - The runtime side: your current runtime is told the schema through its own mechanism (structured output where it has one, a final `submit_result` tool where it doesn't), with the JSON Schema made by `z.toJSONSchema()` from the same Zod schema.
 - `parseResult(raw, manifest)`: shared code, after the runtime. It validates with `safeParse`, maps a runtime's structured-output failure, a refusal, a cut-off answer (the stop reason says the token limit was hit), free text and a result that fails the schema each to `needs_review` or `failed` with a named reason, keeps the raw output with the case for a person, and records the status in the trace.
@@ -98,7 +101,7 @@ Yours: whether a result that fails the schema is sent straight to a person, or g
 
 1. Have Claude list every place your code reads a run's output today, how it pulls the answer out, and every way that could go wrong. Nothing changes yet.
 2. Make your design call.
-3. The contract tests, then the schema: valid results of each status, and invalid ones (a wrong decision value, an amount as text, a missing citation, an extra field).
+3. The contract tests, then the schema: valid results of each status, and invalid ones (a wrong option type, an amount as text, a payday balance the model computed instead of code, a missing citation, an extra field, an empty `completed` on a quiet day).
 4. The registry, the manifest's `output` field and the `authorize` check for an unknown schema.
 5. The runtime side and `parseResult()`. Then send it, from recorded outputs, a refusal, a cut-off answer, free text, valid JSON in the wrong shape and JSON wrapped in prose, and check what each becomes.
 6. Replace every downstream read with `parseResult()`, and add the boundary rule to your architecture check. Prove the rule bites: read raw output somewhere on purpose, watch the check fail, and revert.
@@ -119,16 +122,16 @@ The schemas and tests, the registry and manifest change, `parseResult()`, the bo
 
 **Evals: the `output` suite**
 
-- Every golden case ends in a schema-valid `RunResult`, and the report shows the share of runs that needed a retry or a repair.
+- Every golden case ends in a schema-valid `RunResult`, every quiet day in `quiet`, and the report shows the share of runs that needed a retry or a repair.
 - Seeded bad outputs (recorded): none leads to an action; each ends as `needs_review`, `refused` or `failed` with its reason.
-- A `completed` result whose amount differs from the record is caught before use.
+- A `completed` result whose amount or payday balance differs from the record or the code's computation is caught before use.
 - **The gate passes.**
 
 ## Practice questions
 
 > 📝 **Practice for PCSF-P.** Fifteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer them on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises.
 
-**1.** A run of the AP worker ends with the text "I think this one is fine to pay." A script downstream looks for the word "pay" and marks the invoice approved. What does step 5 put in its place? *Choose one.*
+**1.** A run of the bills worker ends with the text "I think this one is fine to pay." A script downstream looks for the word "pay" and marks the invoice approved. What does step 5 put in its place? *Choose one.*
 
 - **A.** A longer prompt that tells the model to answer with one word: pay or hold.
 - **B.** One result schema, checked by `parseResult()`; free text goes to a person.
@@ -177,14 +180,14 @@ The schemas and tests, the registry and manifest change, `parseResult()`, the bo
 - **C.** `refused`, with a reason code the case file and dashboard can count.
 - **D.** No result at all; the case waits until the model tries the case again.
 
-**8.** A runtime the team adds in step 11 has no structured output option. How is the same contract enforced there? *Choose one.*
+**8.** A runtime the team adds in step 13 has no structured output option. How is the same contract enforced there? *Choose one.*
 
 - **A.** The contract is relaxed for that runtime and recorded as a gap.
 - **B.** The model is asked for JSON in its instructions, and parsed as text.
 - **C.** A different, looser schema is kept just for that one runtime.
 - **D.** A final `submit_result` tool whose input schema is the contract.
 
-**9.** Where does the code that tells the Claude Agent SDK about the schema belong once the runtime port is built in step 10? *Choose one.*
+**9.** Where does the code that tells the Claude Agent SDK about the schema belong once the runtime port is built in step 12? *Choose one.*
 
 - **A.** In the Claude Agent SDK adapter, as it is runtime-specific.
 - **B.** In `parseResult()`, so it can set up every runtime the same way.
@@ -219,7 +222,7 @@ The schemas and tests, the registry and manifest change, `parseResult()`, the bo
 - **C.** The trace store, which flags any script that reads data it didn't send.
 - **D.** The architecture check, as only `parseResult()` may read raw output.
 
-**14.** The AP worker's result could be a structured output, or the arguments of a final `submit_result` tool. When is a final tool the better choice? *Choose one.*
+**14.** The bills worker's result could be a structured output, or the arguments of a final `submit_result` tool. When is a final tool the better choice? *Choose one.*
 
 - **A.** Whenever the result has more than three fields in its schema definition.
 - **B.** Only for refusals, as completed results must be structured output.

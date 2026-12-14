@@ -8,7 +8,7 @@ This matters even more in a bootcamp about architecture. Where the seams go, how
 
 | Kind | Who decides | What you do | Examples |
 | --- | --- | --- | --- |
-| **Rail** | Fixed by the bootcamp, because getting it wrong hurts a client | Keep it, and be able to explain why it is there | Everything that governs lives outside the runtime; only `src/runtime/<adapter>/` imports a runtime; one source of truth for memory; the tenant comes from identity, never from input; the same golden set on every adapter; don't build a framework; every run has a budget; outside text is untrusted |
+| **Rail** | Fixed by the bootcamp, because getting it wrong hurts a client | Keep it, and be able to explain why it is there | Everything that governs lives outside the runtime; only `src/runtime/<adapter>/` imports a runtime; only `src/models/` calls a model; one source of truth for memory; the tenant comes from identity, never from input; the same reference day on every adapter; don't build a framework; every run has a budget; outside text is untrusted; a message is never an approval; quiet is a result |
 | **Default** | Suggested by the bootcamp, so you have somewhere to start | Keep it or change it. If you change it, write why, and the step's tests must still pass | The suggested folder layout, file names, the order of the build, the attribute names in the trace shape |
 | **Design call** | **You** | Think it through yourself first, let Claude challenge you, decide, and defend it | The **Your design call** part of each step's brief |
 
@@ -31,7 +31,7 @@ Every step's brief says what to make the challenge sharp on; the rest is the sam
 
 - read your design call in `NOTES.md` (and `ARCHITECTURE.md` if the call changes the shape), and **not** give you its own answer;
 - check every claim you made about a runtime, a library or the book against its current docs, and say which are wrong or unverified;
-- name the sound options you missed, what each costs, and how your choice could fail for Stockroom (or your venture);
+- name the sound options you missed, what each costs, and how your choice could fail for Sunrise Bakery and Ledger Desk (or your venture);
 - answer the step's sharp question (the brief names it);
 - ask you the one question most likely to change your mind, and stop;
 - once you have decided, record your final choice in the Decisions table marked **Me**, and build that choice.
@@ -39,7 +39,7 @@ Every step's brief says what to make the challenge sharp on; the rest is the sam
 One way to write it, which you should adapt to the step:
 
 ```text
-Read my design call in NOTES.md. Don't give me your answer or rewrite my options. Check each claim I made against the current docs and tell me which are wrong or unverified. Then tell me which sound options I missed, what each costs, how my choice could fail for Stockroom, and [the step's sharp question]. End with the one question most likely to change my mind, and wait. When I have decided, record my choice in the Decisions table marked "Me".
+Read my design call in NOTES.md. Don't give me your answer or rewrite my options. Check each claim I made against the current docs and tell me which are wrong or unverified. Then tell me which sound options I missed, what each costs, how my choice could fail for Sunrise Bakery and Ledger Desk, and [the step's sharp question]. End with the one question most likely to change my mind, and wait. When I have decided, record my choice in the Decisions table marked "Me".
 ```
 
 Claude is told in `AGENTS.md` never to make the call for you, so if you ask it to choose, it will refuse and give you a smaller question instead.

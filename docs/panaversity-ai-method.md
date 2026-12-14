@@ -31,23 +31,23 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 
 | Step | What it means | Where you do it here |
 | --- | --- | --- |
-| **1. Understand and define the problem** | Decide what you want, why it matters and how you will know it is done. | Before you start a step, read Stockroom's ask, **What you will build** and the **Submission checklist**: they are the problem and the "done" test. In the step 13 capstone, you define the new worker's role yourself. |
-| **2. Set up the environment** | A safe place for the work that keeps every version, with Claude given only the access it needs. | Once, in [Step 00](../step-00-readiness-check/README.md) and [How we work](../README.md#how-we-work-local-first-human-in-the-loop) items 1 to 6: your fork, your local clone, a Claude project with the folder and the fork, "never commit or push" in its instructions, least access, and bootcamp-only Anthropic Console (with a spending limit), Cloudflare and Neon accounts, plus a model provider or AI Gateway with its own limit if your second runtime needs one. Then a new thread for each step. |
+| **1. Understand and define the problem** | Decide what you want, why it matters and how you will know it is done. | Before you start a step, read Ledger Desk's ask, **What you will build** and the **Submission checklist**: they are the problem and the "done" test. In step 15, the factory, you define the second worker's role in another industry yourself. |
+| **2. Set up the environment** | A safe place for the work that keeps every version, with Claude given only the access it needs. | Once, in [Step 00](../step-00-readiness-check/README.md) and [How we work](../README.md#how-we-work-local-first-human-in-the-loop) items 1 to 6: your fork, your local clone open in the Code tab of Claude Desktop (or Codex or OpenCode), a permission rule that refuses `git commit` and `git push`, least access, and bootcamp-only Anthropic Console (with a spending limit), Cloudflare and Neon accounts, plus a model provider or AI Gateway with its own limit if your second runtime needs one. Then a new session for each step ([how](your-coding-agent-and-github-desktop.md)). |
 | **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step gives you a brief, not prompts: the goal, the architecture, the rails, your design call, the work in order and the evals that must pass. You write the prompts yourself from it and keep them in `PROMPTS.md` ([Write your own brief](writing-your-own-brief.md)). |
-| **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (8, 13 and 18), ask a second AI to review your code too. |
+| **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (9, 14 and 19), ask a second AI to review your code too. |
 | **5. Check and commit** | A person checks the final result, approves it and saves it as the official version. | Run the worker for real and save its run evidence, read the diff in GitHub Desktop, then commit, tag `step-NN-done` and push it yourself. Write what you learned in the step's `NOTES.md`, and submit as [SUBMITTING.md](../SUBMITTING.md) says. |
 
 ## Your first time
 
 You don't need every part of the method on day one. In [Step 00](../step-00-readiness-check/README.md) and step 1, do just this:
 
-1. Read Stockroom's ask and write one "Done when" sentence for the step in `NOTES.md`.
-2. Fork and clone the repo, and add the folder and your fork to a Claude project that is told never to commit or push.
-3. In one thread, follow the step's brief. In step 00 you paste its prompts; in step 1 you write your own, starting from the [worked example](writing-your-own-brief.md#a-worked-example-step-1).
+1. Read Ledger Desk's ask and write one "Done when" sentence for the step in `NOTES.md`.
+2. Fork and clone the repo, open it in the Code tab of Claude Desktop, and set the rule that refuses commits and pushes ([Set up once](your-coding-agent-and-github-desktop.md#set-up-once)).
+3. In one session, follow the step's brief. In step 00 you paste its prompts; in step 1 you write your own, starting from the [worked example](writing-your-own-brief.md#a-worked-example-step-1).
 4. Ask Claude to run the step's tests, grade the work out of 10 and improve it twice.
 5. Read the diff in GitHub Desktop, then commit, tag and push it yourself.
 
-Add the rest, such as the full grading rounds and the second AI's review, as the steps grow. By the first milestone (step 8), use all five steps.
+Add the rest, such as the full grading rounds and the second AI's review, as the steps grow. By the first milestone (step 9), use all five steps.
 
 ## Words you need
 
@@ -59,10 +59,11 @@ Add the rest, such as the full grading rounds and the second AI's review, as the
 | **Diff** | A view of exactly what changed: lines added in green, lines removed in red |
 | **Commit** | A saved snapshot of your changes, with a short note saying what changed |
 | **Push** | Sending your commits from your computer up to GitHub |
-| **Tag** | A name on one commit, such as `step-10-done`, that marks a finished step for the grader |
+| **Tag** | A name on one commit, such as `step-12-done`, that marks a finished step for the grader |
 | **Branch** | A separate line of work, so changes don't touch the main version until they are ready |
 | **Pull request** | A request to merge the changes on one branch into another, after someone reviews them |
-| **Claude project** | A workspace in Claude with its own files, instructions and threads (separate conversations) |
+| **Code tab** | The part of Claude Desktop where Claude Code works on a folder on your computer: it reads and edits files and runs commands, asking you first |
+| **Session** | One conversation with your coding agent; you start a new one for each step |
 | **Check** | A pass-or-fail test the work must pass, such as "the cross-tenant tests pass" |
 | **Production** | The live version that real users or clients rely on |
 
@@ -76,7 +77,7 @@ Match the effort to the risk. A quick note doesn't need what a payment system ne
 | **Professional** | A step of this bootcamp, a client's report, any software | All five steps, with pass-or-fail checks, an independent AI review and your approval |
 | **High risk** | Sign-in, tenant data, secrets, payments, a worker that acts on its own | All five steps, plus automated tests and security checks before every deploy, and approval by a qualified person |
 
-Every step of this bootcamp changes client software that already handles sign-in, company data and actions that move money, so treat every step as high-risk work: the tests, the golden set, the architecture check and the cross-tenant suite must pass before you deploy, whatever any grade says.
+Every step of this bootcamp changes client software that already handles sign-in, company data and actions that move money, so treat every step as high-risk work: the tests, the reference day and its quiet days, the architecture check and the cross-tenant suite must pass before you deploy, whatever any grade says.
 
 ## Step 1: Understand and define the problem
 
@@ -85,11 +86,11 @@ Know what problem you are solving, for whom, and how you will know it is solved,
 Answer four questions in plain words:
 
 - **What is the problem, and why does it matter?** "Let a sales rep see this month's orders for their company from Claude" says what and why. "Add an orders tool" leaves Claude to guess.
-- **Who is it for?** The person who will use, approve or pay for the result: here, Stockroom and its customers.
+- **Who is it for?** The person who will use, approve or pay for the result: here, Ledger Desk and the businesses whose books it keeps, starting with Sunrise Bakery.
 - **What is in and out of scope?** The edges of the job, and the sources it must work from (the step's README, the book lessons, the official docs).
-- **What does done look like?** One "Done when" sentence that can be answered yes or no, such as "Done when the golden set passes through the runtime port on both adapters, nothing outside `src/runtime/` imports a runtime, and the cross-tenant suite passes on each". "Done when it works" is not enough.
+- **What does done look like?** One "Done when" sentence that can be answered yes or no, such as "Done when the reference day passes through the runtime port on both adapters, with the 08:15 restart, nothing outside `src/runtime/` imports a runtime, and the cross-tenant suite passes on each". "Done when it works" is not enough.
 
-**In this bootcamp:** each step's summary, `> 🏬 Stockroom's ask`, **What you will build** and **Submission checklist** answer these four questions for you. Read them before you start, and write the step's "Done when" sentence at the top of the step's `NOTES.md` in your own words. In the step 13 capstone, nobody answers them for you: you define the new worker's role yourself. The book calls this the [first 10 percent](https://agentfactory.panaversity.org/ai-worker-paradigm/the-10-80-10-operating-rhythm/first-10-percent/) of the work.
+**In this bootcamp:** each step's summary, `> 🧾 Ledger Desk's ask`, **What you will build** and **Submission checklist** answer these four questions for you. Read them before you start, and write the step's "Done when" sentence at the top of the step's `NOTES.md` in your own words. In step 15, the factory, nobody answers them for you: you define the second worker's role yourself. The book calls this the [first 10 percent](https://agentfactory.panaversity.org/ai-worker-paradigm/the-10-80-10-operating-rhythm/first-10-percent/) of the work.
 
 ## Step 2: Set up the environment
 
@@ -98,24 +99,24 @@ A good setup gives Claude everything it needs and gives you a record of every ch
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/panaversity-ai-method-environment-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/panaversity-ai-method-environment-light.png">
-  <img src="../assets/panaversity-ai-method-environment-light.png" alt="The environment: Claude edits, you commit; in the cloud, Claude uses its own branch. The GitHub repo is the shared copy of the work. Your local folder is your clone of it: you clone and pull. The Claude Project, with its threads, edits the files in the local folder and never commits. GitHub Desktop shows the changes; you read the changed lines, then commit and push by hand to the repo. You view and edit the files in VS Code. For cloud work, the Claude Project's cloud session runs long tasks on its own branch of the repo." width="100%">
+  <img src="../assets/panaversity-ai-method-environment-light.png" alt="The environment: Claude edits, you commit; in the cloud, Claude uses its own branch. The GitHub repo is the shared copy of the work. Your local folder is your clone of it: you clone and pull. Claude Code, in the Code tab of Claude Desktop (or Codex or OpenCode), one session per step, edits the files in the local folder and never commits. GitHub Desktop shows the changes; you read the changed lines, then commit and push by hand to the repo. You view and edit the files in VS Code. For cloud work, a cloud session started on your GitHub fork runs long tasks on its own branch." width="100%">
 </picture>
 
 You set it up once, in [Step 00](../step-00-readiness-check/README.md), following [How we work](../README.md#how-we-work-local-first-human-in-the-loop):
 
 1. **Fork the bootcamp repo** on GitHub. Your fork is where all your work goes.
 2. **Clone your fork** to your computer with GitHub Desktop. This local folder is where the work happens.
-3. **Create a Claude project** and add the local folder, your GitHub fork and your Part II or Academy folder to it. The fork lets a cloud session run long tasks while your computer is off.
-4. **Tell Claude never to commit or push,** in the project's instructions. Claude may read, edit and create files, run the step's commands and look at Git status and diffs. The one exception is a cloud session: there Claude commits to its own branch, never to `main`, and you review that branch in Step 5.
-5. **Work in threads,** one new thread for each step, inside the step's folder.
+3. **Open the folder in the Code tab of Claude Desktop** (environment **Local**, project folder your clone), or in Codex or OpenCode if you prefer. Your Part II fork sits beside it and is read by its path, `../learn-ambient-ai-workers/`. For long work while your computer is off, start a cloud session on your GitHub fork instead.
+4. **Make Claude unable to commit or push,** with a permission rule ([the set-up prompt](your-coding-agent-and-github-desktop.md#set-up-prompts)); the repo's `AGENTS.md` says the same. Claude may read, edit and create files, run the step's commands and look at Git status and diffs. The one exception is a cloud session: there Claude commits to its own branch, never to `main`, and you review that branch in Step 5.
+5. **Work in sessions,** one new session for each step, inside the step's folder.
 6. **Open the same folder in VS Code** if you want to read or edit the files yourself, beside Claude.
 
-**The method outlasts the tools.** These are the tools we use as of November 2026. If one changes, keep the role and swap the tool.
+**The method outlasts the tools.** These are the tools we use as of December 2026. If one changes, keep the role and swap the tool.
 
 | Role | Our tool today |
 | --- | --- |
-| AI workspace | Claude project, with threads |
-| Standing instructions for the AI | The project's instructions (and the bootcamp's `AGENTS.md`, which `CLAUDE.md` loads) |
+| AI workspace | The Code tab of Claude Desktop, one session per step (Codex or OpenCode optional) |
+| Standing instructions for the AI | The bootcamp's `AGENTS.md`, which `CLAUDE.md` loads, and your permission rules |
 | Version control and shared copy | Git and GitHub |
 | Your review and commits | GitHub Desktop |
 | Your own editing | VS Code |
@@ -180,7 +181,7 @@ The grades are a guide, not proof: a 9.5 doesn't show the code is correct, and t
 
 AI can be confidently wrong, so the last word belongs to a person. You decide when the step is ready, and you take responsibility for it. Three words are easy to mix up: a **commit** saves a version of the work; **approval** is a person accepting the result; a **merge** or release makes it the official version. You work alone in your fork, so your commit after these checks is your approval.
 
-1. **Check the facts and the behaviour.** Start with the list of anything Claude couldn't verify. Deploy only when the step asks, then run the worker for real yourself, and save the run evidence (`run.md` and `trace.png`; from step 11, one run on each runtime).
+1. **Check the facts and the behaviour.** Start with the list of anything Claude couldn't verify. Deploy only when the step asks, then run the worker for real yourself, and save the run evidence (`run.md` and `trace.png`; from step 13, one run on each runtime).
 2. **Review any problems still open** from the grades and the second AI's review, and decide on each one.
 3. **Read the diff in GitHub Desktop,** including new files. Keep or discard each change, so you know exactly what you are accepting. Make sure no secret, `.env`, `.dev.vars` or `node_modules/` is in it. For work Claude did in a cloud session, read its branch the same way before you merge it.
 4. **Commit by hand** with a message that says what changed. If anything changed after Claude's final checks, such as a discarded change, run the affected tests again first.
@@ -192,15 +193,15 @@ AI can be confidently wrong, so the last word belongs to a person. You decide wh
 
 ## One bootcamp step, start to finish
 
-Here is step 11, a second runtime, through the five steps:
+Here is step 13, a second runtime, through the five steps:
 
 | Step | What you do |
 | --- | --- |
-| **1. Define** | Read Stockroom's ask: a customer wants the worker on a different runtime, without a second copy of the worker. You write in `NOTES.md`: "Done when a second adapter from the other world passes the port tests, the adapter diff check shows nothing changed outside its folder and the declared list, and the cross-tenant suite passes through it." |
-| **2. Set up** | Already done in Step 00. You start a new thread for step 11, inside `step-11-a-second-runtime/`, and check that Claude can't push. |
-| **3. Brief** | You make the step's design call first (which runtime from the other world, and which file outside the adapter you predict you'll have to change), write it in the Decisions table and commit it, then let Claude challenge it. Then you write your own prompts from the brief, one piece of work at a time: copy step 10's code, learn the runtime from its docs, write the diff check first, then the adapter, then run every eval suite on it. Each goes in `PROMPTS.md`. |
+| **1. Define** | Read Ledger Desk's ask: Crescent Sweets wants the worker on a different runtime, without a second copy of the worker. You write in `NOTES.md`: "Done when a second adapter from the other world passes the port tests, the adapter diff check shows nothing changed outside its folder and the declared list, the reference day passes with the worker woken by the same events, and the cross-tenant suite passes through it." |
+| **2. Set up** | Already done in Step 00. You start a new session for step 13, inside `step-13-a-second-runtime/`, and check that Claude can't push. |
+| **3. Brief** | You make the step's design call first (which runtime from the other world, and which file outside the adapter you predict you'll have to change), write it in the Decisions table and commit it, then let Claude challenge it. Then you write your own prompts from the brief, one piece of work at a time: copy step 12's code, learn the runtime from its docs, write the diff check first, then the adapter, then run every eval suite on it. Each goes in `PROMPTS.md`. |
 | **4. Improve** | Claude runs the tests, grades correctness, safety and isolation, and clarity, and improves to 9.5. A failed port test or a diff-check failure sends it back, whatever the grade. |
-| **5. Check and commit** | You run one real case on each runtime, save the run evidence, compare your prediction with the diff, read the changes, commit, tag `step-11-done`, push to your fork, and note what you learned. |
+| **5. Check and commit** | You run one real case on each runtime, save the run evidence, compare your prediction with the diff, read the changes, commit, tag `step-13-done`, push to your fork, and note what you learned. |
 
 ## Rules that never change
 
@@ -212,19 +213,19 @@ Here is step 11, a second runtime, through the five steps:
 
 ## A prompt for the end of each step
 
-Paste this into the step's thread when the build is done, before you commit:
+Paste this into the step's session when the build is done, before you commit:
 
 ```text
 Before I commit this step, run its tests and go through its submission checklist item by item. Then grade the work out of 10 in three areas: correctness, safety and tenant isolation, and clarity of the code for a reader. Give the evidence for each grade. A failed test or checklist item counts for more than any grade. Improve the work in small rounds until every test passes and each area reaches 9.5, for at most three rounds, and then list anything still open and anything you couldn't verify. Never commit or push.
 ```
 
-For a milestone step, then ask a second AI to review it: open the same folder in Codex (review only, no changes), or, if you can't, ask Claude for a zip of the step folder without `.env` or `.dev.vars` and give it to ChatGPT on the web. Ask it to review and grade the same three areas, with specific fixes and evidence. Don't show it Claude's grades. Paste its review back into the thread and ask Claude to weigh each point, fix what is right, and run the tests again.
+For a milestone step, then ask a second AI to review it: open the same folder in Codex (review only, no changes), or, if you can't, ask Claude for a zip of the step folder without `.env` or `.dev.vars` and give it to ChatGPT on the web. Ask it to review and grade the same three areas, with specific fixes and evidence. Don't show it Claude's grades. Paste its review back into the session and ask Claude to weigh each point, fix what is right, and run the tests again.
 
 ## Checklist before you tag a step
 
 - [ ] The step's "Done when" sentence is written in `NOTES.md`.
 - [ ] `PROMPTS.md` holds the prompts you wrote from the brief.
-- [ ] You worked in a thread of your Claude project, and Claude didn't commit or push.
+- [ ] You worked in a session for this step, and Claude didn't commit or push.
 - [ ] No key, token or `.dev.vars` is in the diff, and Claude had only the access the step needed.
 - [ ] Every test and checklist item passes on the final version, including every eval suite and the regression gate from step 2 on, the architecture check, and the cross-tenant tests.
 - [ ] Each graded area reached 9.5, or you wrote down the gap in `NOTES.md`.

@@ -1,17 +1,20 @@
-# Step 01: Take Inventory: Your Worker as Bricks
+# Step 01: Take Inventory: Your Ambient Worker as Bricks
 
-Before you change anything, you find out what your worker is made of. In this step you copy your worker into this repo, map every file onto the bricks, and find every place the runtime leaks into the rest: a runtime package imported by a tool, a rule that lives only in a prompt, memory kept in the runtime's own store, a trace format only one vendor reads. Then you draw the brick boundaries yourself in `ARCHITECTURE.md`, and add an architecture check that will fail any change that crosses them.
+Before you change anything, you find out what your worker is made of. In this step you copy Ledger Desk's ambient worker from Part II into this repo, map every file onto the bricks, and find every place the runtime leaks into the rest: a runtime package imported by a tool, a rule that lives only in a prompt, memory kept in the runtime's own store, a trace format only one vendor reads, a duty or a pending decision kept in the runtime's session, a model called outside the model port, a key or a browser session the runtime can reach. Then you draw the brick boundaries yourself in `ARCHITECTURE.md`, and add an architecture check that will fail any change that crosses them.
 
-> 🏬 **Stockroom's ask:** A prospect asked, "How much of your worker would you have to rewrite to run it on our cloud account?" Stockroom wants a straight answer, file by file, before it replies.
+> 🧾 **Ledger Desk's ask:** Crescent Sweets asked, "How much of your worker would you have to rewrite to run it on the runtime our IT team prefers, and would it still wake for payroll on the 5th?" Ledger Desk wants a straight answer, file by file, before it replies.
+
+> 🏁 **Meet or beat Duet and Dots:** Duet and Dots are one sealed product each: you can't see their parts or move them. This step maps your worker onto bricks, so every part of the bar you meet in Part II becomes a part you own, can test and can move.
 
 ## Learn first
 
-- [38.1 A worker made of bricks](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/a-worker-made-of-bricks/). What a brick and its studs are, and the one brick that belongs to a vendor.
+- [40.1 A worker made of bricks](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/a-worker-made-of-bricks/). What a brick and its studs are, and the one brick that belongs to a vendor.
 - [2.3 Worker, runtime and channel](https://agentfactory.panaversity.org/ai-worker-paradigm/what-is-an-ai-worker/worker-runtime-channel/). The worker is the role; the runtime is the replaceable harness.
 - [4.1 Six layers, six verbs](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/five-layers/). The map you sort your files onto.
 - [4.8 Find each layer in your own app](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/both-ai-vendors/). The same exercise on a real app.
 - [32.1 The foundation, not the platform](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-foundation-not-the-platform/). The four parts you choose, and the layer you always build.
 - [22.2 Where did each line of my loop go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/the-map/). How a library absorbs parts of a loop, which is exactly where runtime code hides.
+- [Chapter 38, Ambient AI Workers](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/overview/), with [38.2 Standing duties as data](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/standing-duties-as-data/) and [38.3 Triggers that fire once](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/triggers-that-fire-once/). Where an ambient worker's duties and wakes live.
 
 **Official docs:**
 
@@ -19,29 +22,29 @@ Before you change anything, you find out what your worker is made of. In this st
 
 ## Why this step matters
 
-Every portability project that fails, fails the same way: someone wraps the runtime in an interface and calls it done, and the first real swap finds a tool that imports the SDK, a limit written only in the system prompt, and a memory that lives in the vendor's store. An inventory finds those before they cost you a week.
+Every portability project that fails, fails the same way: someone wraps the runtime in an interface and calls it done, and the first real swap finds a tool that imports the SDK, a limit written only in the system prompt, a memory that lives in the vendor's store, and, for an ambient worker, a schedule set inside the harness that nobody moved. An inventory finds those before they cost you a week, or a missed payroll.
 
 ## The brick: all of them, on a map
 
 - **What it is.** A table of every part of your worker, the brick it belongs to, and whether it is clean (no runtime code) or leaks (runtime code or a runtime-only format inside a shared part).
-- **Why a worker needs it as a brick.** You can't put a seam where you can't see one. The inventory tells you where the contracts in steps 2 to 8 must go.
-- **The contract.** `ARCHITECTURE.md`: which brick may call which, and the rule that only `src/runtime/<adapter>/` imports a runtime package, enforced by `scripts/check-architecture.sh`.
-- **What stays runtime-specific.** Today, probably more than you think. By step 10, only the adapter folder.
+- **Why a worker needs it as a brick.** You can't put a seam where you can't see one. The inventory tells you where the contracts in steps 2 to 11 must go.
+- **The contract.** `ARCHITECTURE.md`: which brick may call which, and the two rules that only `src/runtime/<adapter>/` imports a runtime package and only `src/models/` calls a model provider, enforced by `scripts/check-architecture.sh`.
+- **What stays runtime-specific.** Today, probably more than you think: Part II built the worker on one runtime, so its alarms, its session and its resume logic may sit in shared code. By step 12, only the adapter folder.
 
 ## What you will learn
 
-- Sort a real worker's files onto the six layers and the bricks
-- Recognise the four common leaks: runtime imports, rules in prompts, runtime-owned memory, runtime-only traces
+- Sort a real ambient worker's files onto the six layers and the bricks, the ambient ones included
+- Recognise the six common leaks: runtime imports, rules in prompts, runtime-owned memory, runtime-only traces, duties or pending decisions held by the runtime, models called outside the port
 - Write brick boundaries a script can check
 - Make your own design call about where the boundaries go, and defend it against Claude's challenge
 
 ## What you will build
 
-`step-01-take-inventory/` holds a copy of your worker (from your last Part II or Academy step) and its MCP server, deployed as `bricks-step-01-<part>` on a new Neon branch `bricks-step-01`, with its golden set still passing. Beside the code:
+`step-01-take-inventory/` holds a copy of your ambient worker (from Part II's `step-19-done`) and its MCP server, deployed as `bricks-step-01-<part>` on a new Neon branch `bricks-step-01`, with the reference day and quiet days still passing. Beside the code:
 
-- `INVENTORY.md`: one row per file or folder, with its brick, clean or leaks, and for each leak what leaks and which step will fix it; and a short list of every runtime and harness package with the exact version your fork pins.
+- `INVENTORY.md`: one row per file or folder, with its brick, clean or leaks, and for each leak what leaks and which step will fix it; a short list of every runtime, harness and model-provider package with the exact version your fork pins; and a **wake table**: every duty and event type, what wakes it today (a Cron Trigger, a Durable Object alarm, a queue, an email route) and where its state waits in between.
 - `ARCHITECTURE.md`, written by you: the bricks, which may call which, and the boundary rules in plain words.
-- `scripts/check-architecture.sh`, run in CI, that lists every import of a runtime package outside `src/runtime/`. In this step it **reports** them (it can't fail yet: your worker isn't split). From step 10 it fails.
+- `scripts/check-architecture.sh`, run in CI, that lists every import of a runtime package outside `src/runtime/` and every model call outside `src/models/`. In this step it **reports** them (it can't fail yet: your worker isn't split). From step 12 it fails.
 
 ## Key concepts
 
@@ -49,6 +52,7 @@ Every portability project that fails, fails the same way: someone wraps the runt
 - **Leak**: runtime-specific code or format inside a brick that should be shared.
 - **Boundary rule**: a sentence about which part may call or import which, written so a script can check it.
 - **Inventory**: the file-by-file map of a worker onto its bricks.
+- **Wake table**: for each duty and event, what wakes the worker and where the state it needs waits while it sleeps.
 
 ## Prerequisites
 
@@ -61,56 +65,57 @@ Every portability project that fails, fails the same way: someone wraps the runt
 
 This is the one step with a worked example: [Write your own brief](../docs/writing-your-own-brief.md#a-worked-example-step-1) turns instructions 1 and 2 below into prompts, so you can see the move once. From step 2 on, you write them all yourself.
 
-**Start.** Open a new thread for this step in your bootcamp's Claude project. Copy your worker's code from your last completed Part II or Academy step into this folder, with its MCP server, by the copy rules in `AGENTS.md` (**Step folders**): every deployed resource (Workers, queues, Workflows, Managed Agents resources) renamed `bricks-step-01-<part>`, a fresh `.dev.vars` from the example, a Neon branch `bricks-step-01` from your last branch, and `compatibilityDate` set to today in UTC. Have Claude list the plan before it copies anything. The typecheck, the tests and your golden set (with the runner you already have) pass before you change anything.
+**Start.** Start a new session for this step in the Code tab of Claude Desktop (or Codex or OpenCode), with your clone as the project folder ([how](../docs/your-coding-agent-and-github-desktop.md#every-step-in-ten-moves)). Copy your worker's code from Part II's `step-19-run-it-anywhere-then-decide/` (your fork beside this one, at `../learn-ambient-ai-workers/`) into this folder, with its MCP server, its sandbox sources Worker and its fixtures, by the copy rules in `AGENTS.md` (**Step folders**): every deployed resource (Workers, queues, Workflows, Durable Object namespaces, Cron Triggers) renamed `bricks-step-01-<part>`, a fresh `.dev.vars` from the example, a Neon branch `bricks-step-01` from your last branch, and `compatibilityDate` set to today in UTC. Have Claude list the plan before it copies anything. The typecheck, the tests, the reference day and the quiet days (with the runner you already have, from recorded answers, against your frozen key) pass before you change anything.
 
 ### The goal
 
-A map of your worker you have checked yourself: every file on a brick, every leak named, and boundaries a script can check, so the next ten steps know where the seams go.
+A map of your worker you have checked yourself: every file on a brick, every leak named, every wake traced to where its state waits, and boundaries a script can check, so the next eleven steps know where the seams go.
 
 ### The architecture
 
-- `INVENTORY.md`: one row per file or folder, with its brick (role contract, tenant envelope, tools, skills, KSoR, SSoR, DSoR door, memory, evals and traces, process engine, channels, runtime), "clean" or "leaks", and for each leak the quoted line, its kind (a runtime import, a rule only in a prompt, memory in a runtime's own store, a trace only one runtime produces) and the step that will fix it. Below the table, every runtime and harness package with the exact version your fork pins.
+- `INVENTORY.md`: one row per file or folder, with its brick (evals and traces, observability, role contract, tenant envelope, output, tools, skills, KSoR, SSoR and the business record, DSoR door, duties, event intake, identity, inbox and contact, browser, computer, model port, memory, process engine, channels, runtime), "clean" or "leaks", and for each leak the quoted line, its kind (one of the six) and the step that will fix it. Below the table, every runtime, harness and model-provider package with the exact version your fork pins, and the wake table.
 - `ARCHITECTURE.md`, written by you: the bricks, which may call which, and the boundary rules in plain words.
-- `scripts/check-architecture.sh`, run in CI: it **reports** every runtime or harness import outside `src/runtime/` (`@anthropic-ai/claude-agent-sdk`, the Managed Agents client, `@earendil-works/pi-durable`, `@earendil-works/pi-ai`, `agents`, `@openai/agents`) and every other boundary your rules name. It can't fail yet, because your worker isn't split; from step 10 it fails.
+- `scripts/check-architecture.sh`, run in CI: it **reports** every runtime or harness import outside `src/runtime/` (`@anthropic-ai/claude-agent-sdk`, the Managed Agents client, `@earendil-works/pi-durable`, `@earendil-works/pi-ai`, `agents`, `@openai/agents`), every model-provider call outside `src/models/`, and every other boundary your rules name. It can't fail yet; from step 12 it fails.
 
 ### The rails
 
-- Only `src/runtime/<adapter>/` may import a runtime package.
-- Everything that governs (`authorize`, the DSoR door, KSoR, SSoR) lives outside the runtime.
+- Only `src/runtime/<adapter>/` may import a runtime package, and only `src/models/` may call a model.
+- Everything that governs (`authorize`, the DSoR door, KSoR, SSoR and the business record) lives outside the runtime, and so do duties and pending decisions.
 - Claude drafts the inventory; you check it. Claude doesn't change any code in this step except the copy and the script.
 
 ### Your design call: where the boundaries go
 
-Yours: the folders for the other bricks, whether your MCP server and your worker stay one Worker or two, and which leaks you fix in which step. Write `ARCHITECTURE.md` yourself (a diagram in text or Mermaid, the bricks, which may call which, the boundary rules). Write the call in the Decisions table of `NOTES.md` (at least two options, the one you choose and why) and commit it (`step-01: design call`) before you ask Claude anything about it. Then have Claude challenge it, never answer it ([the challenge brief](../docs/design-calls.md#let-claude-challenge-you)). Make the challenge sharp for this call: which rule a script could not check as you wrote it, and which leak in the inventory your boundaries don't cover. Claude doesn't redraw or edit `ARCHITECTURE.md`; you do.
+Yours: the folders for the other bricks, whether your MCP server, your worker and your sources sandbox stay separate Workers, where the wake sources (alarms, Cron Triggers, queues) belong, and which leaks you fix in which step. Write `ARCHITECTURE.md` yourself (a diagram in text or Mermaid, the bricks, which may call which, the boundary rules). Write the call in the Decisions table of `NOTES.md` (at least two options, the one you choose and why) and commit it (`step-01: design call`) before you ask Claude anything about it. Then have Claude challenge it, never answer it ([the challenge brief](../docs/design-calls.md#let-claude-challenge-you)). Make the challenge sharp for this call: which rule a script could not check as you wrote it, and which row of your wake table would be lost if the runtime were swapped tomorrow. Claude doesn't redraw or edit `ARCHITECTURE.md`; you do.
 
 ### The work, in order
 
 1. Draft the inventory with Claude after it has read `docs/worker-bricks.md` and book lessons 4.1 and 32.1. Nothing is fixed yet.
 2. Check it yourself: open five rows marked "clean" and two marked "leaks", read the code, and correct any row you disagree with. Note in `NOTES.md` how many rows you changed and why. An inventory you didn't check is Claude's opinion, not yours.
-3. Make your design call and write `ARCHITECTURE.md`.
-4. Have the architecture check written from your boundary rules, added to CI, and run. Its count of runtime imports must match the runtime-import leaks in the inventory; if it doesn't, find out which is wrong.
-5. Answer Stockroom in `NOTES.md` in five sentences for a non-technical reader: what you would keep, what you would rewrite, and roughly how much.
+3. Fill in the wake table yourself, by following the reference day's five events (07:30, 08:00, 08:01, 08:15, 08:30) through the code. For each, write what woke the worker and where the pending decision lived until Nadia answered.
+4. Make your design call and write `ARCHITECTURE.md`.
+5. Have the architecture check written from your boundary rules, added to CI, and run. Its counts of runtime imports and model calls must match the leaks in the inventory; if they don't, find out which is wrong.
+6. Answer Ledger Desk in `NOTES.md` in five sentences for a non-technical reader: what you would keep, what you would rewrite, whether payroll day would survive a runtime change today, and roughly how much work it is.
 
 ### Evidence to commit
 
-`INVENTORY.md`, `ARCHITECTURE.md`, `scripts/check-architecture.sh` in CI, `NOTES.md` (rows corrected, Stockroom's answer, Decisions, Reflection) and `PROMPTS.md`.
+`INVENTORY.md` with the wake table, `ARCHITECTURE.md`, `scripts/check-architecture.sh` in CI, `NOTES.md` (rows corrected, Ledger Desk's answer, Decisions, Reflection) and `PROMPTS.md`.
 
 ## Acceptance: tests and evals
 
 **Tests**
 
 - The copied worker's typecheck and tests pass on `bricks-step-01`.
-- The architecture check runs in CI, and its count of runtime imports matches the inventory.
+- The architecture check runs in CI, and its counts of runtime imports and model calls match the inventory.
 
 **Evals**
 
-- Your golden set, run with the runner you already have, scores as it did in Part II or the Academy. Write the score in `NOTES.md`: step 2 turns it into the baseline every later step is measured against.
+- The reference day and the three quiet days, run with the runner you already have, score as they did at Part II's `step-19-done`. Write the scores in `NOTES.md`: step 2 turns them into the baseline every later step is measured against. With a Domain Switch Fork, your venture day too.
 
 ## Practice questions
 
 > 📝 **Practice for PCSF-P.** Fourteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer them on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises.
 
-**1.** A team made its AP worker "portable" by wrapping the Agent SDK client in an interface. The first real swap found a tool that imports SDK types, an approval limit written only in the system prompt, and memories kept in the vendor's store. What should the team have done before writing the interface? *Choose one.*
+**1.** A team made its bills worker "portable" by wrapping the Agent SDK client in an interface. The first real swap found a tool that imports SDK types, an approval limit written only in the system prompt, and memories kept in the vendor's store. What should the team have done before writing the interface? *Choose one.*
 
 - **A.** Write the second adapter straight away, since a real swap is the quickest way to find every place the runtime still leaks.
 - **B.** Map every file onto the bricks and quote each leak, from runtime imports to rules that exist only in a prompt or a store.
@@ -126,7 +131,7 @@ Yours: the folders for the other bricks, whether your MCP server and your worker
 
 **3.** In step 1, `scripts/check-architecture.sh` lists every runtime import outside `src/runtime/` but doesn't fail CI. Why does it only report at this point? *Choose one.*
 
-- **A.** The worker isn't split yet, so a failing check would block every commit until the port exists in step 10.
+- **A.** The worker isn't split yet, so a failing check would block every commit until the port exists in step 12.
 - **B.** A report is enough on its own, because a reviewer can catch a runtime import by eye in every pull request.
 - **C.** Shell scripts can't fail a CI job reliably, so the rule moves into a Vitest test before it is enforced.
 - **D.** Runtime imports are harmless until deploy, so the check only needs to fail on the production branch.
@@ -145,9 +150,9 @@ Yours: the folders for the other bricks, whether your MCP server and your worker
 - **C.** Open several "clean" and "leaks" rows, read the code, and note each row they corrected and why.
 - **D.** Run the golden set on a second runtime; after all, a passing score shows the clean rows really are clean.
 
-**6.** Stockroom's AP desk worker is reached from the portal and by email, and runs on Claude Managed Agents. In the book's terms, what is the worker? *Choose one.*
+**6.** Ledger Desk's bills worker is reached from the portal and by email, and runs on Claude Managed Agents. In the book's terms, what is the worker? *Choose one.*
 
-- **A.** The AP role itself: its contract, skills, tools, records and memory.
+- **A.** The bills role itself: its contract, skills, tools, records and memory.
 - **B.** The Managed Agents session that runs the loop for each invoice.
 - **C.** The portal and the inbox through which people hand it invoices.
 - **D.** The model it calls, since the model is what reads each invoice.
@@ -178,7 +183,7 @@ Yours: the folders for the other bricks, whether your MCP server and your worker
 - **A.** Accept Claude's draft, given that it has seen far more architectures than any one learner has.
 - **B.** Ask Claude for three drafts and keep the one with the fewest boundary rules in it.
 - **C.** Write their own options and choice first, commit them, then let Claude challenge them.
-- **D.** Leave the boundaries until step 10, when the runtime port shows where they must go.
+- **D.** Leave the boundaries until step 12, when the runtime port shows where they must go.
 
 **11.** A worker's case records store the runtime's own session ID as the only link between a case and its conversation. Why does the inventory mark this as a leak? *Choose one.*
 
@@ -191,7 +196,7 @@ Yours: the folders for the other bricks, whether your MCP server and your worker
 
 - **A.** Trust the inventory: a person checked it, and change the script to report 9.
 - **B.** Find the 3 imports the inventory missed, add them as leak rows, and keep the script.
-- **C.** Average the two counts in `NOTES.md` and move on: step 10 removes them all anyway.
+- **C.** Average the two counts in `NOTES.md` and move on: step 12 removes them all anyway.
 - **D.** Delete the 3 extra imports now, so the check and the inventory agree before committing.
 
 **13.** Which description fits a brick, as step 1 uses the word? *Choose one.*
@@ -201,7 +206,7 @@ Yours: the folders for the other bricks, whether your MCP server and your worker
 - **C.** A runtime feature, such as memory or permissions, that the vendor manages.
 - **D.** A file Claude generated that the learner hasn't reviewed line by line yet.
 
-**14.** Stockroom's owner asks, after step 1, how much of the worker must be rewritten. What should the five-sentence answer in `NOTES.md` give? *Choose one.*
+**14.** Ledger Desk's owner asks, after step 1, how much of the worker must be rewritten. What should the five-sentence answer in `NOTES.md` give? *Choose one.*
 
 - **A.** The full inventory table, so the owner can judge each of the 52 rows on their own.
 - **B.** A promise that no rewrite is needed: the worker already runs well on its current runtime.
@@ -217,7 +222,7 @@ Yours: the folders for the other bricks, whether your MCP server and your worker
 
 **2. D.** Scoring from one vendor's events ties the evals to that runtime: a trace only one runtime produces is one of the four leaks. (A) this is how a clean tool should look; nothing in it depends on the runtime; (B) a skill with its source named is shared know-how that any runtime can load; (C) the process engine is a shared brick, and the re-check is a rail, not runtime code. *PCSF-P Domain 1, Bricks, Contracts and the Runtime Seam (1.1 Taking a Worker Apart into Bricks). Read:* [4.1 Six layers, six verbs](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/five-layers/)
 
-**3. A.** The check reports now so its count can be matched with the inventory, and fails from step 10 once there is somewhere legal for runtime code to live. (B) nobody reads every line when agents write the code; that is why the rule is checked by a script; (C) a script fails a job by exiting with a non-zero code; nothing about the language stops it; (D) an import in a shared brick is the leak itself, on every branch, whether or not it is deployed. *PCSF-P Domain 1, Bricks, Contracts and the Runtime Seam (1.1 Taking a Worker Apart into Bricks). Read:* [4.1 Six layers, six verbs](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/five-layers/)
+**3. A.** The check reports now so its count can be matched with the inventory, and fails from step 12 once there is somewhere legal for runtime code to live. (B) nobody reads every line when agents write the code; that is why the rule is checked by a script; (C) a script fails a job by exiting with a non-zero code; nothing about the language stops it; (D) an import in a shared brick is the leak itself, on every branch, whether or not it is deployed. *PCSF-P Domain 1, Bricks, Contracts and the Runtime Seam (1.1 Taking a Worker Apart into Bricks). Read:* [4.1 Six layers, six verbs](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/five-layers/)
 
 **4. C.** A boundary rule names files and imports precisely enough for a script to test it. (A) "carefully" is a wish; a script can't tell careful code from careless code; (B) "small" and "easy" have no threshold a script could check; (D) behaviour is measured by the golden set later, not by a rule about files. *PCSF-P Domain 1, Bricks, Contracts and the Runtime Seam (1.1 Taking a Worker Apart into Bricks). Read:* [4.8 Find each layer in your own app](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/both-ai-vendors/)
 
@@ -235,7 +240,7 @@ Yours: the folders for the other bricks, whether your MCP server and your worker
 
 **11. C.** A brick that should be shared now carries one runtime's format, so a swap breaks it. (A) a session ID is an internal identifier; the problem is whose format it is, not privacy; (B) length isn't the issue; any key would be as fast; (D) expiry varies by runtime; the leak is that the record depends on that runtime at all. *PCSF-P Domain 1, Bricks, Contracts and the Runtime Seam (1.1 Taking a Worker Apart into Bricks). Read:* [32.1 The foundation, not the platform](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-foundation-not-the-platform/)
 
-**12. B.** The two counts must match; a script that finds more than the review means the inventory missed rows. (A) the script reads the code; bending it to the inventory hides real leaks; (C) step 10 needs an inventory that is right, not an averaged count; (D) step 1 maps the worker; it doesn't fix leaks yet, and deleting imports blind can break it. *PCSF-P Domain 1, Bricks, Contracts and the Runtime Seam (1.1 Taking a Worker Apart into Bricks). Read:* [4.8 Find each layer in your own app](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/both-ai-vendors/)
+**12. B.** The two counts must match; a script that finds more than the review means the inventory missed rows. (A) the script reads the code; bending it to the inventory hides real leaks; (C) step 12 needs an inventory that is right, not an averaged count; (D) step 1 maps the worker; it doesn't fix leaks yet, and deleting imports blind can break it. *PCSF-P Domain 1, Bricks, Contracts and the Runtime Seam (1.1 Taking a Worker Apart into Bricks). Read:* [4.8 Find each layer in your own app](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/both-ai-vendors/)
 
 **13. A.** A brick is defined by its job and its contract, not by its folder or its vendor. (B) a folder's packaging says nothing about whether it has one job or a contract; (C) vendor features are what the bricks keep the worker independent of; (D) review status is a workflow matter, not what makes something a brick. *PCSF-P Domain 1, Bricks, Contracts and the Runtime Seam (1.1 Taking a Worker Apart into Bricks). Read:* [4.1 Six layers, six verbs](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/five-layers/)
 
@@ -245,13 +250,14 @@ Yours: the folders for the other bricks, whether your MCP server and your worker
 
 ## Submission checklist
 
-- [ ] The worker and its MCP server run as `bricks-step-01-<part>` on the Neon branch `bricks-step-01`, with the golden set passing as before
+- [ ] The worker and its MCP server run as `bricks-step-01-<part>` on the Neon branch `bricks-step-01`, with the reference day and quiet days passing as before
 - [ ] `INVENTORY.md` covers every file, with every leak quoted and assigned to a step, and the rows you corrected noted in `NOTES.md`
+- [ ] The wake table traces each of the reference day's events to what woke the worker and where its state waited
 - [ ] `ARCHITECTURE.md` written by you, with boundary rules a script can check
-- [ ] `scripts/check-architecture.sh` runs in CI and reports every runtime import outside `src/runtime/`
-- [ ] Stockroom's answer in `NOTES.md`
-- [ ] **Tenant isolation:** the cross-tenant suite you brought passes on `bricks-step-01`
-- [ ] **Evals:** your golden set's score with your existing runner, recorded in `NOTES.md`
+- [ ] `scripts/check-architecture.sh` runs in CI and reports every runtime import outside `src/runtime/` and every model call outside `src/models/`
+- [ ] Ledger Desk's answer in `NOTES.md`
+- [ ] **Tenant isolation:** the cross-tenant suite you brought passes on `bricks-step-01`, Crescent Sweets' look-alike MF-2291 included
+- [ ] **Evals:** the reference day's and quiet days' scores with your existing runner, recorded in `NOTES.md`
 - [ ] **Your prompts:** `PROMPTS.md` holds the prompts you wrote from the brief, in order, with a line on each one you had to rewrite and why
 - [ ] **Decisions:** the Decisions table in `NOTES.md` shows your design call, committed before the code that builds it, with who decided each choice ([how](../docs/design-calls.md))
 - [ ] **Reflection** ([how](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect)): what you learned, what was hard and how you got past it, what you will learn next on your own
@@ -260,7 +266,8 @@ Yours: the folders for the other bricks, whether your MCP server and your worker
 ## References
 
 - [Worker Bricks](../docs/worker-bricks.md)
-- Book: [Chapter 4, The Architecture in One Picture](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/), [Chapter 32, Choosing the Foundation](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/)
+- Book: [Chapter 4, The Architecture in One Picture](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/), [Chapter 32, Choosing the Foundation](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/), [Chapter 40, Composable AI Workers](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/overview/)
+- [Part II's reference day](https://github.com/panaversity/learn-ambient-ai-workers/blob/main/docs/reference-day.md)
 
 ---
 

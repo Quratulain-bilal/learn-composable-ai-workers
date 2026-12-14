@@ -1,6 +1,6 @@
 # Write your own brief
 
-This is an advanced bootcamp. In Part II and the Academy each step gave you prompts to paste; here, from step 1 on, each step gives you a **brief**: what to achieve, the architecture it must have, the rails, your design call, the work in order and the evals that must pass. Turning that into instructions Claude can act on is your job, because it is the job a client pays for. An FDE or a founder never gets a prompt from the customer, only a problem and some constraints.
+This is an advanced bootcamp. In the Academy each step gave you prompts to paste, and Part II gave you fewer; here, from step 1 on, each step gives you a **brief**: what to achieve, the architecture it must have, the rails, your design call, the work in order and the evals that must pass. Turning that into instructions Claude can act on is your job, because it is the job a client pays for. An FDE or a founder never gets a prompt from the customer, only a problem and some constraints.
 
 This page shows how, with step 1 worked through once.
 
@@ -57,21 +57,21 @@ You don't need to paste the conversation, only your prompts, and a line under an
 
 Here are step 1's first two pieces of work, turned into prompts. Use them as a model, then write the rest of step 1, and every later step, yourself.
 
-**From the Start paragraph.** The brief says: copy your worker and its MCP server from your last Part II or Academy step, with the copy rules in `AGENTS.md`, renamed resources, a fresh `.dev.vars`, a Neon branch, today's date, and everything passing before you change anything.
+**From the Start paragraph.** The brief says: copy your ambient worker and its MCP server from your last Part II step, with the copy rules in `AGENTS.md`, renamed resources, a fresh `.dev.vars`, a Neon branch, today's date, and everything passing before you change anything.
 
 ```text
-Read AGENTS.md, especially Step folders. I want my worker from my last completed step in my Part II folder (step-25-capstone-self-improving-worker), with its MCP server, copied into step-01-take-inventory/. Follow the copy rules in AGENTS.md: skip what they list, rename every deployed resource to bricks-step-01-<part>, make a fresh .dev.vars from the example, plan a Neon branch bricks-step-01 from my last branch, and set compatibilityDate to today in UTC. List the plan first and wait for my approval. Done when the typecheck, the tests and my golden set (with my existing runner, from recorded answers) pass as they did before. Don't call a model live, and never commit or push. List anything you couldn't verify.
+Read AGENTS.md, especially Step folders. I want my ambient worker from my last completed step in my Part II fork (learn-ambient-ai-workers/step-16-run-it-anywhere-then-decide), with its MCP server, copied into step-01-take-inventory/. Follow the copy rules in AGENTS.md: skip what they list, rename every deployed resource to bricks-step-01-<part>, make a fresh .dev.vars from the example, plan a Neon branch bricks-step-01 from my last branch, and set compatibilityDate to today in UTC. List the plan first and wait for my approval. Done when the typecheck, the tests and the reference day with its quiet days (with my existing runner, from recorded answers) pass against the frozen answer key as they did before. Don't call a model live, and never commit or push. List anything you couldn't verify.
 ```
 
-(Coming from the Academy? Name your own last step and folder.)
+(Used a Domain Switch Fork in Part II? Copy that worker instead, and run your venture day too.)
 
 **From "The work, in order", item 1.** The brief says: draft the inventory after reading `docs/worker-bricks.md` and book lessons 4.1 and 32.1; nothing is fixed yet. The architecture section says what each row holds.
 
 ```text
-Read docs/worker-bricks.md and book lessons 4.1 and 32.1. Then draft step-01-take-inventory/INVENTORY.md: one row per file or folder, with its brick (from the list in worker-bricks.md), "clean" or "leaks", and for each leak the line that leaks, quoted, its kind (a runtime import, a rule only in a prompt, memory in the runtime's own store, a trace only one runtime produces) and the step that will fix it. Below the table, list every runtime and harness package with the exact version my package.json pins. Done when every file in the step folder has a row. Don't change any code. List the rows you were least sure of, so I check those first.
+Read docs/worker-bricks.md and book lessons 4.1 and 32.1. Then draft step-01-take-inventory/INVENTORY.md: one row per file or folder, with its brick (from the list in worker-bricks.md), "clean" or "leaks", and for each leak the line that leaks, quoted, its kind (a runtime import, a rule only in a prompt, memory in the runtime's own store, a trace only one runtime produces, a duty or pending decision kept in the runtime's session, a model called outside the model port) and the step that will fix it. Below the table, list every runtime and harness package with the exact version my package.json pins. Done when every file in the step folder has a row. Don't change any code. List the rows you were least sure of, so I check those first.
 ```
 
-Notice what the prompts carry over from the brief (the file names, the brick list, the four kinds of leak, the rails) and what you added (your folder names, "wait for my approval", "list the rows you were least sure of"). Item 2 of step 1, checking the inventory yourself, has no prompt at all: some work in every step is yours alone.
+Notice what the prompts carry over from the brief (the file names, the brick list, the six kinds of leak, the rails) and what you added (your folder names, "wait for my approval", "list the rows you were least sure of"). Item 2 of step 1, checking the inventory yourself, has no prompt at all: some work in every step is yours alone.
 
 ---
 

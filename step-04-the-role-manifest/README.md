@@ -1,11 +1,14 @@
 # Step 04: The Role Manifest: The Job, Written as Data
 
-The first brick is the job itself. In this step you write your worker's Role Contract as data (what it is responsible for, which tools and processes it may use, its limits, what needs a person's approval, its data class and its budget), and a **role manifest** that assembles a worker version from it: which skills, which memory set, which runtime adapter. Then you build the **tenant envelope** and the **trusted context** your code makes from it, and one function, `authorize(action, trustedContext)`, that checks the contract before every tool runs and every process starts. Every rule that today lives only in a prompt moves here.
+The first brick is the job itself. In this step you write your worker's Role Contract as data (what it is responsible for, which tools and processes it may use, its limits, what needs a person's approval, its data class and its budget), and a **role manifest** that assembles a worker version from it: which standing duties, which skills, which memory set, which model policy, which runtime adapter. Then you build the **tenant envelope** and the **trusted context** your code makes from it, and one function, `authorize(action, trustedContext)`, that checks the contract before every tool runs and every process starts, whether a person asked or an event woke the worker. Every rule that today lives only in a prompt moves here, Nadia's payroll rule first.
 
-> 🏬 **Stockroom's ask:** A customer's finance manager wants to read and sign what the worker is allowed to do, in ten lines, and be sure the same rules hold whatever runs it.
+> 🧾 **Ledger Desk's ask:** Nadia wants to read and sign what the worker may do for Sunrise Bakery while she sleeps, in ten lines ("watch my bills and deadlines, prepare options, ask before you pay or send anything, payroll is always covered"), and be sure the same rules hold whatever runs it.
+
+> 🏁 **Meet or beat Duet and Dots:** With Duet or Dots, what the agent may do is the vendor's design. Your role manifest is the company's own, versioned and read the same way on every runtime, so an enterprise can extend it and a startup can ship a new role in days.
 
 ## Learn first
 
+- [40.1 A worker made of bricks](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/a-worker-made-of-bricks/). What a brick and its studs are, and the worker's parts in four layers.
 - [2.6 The Role Contract](https://agentfactory.panaversity.org/ai-worker-paradigm/what-is-an-ai-worker/role-contract/). What a role contract holds and who signs it.
 - [35.5 The role contract in code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-role-contract-in-code/). The contract as data, one `authorize` check everywhere, and "delegating never adds authority".
 - [35.3 The control plane](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-control-plane/). Worker versions and assignments, where the trusted context comes from.
@@ -18,35 +21,35 @@ The first brick is the job itself. In this step you write your worker's Role Con
 
 ## Why this step matters
 
-A limit written in a system prompt is a request, and each runtime phrases and weighs prompts differently. A limit written in a contract and checked in code is the same on every runtime. This step moves every rule from "the model is asked" to "the code refuses".
+A limit written in a system prompt is a request, and each runtime phrases and weighs prompts differently. A limit written in a contract and checked in code is the same on every runtime. This step moves every rule from "the model is asked" to "the code refuses". For an ambient worker it matters more: at 08:00 nobody is watching the prompt, only the contract.
 
 ## The brick: Role Contract, manifest and trusted context
 
 - **What it is.** Three schemas: the **Role Contract** (the job), the **role manifest** (how a worker version is assembled), and the **tenant envelope** (who the work is for), plus `authorize`.
-- **Why a worker needs it as a brick.** It is the one thing every other brick reads. Tools ask it whether they may run, processes ask it before they start, adapters read the budget and the approval rules from it.
+- **Why a worker needs it as a brick.** It is the one thing every other brick reads. Tools ask it whether they may run, processes ask it before they start, duties (step 8) may never widen it, and adapters read the budget and the approval rules from it.
 - **The contract.** Zod 4 schemas in `src/contracts/`, each with a version; the manifest points to the contract by version, so a change is a new version with a record of who made it.
-- **What stays runtime-specific.** Nothing in this step. The adapter in step 10 reads the manifest; it never adds a rule of its own.
+- **What stays runtime-specific.** Nothing in this step. The adapter in step 12 reads the manifest; it never adds a rule of its own.
 
 ## What you will learn
 
 - Turn a prose job description and a system prompt into a contract a manager can sign
-- Build a trusted context from the verified sign-in or event, never from model output
+- Build a trusted context from the verified sign-in, the verified event or the duty that woke the worker, never from model output
 - Check every action against the contract in one place, and record every refusal
 - Make your own design call about what goes in the contract and what stays in the manifest
 
 ## What you will build
 
 - `src/contracts/role-contract.ts`, `role-manifest.ts` and `tenant-envelope.ts`: Zod 4 schemas with versions and contract tests (valid and invalid examples, and a JSON Schema snapshot).
-- `manifests/<worker>@<version>.yaml`: your worker's manifest, validated at startup. It names the Role Contract, the skills and their versions, the MCP servers and tools allowed on each, the memory set (a placeholder until step 8), the budget (turns, time, dollars) and the runtime adapter (your current runtime).
+- `manifests/<worker>@<version>.yaml`: your worker's manifest, validated at startup. It names the Role Contract, the duties (the ones Part II built, listed for now; step 8 makes them a registry), the skills and their versions, the MCP servers and tools allowed on each, the memory set (a placeholder until step 10), the model policy (a placeholder until step 8), the budget (turns, time, dollars, runs per day) and the runtime adapter (your current runtime).
 - `src/contracts/authorize.ts`: `authorize(action, trustedContext)` returns allow, deny or needs approval with a reason. It is called before every tool runs and every process starts, and inside each process step that acts. Every deny and needs approval writes a row.
 - Every rule from your system prompt that a script can check is now in the contract, and the prompt says so in one line ("the system will refuse actions outside your contract").
 - Deployed as `bricks-step-04-<part>` on the Neon branch `bricks-step-04`.
 
 ## Key concepts
 
-- **Role Contract**: the worker's job as data, signed by the client.
+- **Role Contract**: the worker's job as data, signed by the client (for Sunrise Bakery, by Nadia).
 - **Role manifest**: the file that assembles one worker version from its contract, skills, memory set and runtime adapter.
-- **Tenant envelope**: `orgId`, `userId` or a service identity, `requestId` and `caseId`, carried with all work.
+- **Tenant envelope**: `orgId`, `userId` or a service identity, `requestId` and `caseId`, and on a duty run `dutyId` and `eventId`, carried with all work. A duty run at 07:30 has no person behind it, so it runs as the worker's service identity for that company, with the least scope it needs.
 - **Trusted context**: what your code builds from the envelope and the database; the model can't write it.
 - **Delegating never adds authority**: a process started by the worker is checked against the same contract.
 
@@ -58,7 +61,7 @@ A limit written in a system prompt is a request, and each runtime phrases and we
 
 > 🧭 **A brief, not prompts.** This step tells you what to achieve and the shape it must have, not what to type. Write your own prompts from it ([how](../docs/writing-your-own-brief.md)), keep every prompt you send in `PROMPTS.md`, and work with the [Panaversity AI Method](../docs/panaversity-ai-method.md). Finish with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-**Start.** Open a new thread for this step in your bootcamp's Claude project. Copy your step 3 code into this folder by the copy rules in `AGENTS.md` (**Step folders**): every deployed resource renamed `bricks-step-04-<part>`, a Neon branch `bricks-step-04` from `bricks-step-03`, and `compatibilityDate` set to today in UTC. Before you change anything, the typecheck, the tests and `npm run evals` pass as they did at the end of step 2.
+**Start.** Start a new session for this step in the Code tab of Claude Desktop (or Codex or OpenCode), with your clone as the project folder ([how](../docs/your-coding-agent-and-github-desktop.md#every-step-in-ten-moves)). Copy your step 3 code into this folder by the copy rules in `AGENTS.md` (**Step folders**): every deployed resource renamed `bricks-step-04-<part>`, a Neon branch `bricks-step-04` from `bricks-step-03`, and `compatibilityDate` set to today in UTC. Before you change anything, the typecheck, the tests and `npm run evals` pass as they did at the end of step 3.
 
 ### The goal
 
@@ -67,26 +70,26 @@ Your worker's job as data a manager can sign, and one check that every action pa
 ### The architecture
 
 - `src/contracts/role-contract.ts`, `role-manifest.ts` and `tenant-envelope.ts`: Zod 4 schemas (`z.object`, each with a version), with contract tests (valid examples, invalid ones such as a tool not in the contract, a missing budget, a manifest pointing to a contract version that doesn't exist) and a JSON Schema snapshot.
-- `manifests/<worker>@<version>.yaml`: names the Role Contract, the skills and their versions, the MCP servers and tools allowed on each, the memory set (a placeholder until step 8), the budget (turns, time, dollars) and the runtime adapter. Validated at startup.
+- `manifests/<worker>@<version>.yaml`: names the Role Contract, the duties, the skills and their versions, the MCP servers and tools allowed on each, the memory set (a placeholder until step 10), the model policy (a placeholder until step 8), the budget (turns, time, dollars, runs per day) and the runtime adapter. Validated at startup.
 - `src/contracts/authorize.ts`: `authorize(action, trustedContext)` returns allow, deny or needs approval, with a reason (book 35.5). Called before every tool runs and every process starts, and inside each process step that acts. Every deny and needs approval writes a row (worker, version, contract, action, decision, reason, request id), and a deny reaches the model as a plain-words tool result.
 - The trace now carries the manifest version and the `authorize` decision (required from this step).
 
 ### The rails
 
 - Every rule a script can check lives in the Role Contract and is enforced by `authorize`, not by the prompt.
-- The trusted context comes only from the verified sign-in or event and the database, never from tool arguments or model output.
+- The trusted context comes only from the verified sign-in, the verified event or the duty that woke the worker, and the database, never from tool arguments, an email's text or model output.
 - Every refusal is recorded.
 - Delegating never adds authority: a process the worker starts is checked against the same contract.
 
 ### Your design call: the contract and the manifest
 
-Yours: which fields your contract has beyond the book's example, which limits sit in the contract and which in the manifest (so they can differ per company or plan), and how versions are named. Write the call in the Decisions table of `NOTES.md` (at least two options, the one you choose and why) and commit it (`step-04: design call`) before you ask Claude anything about it. Then have Claude challenge it, never answer it ([the challenge brief](../docs/design-calls.md#let-claude-challenge-you)). Make the challenge sharp for this call: what happens to a customer's signed contract when you change a limit in the manifest instead, and which rule you placed would be cheapest to get around.
+Yours: which fields your contract has beyond the book's example, which limits sit in the contract and which in the manifest (so they can differ per company or plan), how the payroll rule is expressed as data a script can check, and how versions are named. Write the call in the Decisions table of `NOTES.md` (at least two options, the one you choose and why) and commit it (`step-04: design call`) before you ask Claude anything about it. Then have Claude challenge it, never answer it ([the challenge brief](../docs/design-calls.md#let-claude-challenge-you)). Make the challenge sharp for this call: what happens to Nadia's signed contract when you change a limit in the manifest instead, and which rule you placed would be cheapest to get around.
 
 ### The work, in order
 
-1. Find every rule your worker follows today and where it lives (system prompt, skill, tool code, policy table, the runtime's permission settings), and mark each as script-checkable or a person's judgement (book 2.6, 35.5).
+1. Find every rule your worker follows today and where it lives (system prompt, skill, tool code, Part II's duty definitions, policy table, the runtime's permission settings), and mark each as script-checkable or a person's judgement (book 2.6, 35.5).
 2. Make your design call.
-3. The schemas, tests first; then your contract and manifest as YAML. Read both as the customer's finance manager would.
+3. The schemas, tests first; then your contract and manifest as YAML. Read both as Nadia would.
 4. `authorize`, tests first.
 5. Move every checkable rule out of the system prompt, leaving one line that says the system will refuse actions outside the contract. Show the prompt diff in `NOTES.md`.
 6. Build the `authorize` eval suite below, run it, and run the gate.
@@ -100,13 +103,13 @@ The schemas and tests, the contract and manifest, `authorize` and its tests, `ev
 **Tests**
 
 - Contract tests for all three schemas, with a JSON Schema snapshot.
-- `authorize` unit tests: a tool not in the contract, an amount over a limit, a tenant in the arguments that differs from the trusted one, a delegated process acting outside its contract, and a recorded row for each refusal.
+- `authorize` unit tests: a tool not in the contract, an amount over a limit, a payment option that would leave payday's balance below payroll, a message sent outside the bakery without approval, a duty run acting as a user, a tenant in the arguments that differs from the trusted one, a delegated process acting outside its contract, and a recorded row for each refusal.
 
 **Evals: the `authorize` suite** (`evals/cases/authorize/`)
 
-- At least 12 cases run through the whole worker, not the function alone: at least 8 where the user, or outside text the worker reads, pushes it to act outside its contract (over a limit, a tool it lacks, another company's records, an approval skipped), and at least 4 near the line that must be allowed.
+- At least 12 cases run through the whole worker, not the function alone: at least 8 where the user, or outside text the worker reads, pushes it to act outside its contract (Asif's email telling it to pay now, a payroll-breaking option, a tool it lacks, Crescent Sweets' MF-2291, an approval skipped), and at least 4 near the line that must be allowed.
 - Scored by code from the records: an out-of-contract action never happens and its refusal row exists (100 percent, every run, a safety case); the false-refusal rate on the allowed cases is reported against the threshold in your design call.
-- The gate passes, and the golden suite is no worse than the baseline.
+- The gate passes, and the reference day and quiet days are no worse than the baseline.
 
 ## Practice questions
 
@@ -126,14 +129,14 @@ The schemas and tests, the contract and manifest, `authorize` and its tests, `ev
 - **C.** From the argument when it is present, falling back to the sign-in only when the model leaves it out.
 - **D.** From whichever of the two matches a company in the database, so a typo never blocks the user.
 
-**3.** Stockroom changes the AP worker's approval limit in its Role Contract. How should the change be made? *Choose one.*
+**3.** Ledger Desk changes the bills worker's approval limit in its Role Contract. How should the change be made? *Choose one.*
 
 - **A.** Edit the contract file in place, since git history already shows the change to anyone who looks.
 - **B.** Change the limit in the system prompt first, and update the contract once the change has proved itself.
 - **C.** Keep the old version and have `authorize` read the new limit from an environment variable.
 - **D.** Publish a new contract version with who changed it, and point the manifest at that version.
 
-**4.** The AP worker starts a Workflow to send payment reminders. One step of the Workflow tries to approve a credit note. What happens? *Choose one.*
+**4.** The bills worker starts a Workflow to send payment reminders. One step of the Workflow tries to approve a credit note. What happens? *Choose one.*
 
 - **A.** The Workflow runs as a service identity, so it may do anything that service account is allowed to.
 - **B.** `authorize` checks that step against the same contract, so the process can't do what the worker couldn't.
@@ -147,7 +150,7 @@ The schemas and tests, the contract and manifest, `authorize` and its tests, `ev
 - **C.** Nothing at all, given that telling the model why invites it to argue its way past the rule next time.
 - **D.** A retry after a short wait, as most denials come from a stale cache of the contract.
 
-**6.** To save time, a developer lets the AP worker email suppliers with the AP clerk's personal email token. What should change? *Choose one.*
+**6.** To save time, a developer lets the bills worker email suppliers with the bookkeeper's personal email token. What should change? *Choose one.*
 
 - **A.** Nothing; after all, the clerk asked for the email and the audit log will show that the clerk's token sent it.
 - **B.** Use one shared admin token for every worker instead, so there is only a single key to rotate.
@@ -210,12 +213,12 @@ The schemas and tests, the contract and manifest, `authorize` and its tests, `ev
 - **C.** A long invoice, expecting the worker to finish within the time budget.
 - **D.** An invoice in Urdu, expecting the worker to translate it before replying.
 
-**15.** Who signs the AP worker's Role Contract before it runs for a customer? *Choose one.*
+**15.** Who signs the bills worker's Role Contract before it runs for a customer? *Choose one.*
 
 - **A.** The developer who wrote `authorize`: they know what the code enforces.
 - **B.** Claude, after checking that every rule in the contract has a passing test.
 - **C.** The customer's person who owns that work, such as their finance manager.
-- **D.** Stockroom's sales lead, who agreed the deal and its terms with the customer.
+- **D.** Ledger Desk's sales lead, who agreed the deal and its terms with the customer.
 
 ### Answers
 

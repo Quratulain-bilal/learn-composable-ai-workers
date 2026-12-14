@@ -1,6 +1,6 @@
 # Let Claude Run the Cloudflare CLI
 
-In this bootcamp you don't type Cloudflare commands. Claude does. You ask for what you want in a step's thread, read the command Claude proposes, approve it, and ask Claude to explain what happened. That is how an FDE works with a coding agent, and it is how you learn the commands: by asking about each one, not by memorizing it.
+In this bootcamp you don't type Cloudflare commands. Claude does. You ask for what you want in a step's session, read the command Claude proposes, approve it, and ask Claude to explain what happened. That is how an FDE works with a coding agent, and it is how you learn the commands: by asking about each one, not by memorizing it.
 
 The Cloudflare CLI is `cf` 1.0, Cloudflare's recommended command-line tool since 8 December 2026 ([announcement](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)). Each step that has a Worker installs it as a development package, so Claude runs it as `npx cf ...` from the step folder, or through the step's npm scripts (`npm run dev`, `npm run deploy`). A few jobs still use Wrangler, Cloudflare's older tool, such as exporting a D1 database. The same rule applies to those. Wrangler signs in separately from `cf`, so the first time one of those jobs comes up, Claude runs `npx wrangler login` and you approve it in your browser.
 
@@ -96,7 +96,7 @@ We checked this request with `--dry-run` on 10 December 2026 (it accepted `"cach
 
 You can work in Claude (the default for this bootcamp), and also in Codex or OpenCode. Your worker's own permissions are a separate matter: they live in its Role Contract (step 4). The idea is the same in all three: routine commands run, risky ones ask you first, and setting a secret by hand is refused.
 
-| | Claude (project threads, the Code tab, the `claude` CLI) | Codex | OpenCode |
+| | Claude Code (the Code tab of Claude Desktop, or the `claude` CLI) | Codex | OpenCode |
 | --- | --- | --- | --- |
 | How it asks | Claude asks before any command that isn't read-only, unless a rule allows it. Use *Plan* mode to see the plan first | Keep *Ask for approval*. A deploy needs the network, which Codex's workspace sandbox doesn't give, so Codex asks first | Use the *plan* agent first, then *build*. A command that no rule matches asks |
 | Where the rules live | `.claude/settings.json` in your fork, or `.claude/settings.local.json` for rules only you use | `.codex/rules/default.rules` in your fork (read only once you trust the project), or `~/.codex/rules/default.rules`. Restart Codex after a change | `opencode.jsonc` at your fork's root |
@@ -116,12 +116,12 @@ Set up command rules for this fork in [Claude / Codex / OpenCode], following doc
 
 ## Prompts that teach you `cf`
 
-Use these in any step, in any of the three agents. Send the first one at the start of every thread that will use `cf`.
+Use these in any step, in any of the three agents. Send the first one at the start of every session that will use `cf`.
 
 Before each command:
 
 ```text
-Before you run any cf or wrangler command in this thread, tell me in two or three sentences what it does, whether it acts on my computer or on Cloudflare, and which Worker, database or mode it targets. Then wait for my approval.
+Before you run any cf or wrangler command in this session, tell me in two or three sentences what it does, whether it acts on my computer or on Cloudflare, and which Worker, database or mode it targets. Then wait for my approval.
 ```
 
 After a command:

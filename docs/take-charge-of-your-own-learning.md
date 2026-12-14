@@ -38,7 +38,7 @@ Hold yourself to one rule: **if you can't explain what you submit, you haven't l
 
 ## Before each step: set your own goal
 
-1. Read Stockroom's ask and write your "Done when" sentence in `NOTES.md`, as step 1 of the [Panaversity AI Method](panaversity-ai-method.md) asks.
+1. Read Ledger Desk's ask and write your "Done when" sentence in `NOTES.md`, as step 1 of the [Panaversity AI Method](panaversity-ai-method.md) asks.
 2. Under it, add one line of your own: **"By the end I want to understand …"**. Name one idea from the step you want to be able to explain, not just get working.
 3. Read the step's **Learn first** pages before you start. If one is hard going, note the question it leaves you with. You will answer it during the step.
 
@@ -59,7 +59,7 @@ Being stuck is part of learning, not a sign you should stop. Work through these 
 1. **Read the error or the failed check slowly.** Most of them say exactly what is wrong.
 2. **Ask Claude to explain it before it fixes it:** "Explain this failure in plain words and give me two possible causes. Don't fix it yet." Then decide together which cause to test first.
 3. **Go back to the source.** Reread the step's **Learn first** pages and its official docs links.
-4. **Take a break, then try again.** If you are still stuck after a real effort, [create an issue](https://github.com/panaversity/learn-ai-worker-bricks/issues): name the step, say what you tried, and never paste a key or a token. Explaining what you tried often shows you the answer before anyone replies.
+4. **Take a break, then try again.** If you are still stuck after a real effort, [create an issue](https://github.com/panaversity/learn-composable-ai-workers/issues): name the step, say what you tried, and never paste a key or a token. Explaining what you tried often shows you the answer before anyone replies.
 
 ## When you need an expert and can't find one: interview AI
 
@@ -82,9 +82,9 @@ Before you tag a step, end its `NOTES.md` with three lines, in your own words. T
 2. **Hard:** what was hard, and how you got past it.
 3. **Next on my own:** one thing you will learn next, by yourself, with where you will learn it.
 
-Here is an example from step 11:
+Here is an example from step 13:
 
-> **Learned:** a port is only honest if it says what a runtime can't do; my capabilities list caught a manifest that needed a three-day wait on a runtime that can't hold one.
+> **Learned:** a port is only honest if it says what a runtime can't do; my capabilities list caught a manifest that needed the payroll duty to sleep until the 5th on a runtime that can't hold a run that long.
 > **Hard:** my second adapter changed a tool schema without telling me, and the scores dropped. I found it by comparing the two traces span by span.
 > **Next on my own:** read how the OpenTelemetry generative AI conventions describe agent spans, and whether my trace shape should follow them.
 
