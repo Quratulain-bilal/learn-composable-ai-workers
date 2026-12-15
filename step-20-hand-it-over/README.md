@@ -6,6 +6,8 @@ The last mile. Your worker now sleeps until a duty or an event wakes it, runs on
 
 > 🏁 **Meet or beat Duet and Dots:** A buyer can't inspect inside Duet or Dots. You hand over a worker that the client's security, finance and operations people can each check and sign off, with every brick's contract and evidence in their hands.
 
+> 🎓 **In a class?** This step is part of **class 16 of 17**. Open the [class 16 workspace](../docs/classes/class-16.md) for the day's plan and the brief. In class: work items 1 and 2. At home: work items 3 to 9, the run evidence, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 ## Learn first
 
 - [40.1 A worker made of bricks](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/a-worker-made-of-bricks/). What a brick and its studs are, and the worker's parts in four layers.
@@ -129,7 +131,7 @@ The stop switch and `evals/cases/stop/`, `scripts/build-evidence-pack.ts` and `h
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-P.** Eighteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer them on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises.
+> 📝 **Practice for PCSF-P.** Eighteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 20` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
 **1.** A client wants to stop the bills worker for one subsidiary at once. Where should the stop switch be checked? *Choose one.*
 

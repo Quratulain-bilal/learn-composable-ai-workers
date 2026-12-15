@@ -6,6 +6,8 @@ The field step. Everything so far started from a role someone had already writte
 
 > 🏁 **Meet or beat Duet and Dots:** The vendors sell a general assistant. You start from a real client's vague problem and finish with an adopted outcome. That fit to one business's work is where a serverless ambient worker beats a personal assistant.
 
+> 🎓 **In a class?** This step is part of **class 17 of 17**. Open the [class 17 workspace](../docs/classes/class-17.md) for the day's plan and the brief. In class: work items 1 to 4. At home: work items 5 to 10, the run evidence, the practice questions and `NOTES.md`. Then submit milestone 3. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 If your Academy venture has a real customer, you may run this step with them instead of Indus Wholesale (your discovery from the Academy's steps 11 and 16 is your starting point, not your finished discovery); say who in `NOTES.md`, and add the founder's part at the end of the brief.
 
 ## Learn first
@@ -138,7 +140,7 @@ Everything in `field/`, `src/field/` (the contract schema), `scripts/outcome-rep
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-P.** Fifteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer them on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises.
+> 📝 **Practice for PCSF-P.** Fifteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 21` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
 **1.** A prospect's finance director writes: "Exceptions eat the team's week. We think AI can help." What should your first meeting produce? *Choose one.*
 

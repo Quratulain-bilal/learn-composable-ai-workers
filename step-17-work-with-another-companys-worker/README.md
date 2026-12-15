@@ -6,6 +6,8 @@ Inside one company, your workers share a platform, a tenant envelope and a set o
 
 > 🏁 **Meet or beat Duet and Dots:** Duet and Dots work inside one person's account. Your worker works with another company's agent over A2A, an open protocol, and the other agent can grant it nothing. Businesses need exactly this, and a personal assistant doesn't offer it.
 
+> 🎓 **In a class?** This step is part of **class 13 of 17**. Open the [class 13 workspace](../docs/classes/class-13.md) for the day's plan and the brief. In class: work items 1 and 2. At home: work items 3 to 8, the run evidence, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > 🤝 **The partner.** You can't ask a real supplier to stand up an agent for your bootcamp. Pair with a classmate: each of you runs the other's partner, with their own Worker, agent card and credentials. Or build a stand-in partner yourself as a separate Worker, `bricks-step-17-partner`, kept outside your worker's code. Either way, label every result from it as **simulation evidence**, as in step 21's case pack.
 
 ## Learn first
@@ -139,7 +141,7 @@ Yours: the shape of the relationship. Decide whether your worker only calls part
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-P.** Eighteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer them on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises.
+> 📝 **Practice for PCSF-P.** Eighteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 17` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
 **1.** Your bills worker must send a claim to Metro Flour's dispute agent. Which protocol fits, and why? *Choose one.*
 

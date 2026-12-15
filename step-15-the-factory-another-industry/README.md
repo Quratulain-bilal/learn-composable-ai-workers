@@ -6,6 +6,8 @@ The bricks earn their keep when someone else can build the next worker with them
 
 > 🏁 **Meet or beat Duet and Dots:** A startup can't build its own product on Duet or Dots. With your bricks, a second ambient worker for another industry is mostly the same bricks in a new arrangement. This is how a small team serves many markets at a cost per job, not per seat.
 
+> 🎓 **In a class?** This step is part of **class 11 of 17**. Open the [class 11 workspace](../docs/classes/class-11.md) for the day's plan and the brief. In class: work items 1 and 2. At home: work items 3 to 7, the run evidence, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 ## Learn first
 
 - [40.8 The AI worker factory](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-ai-worker-factory/). What a second team may change (duties, skills, records' content) and may not (`authorize`, the floors), a second pair of hands, brick findings, and the reuse ratio.
@@ -130,7 +132,7 @@ One more call, made and challenged the same way, with its own row in the Decisio
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-P.** Fifteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer them on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises.
+> 📝 **Practice for PCSF-P.** Fifteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 15` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
 **1.** A learner's collections worker seems to need nine new tools. What should they do? *Choose one.*
 

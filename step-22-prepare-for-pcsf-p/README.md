@@ -6,6 +6,8 @@ You have built an ambient worker from bricks: duties and intake that wake it, an
 
 > 🏁 **Meet or beat Duet and Dots:** The exam tests the judgment behind every meet-or-beat line in this bootcamp: when contracts, runtimes, models and evidence make your worker the better choice for a company, and when they don't.
 
+> 🎓 **In a class?** This step isn't part of a class: you do it at home, on your own, after **class 17 of 17** and its milestone submission. Sit Mock A and Mock B timed, in the practice-questions skill's timed mode or on paper, at least two days apart, and keep `work/`, `PROMPTS.md` and `NOTES.md` as below. Studying on your own? Follow the step as written ([semester edition](../docs/semester-edition.md)).
+
 > ⏱️ **Time.** About 14 to 20 hours: 3 for the map, 6 to 10 for revision, 1 for the scorer, and two 2-hour sittings with their reviews.
 
 > 🧭 **No deploy.** This step adds no code to the worker, creates no Worker, Neon branch or database, and changes nothing in steps 1 to 21. Your work goes in `step-22-prepare-for-pcsf-p/work/` in your fork.
@@ -89,7 +91,7 @@ An honest verdict on your readiness for PCSF-P, built from evidence: every objec
 
 ### The rails
 
-- **Mocks are sat once, closed book.** No notes, no AI, no other tabs, 120 minutes, a basic calculator only. Don't open a mock's `answers.md` until its time is up, and don't let Claude open either mock before you have sat it.
+- **Mocks are sat once, closed book.** No notes, no AI, no other tabs, 120 minutes, a basic calculator only. Don't open a mock's `answers.md` until its time is up, and don't let Claude open either mock before you have sat it. The one exception is the bootcamp's [practice-questions skill](../docs/practice-questions.md) in its timed mode: it shows one question at a time, word for word, gives no verdict or help until you finish, and writes your answers to `work/sittings.md` for your scorer.
 - **Revision comes from the steps, not the mocks.** A miss sends you to the step and section its explanation names.
 - **Explanations without AI.** For each weak objective, write the explanation yourself first; only then may Claude challenge it.
 - **No changes to the worker.** This step touches only `work/` and `PROMPTS.md`.
@@ -104,7 +106,7 @@ You decide how to split your revision hours across the objectives, from your evi
 2. **Score the practice questions by objective.** Sit every step's practice questions again without looking at the answers, then group your results by the PCSF-P objective each answer names. Any objective under 70 percent, or rated 1, is weak.
 3. **Revise.** For each weak objective, re-read the step's Key concepts and brief, then write in `work/revision.md`, without AI: what the rule or brick is, why it exists, the design call you made in your fork and what you would change now. Then ask Claude to challenge each explanation with a case you haven't seen.
 4. **Build the scorer.** `work/score.ts` reads a mock's answer key and domain table from its `answers.md`, and your answers from `work/sittings.md`, and prints right answers and percent per domain, the total, and whether the gate holds for that mock. Test it on a made-up sitting whose result you worked out by hand.
-5. **Sit Mock A** ([questions](mock-a/questions.md)) under exam conditions. Score it with your scorer. Log every miss in `work/missed-a.md` with its cause, and revise each from the step its explanation names.
+5. **Sit Mock A** ([questions](mock-a/questions.md)) under exam conditions, on paper or in the practice-questions skill's timed mode (`mock a`). Score it with your scorer. Log every miss in `work/missed-a.md` with its cause, and revise each from the step its explanation names.
 6. **Sit Mock B** ([questions](mock-b/questions.md)) at least two days later, the same way. Score it and log misses in `work/missed-b.md`.
 7. **Decide.** In `work/booking.md`: the gate, met or not; your weakest domain on each mock; and either your booking date or a dated plan for what you will revise before you sit the exam.
 

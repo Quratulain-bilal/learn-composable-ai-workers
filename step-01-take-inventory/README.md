@@ -6,6 +6,8 @@ Before you change anything, you find out what your worker is made of. In this st
 
 > 🏁 **Meet or beat Duet and Dots:** Duet and Dots are one sealed product each: you can't see their parts or move them. This step maps your worker onto bricks, so every part of the bar you meet in Part II becomes a part you own, can test and can move.
 
+> 🎓 **In a class?** This step is part of **class 1 of 17**, with step 00. Open the [class 1 workspace](../docs/classes/class-01.md) for the day's plan and the brief. In class: work items 1 to 4. At home: work items 5 and 6, the run evidence, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 ## Learn first
 
 - [40.1 A worker made of bricks](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/a-worker-made-of-bricks/). What a brick and its studs are, and the one brick that belongs to a vendor.
@@ -113,7 +115,7 @@ Yours: the folders for the other bricks, whether your MCP server, your worker an
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-P.** Fourteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer them on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises.
+> 📝 **Practice for PCSF-P.** Fourteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 1` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
 **1.** A team made its bills worker "portable" by wrapping the Agent SDK client in an interface. The first real swap found a tool that imports SDK types, an approval limit written only in the system prompt, and memories kept in the vendor's store. What should the team have done before writing the interface? *Choose one.*
 

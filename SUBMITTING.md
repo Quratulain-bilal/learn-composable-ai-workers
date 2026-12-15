@@ -62,7 +62,9 @@ When a step is finished and its evidence committed, tag it in GitHub Desktop: in
 
 ## 8. Submit your work
 
-You submit **once**, through the form.
+On your own, you submit **once**, at the end, through the form. **In a class** you submit after each milestone, after classes 6, 10 and 17 ([the semester edition](docs/semester-edition.md)), by updating the same form with the last step you finished; each later submission adds to the one before. Tags and grading are the same either way.
+
+**Before each submission,** ask the [work-checker skill](docs/work-checker.md) to check every step you are submitting. It checks the files, the run evidence, `PROMPTS.md`, `NOTES.md`, secrets and the rails it can read in code; it never fixes, commits or pushes, and a clean report doesn't replace the grader.
 
 **📝 Submission form:** the link will be added here before the first cohort starts.
 

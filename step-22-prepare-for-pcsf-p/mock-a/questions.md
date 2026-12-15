@@ -1,6 +1,6 @@
 # PCSF-P Mock A: Questions
 
-> ⏱️ **Sit it like the real exam.** 70 questions, 120 minutes, closed book: no notes, no AI tools, no other tabs, a basic calculator only. Write your answers on paper or in `work/sittings.md` as you go (for example `1. B`), and don't open [answers.md](answers.md) until the 120 minutes are up.
+> ⏱️ **Sit it like the real exam.** 70 questions, 120 minutes, closed book: no notes, no AI tools, no other tabs, a basic calculator only. Write your answers on paper or in `work/sittings.md` as you go (for example `1. B`), and don't open [answers.md](answers.md) until the 120 minutes are up. Or sit it in the bootcamp's [practice-questions skill](../../docs/practice-questions.md) in timed mode: one question at a time, no verdict and no help until you finish, with your answers written to `work/sittings.md`.
 
 > 📝 **About this mock.** It follows the domain weights in the [PCSF-P exam guide](../../docs/pcsf-p-exam-guide.md) and covers all 38 objectives. It shares no question with Mock B or with any step's practice questions, so your scores on the two mocks can be compared. Claude wrote the questions for this bootcamp; they are not taken from the exam, and a human expert has not yet checked the answer key.
 

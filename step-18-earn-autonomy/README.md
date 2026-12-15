@@ -6,6 +6,8 @@ Until now each worker's authority was fixed when you wrote its manifest: below a
 
 > 🏁 **Meet or beat Duet and Dots:** In both products, how much the agent may do alone follows the vendor's design. Your worker earns autonomy per duty from its own record, and loses it fast after a mistake, under rules the company sets.
 
+> 🎓 **In a class?** This step is part of **class 14 of 17**. Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan and the brief. In class: work items 1 and 2. At home: work items 3 to 11, the run evidence, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 ## Learn first
 
 - [38.4 When to interrupt](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/when-to-interrupt/). Measured alerts and the initiative a duty has earned.
@@ -144,7 +146,7 @@ Yours: the action types for each worker (how fine-grained), the evidence that ea
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-P.** Fifteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer them on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises.
+> 📝 **Practice for PCSF-P.** Fifteen scenario questions on what this step builds, in the style of the PCSF-P exam (Panaversity Certified Startup Founders Professional), enough to cover the step's key ideas. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-P domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 18` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
 **1.** After a deploy, `authorize` can't read Karachi Foods' autonomy ledger. The bills worker had earned `execute` on `invoice.match` there. Which rung does `authorize` use until the ledger can be read? *Choose one.*
 

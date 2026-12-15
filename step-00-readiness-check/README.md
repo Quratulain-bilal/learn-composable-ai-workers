@@ -4,6 +4,8 @@ This bootcamp never starts from zero: you take apart the ambient worker you buil
 
 > 🧾 **Ledger Desk's ask:** Crescent Sweets, Ledger Desk's second customer, has asked to run the worker on a runtime of its choice, and a physiotherapy clinic wants a worker of its own. Before Ledger Desk promises either, it wants to know what you already have and what you would have to build.
 
+> 🎓 **In a class?** This step is part of **class 1 of 17**, with step 1. Open the [class 1 workspace](../docs/classes/class-01.md) for the day's plan and the brief. In class: instructions 1 to 3. At home: instruction 4 and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 ## How it works
 
 1. **Set up.** Fork and clone this repo and open it in the Code tab of Claude Desktop ([Build it with Claude](#build-it-with-claude), instructions 1 and 2).
@@ -90,6 +92,14 @@ Your fork, cloned and open in the Code tab of Claude Desktop (or Codex or OpenCo
 Read AGENTS.md and docs/worker-bricks.md. In two short paragraphs, tell me what this bootcamp will ask of my ambient worker, and which of the five readiness checks in step-00-readiness-check/README.md you can help me test from my files. Don't change any file.
 ```
 
+Your fork also brings the bootcamp's two skills, in `.claude/skills/` for Claude Code and `.agents/skills/` for Codex: the [work-checker](../docs/work-checker.md), which checks a step before you commit it, and [practice-questions](../docs/practice-questions.md), which asks you a step's questions one at a time and, in step 22, runs Mock A and Mock B as timed sittings. Check both work, in the same session:
+
+```text
+Run the work-checker skill's self-test and the practice-questions skill's self-test, and tell me how many tests each passed. Then use the work-checker skill to check step-00-readiness-check, without --run. Don't change any file.
+```
+
+(In the chat tab, upload `skills/work-checker-skill.zip` and `skills/practice-questions-skill.zip` in **Settings → Capabilities** instead.)
+
 **3. Run the checks.** Take each check's test. For check 1, ask:
 
 ```text
@@ -105,6 +115,7 @@ Run the day yourself after approving the command, and write the score in `NOTES.
 - [ ] `NOTES.md` has the five checks, with results
 - [ ] `NOTES.md` names your worker's current runtime, its runtime and model packages, and its reference-day and quiet-day scores
 - [ ] Your four answers for check 5, in your own words
+- [ ] The two bootcamp skills pass their self-tests in your session (work-checker and practice-questions)
 - [ ] **Reflection** ([how](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect)): what you learned, what was hard and how you got past it, what you will learn next on your own
 - [ ] Tagged `step-00-done` and pushed
 
