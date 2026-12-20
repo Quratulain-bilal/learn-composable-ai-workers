@@ -50,6 +50,12 @@ Customers don't want to be in the software business. They want the work done. In
 
 > **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
 
+Three more lines guide how you work in this bootcamp:
+
+- **Humans define intent. AI Workers execute. Humans verify outcomes.** How people and AI Workers share the work.
+- **Build. Govern. Verify. Improve.** How you look after an AI Worker over its whole life. The [Panaversity AI Method](docs/panaversity-ai-method.md#what-each-step-leaves-behind) shows the steps where you do each part.
+- **The platforms are rented. The knowledge and the controls are yours.** Why you keep the knowledge, the rules and the tests yourself, whatever model or platform runs the work.
+
 ## The bricks
 
 **What a brick is.** A brick is a **reusable component**: code in your repo (for example `src/records/`, `src/duties/`, `src/commerce/`) that every worker you build, on every runtime, uses as it is. What makes it a brick rather than just some code is its **studs**, the **contract** it is held to: a versioned Zod 4 schema in `src/contracts/`, a contract test, and an eval suite that must pass on every runtime adapter. Two more words keep the idea honest:
