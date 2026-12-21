@@ -487,7 +487,13 @@ def git_findings(step, n):
 
 def run_cmd(cmd, cwd, timeout=900):
     try:
-        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, shell=isinstance(cmd, str))
+        # Windows: `npm` is npm.CMD, which CreateProcess won't run from a bare
+        # name in a list, so resolve it to its full path first.
+        if isinstance(cmd, (list, tuple)) and cmd and not os.path.isabs(str(cmd[0])):
+            resolved = shutil.which(str(cmd[0]))
+            if resolved: cmd = [resolved, *list(cmd[1:])]
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=timeout, shell=isinstance(cmd, str))
         return r.returncode, (r.stdout + r.stderr)
     except subprocess.TimeoutExpired:
         return 124, "timed out"
@@ -528,7 +534,9 @@ def run_findings(step, n):
         out.append((None, "Live model runs", "not run: `npm run evals` reads recorded answers, and the checker never calls a model. Live runs on each provider are yours, inside the budget you approved"))
     for arch in [p for p in walk(step) if p.replace(os.sep, "/").endswith("scripts/check-architecture.sh")]:
         d = os.path.dirname(os.path.dirname(arch))
-        code, text = run_cmd(["bash", os.path.relpath(arch, d)], d, 300)
+        # Forward slashes: a backslash is an escape character to sh, so
+        # `scripts\check-architecture.sh` would reach bash as `scriptscheck-architecture.sh`.
+        code, text = run_cmd(["bash", os.path.relpath(arch, d).replace(os.sep, "/")], d, 300)
         out.append((code == 0, f"`{arch}` passes", f"it exited with code {code}: " + " | ".join(tail(text, 4))[:400]))
         if n < PORTS_STEP:
             rt, md, _, _ = leaks(step)
@@ -711,8 +719,12 @@ def cmd_selftest(a):
     def w(path, text):
         p = os.path.join(root, path); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w", encoding="utf-8").write(text)
     def run(*args, cwd=None, env=None):
-        r = subprocess.run([sys.executable, "-I", me, *args], cwd=cwd or root, capture_output=True, text=True, env=env)
-        return r.returncode, r.stdout + r.stderr
+        # -X utf8=1, not PYTHONUTF8: `-I` ignores PYTHON* variables, so the child
+        # would otherwise write the locale codec (cp1252 on Windows) while this
+        # process decodes UTF-8 and dies on the first non-ASCII byte.
+        r = subprocess.run([sys.executable, "-I", "-X", "utf8=1", me, *args], cwd=cwd or root,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+        return r.returncode, (r.stdout or "") + (r.stderr or "")
     has_git = shutil.which("git") is not None
     def commit(msg):
         if not has_git: return
@@ -899,7 +911,9 @@ def cmd_selftest(a):
         c, o = run("secrets", bad)
         case("secrets finds both planted secrets", o.count("looks like") >= 2 or o.count("| `") >= 2)
         c, o = run("stepcheck", good, "--save", f"{good}/step-check.md")
-        t = open(os.path.join(root, good, "step-check.md")).read()
+        # encoding matters: the report is written as UTF-8, and reading it back in
+        # the locale codec (cp1252 on Windows) mangles it and breaks the seal.
+        t = open(os.path.join(root, good, "step-check.md"), encoding="utf-8").read()
         case("a saved report carries a valid seal", sealed_ok(t) is True)
         case("an edit above the seal is caught", sealed_ok(t.replace("Exceptions", "Exception")) is False)
         c, o = run("stepcheck", ".", cwd=os.path.join(root, good))
