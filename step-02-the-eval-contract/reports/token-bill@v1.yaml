@@ -1,0 +1,25 @@
+# Token bill - the reference day (step 9)
+
+Recorded 17 December 2026.
+
+```yaml
+bill: reference-day-tokens
+version: 1
+date: 2026-12-17
+tenant: org:sunrise-bakery
+day: "2027-03-03"
+replay:
+  label: measured
+  model_calls: 11 # one per task-opening event in scripts/replay.ts
+  note: "60 deliveries: 59 processed, 1 duplicate; the duplicate and the 49 routine receipts reached no model"
+live_tokens:
+  label: unavailable
+  note: "no live provider run was approved in this session, so no token counts exist to reconcile with AI Gateway"
+gateway_reconciliation:
+  label: unavailable
+  note: "needs the live run's AI Gateway records"
+```
+
+The replay's own count is code-side and exact; the token bill proper (input,
+output, cached, per provider) stays empty until a live run is approved and
+its AI Gateway records are reconciled against it - never estimated.

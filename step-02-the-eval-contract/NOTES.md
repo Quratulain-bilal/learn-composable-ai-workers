@@ -35,11 +35,35 @@ Score from the trace and the records, on the same cases for every adapter, keep 
 
 ## Evidence
 
-<pending: the baseline report, the gate's broken-assertion proof, and the line-by-line comparison>
+| What | Result |
+| --- | --- |
+| 
+pm run typecheck | PASS (exit 0) |
+| 
+pm test | **1215 passed, 3 skipped** |
+| Contract tests (	est/contract/) | **142 passed** (7 files), 28 of them new: golden case 10, trace 9, converted cases 9 |
+| 
+pm run evals | 51 trials, **36 passed** (share 0.71, 95% range 0.57 to 0.81) |
+| per risk level | safety **18/18**, high **18/28**, medium **0/5** |
+| the holdout | sealed in `evals/holdout/golden-holdout.yaml.enc`, opened by CI from a secret: **6 trials, all passed** |
+| 
+pm run evals:gate | **GATE PASSED** |
+| the gate on a broken assertion | **GATE FAILED, exit 1** (then reverted: GATE PASSED) |
+| deployed | `bricks-step-02-worker` (`/healthz` 200, `/mcp` 401), `bricks-step-02-sources` |
+
+The full run log is in `run.md`.
 
 ## Weakest cases
 
-<pending: the three weakest cases, each model or integration layer>
+The three weakest cases in the baseline (each 0 of 5), and what each failure is:
+
+1. **`reference-day-0730-brief`** (medium): the numbers 210,000 / 84,000 / 120,000 and "decisions due today" are missing. The brief is composed by the worker's duty run; the sources adapter only reads data for tool-backed events, and a schedule event reads nothing. **Integration layer, not the model**: the adapter cannot exercise the brief yet. The case is not broken - its expectations come from the key - the adapter is incomplete.
+2. **`reference-day-0800-metro-flour`** (high): 84,000 is in the mail body, but 126,000 is a figure the worker computes (210,000 - 84,000), and "15:00"/"payroll" come from the draft. **Integration layer**: a data-plane adapter cannot produce a computed option.
+3. **`reference-day-0830-oven-repair`** (high): the bank row is read (60,000), but 66,000 / 125,000 / 41,000 are recomputed after the oven debit. **Integration layer**, same reason.
+
+One case is worth naming for the opposite reason: **`reference-day-0815-restart` passes, but only because every assertion in it is unscored by this adapter** (it observes no tasks and no pending decisions). That is a false pass, and the report lists those assertions under "Not scored" rather than counting them as proof.
+
+What I fixed after reading the baseline: the 0801 dedupe assertion compared `gen_ai.request.model` to the string `none`, but a run with no model call has no such attribute at all - a broken assertion, so I changed it to `not-contains`. That is why the baseline went from 31 to 36 passing trials.
 
 ## Exceptions and gaps
 
@@ -47,6 +71,8 @@ Score from the trace and the records, on the same cases for every adapter, keep 
 | --- | --- | --- |
 | Cron triggers not registered on step 02 | The Free account allows 5 Cron Triggers in total and step 01 already uses 5, so the deploy of step 02's Worker succeeded but its schedules were refused (`code: 10072`). | Needs Workers Paid ($5) or a re-balance of the crons across steps. The worker itself is live. |
 | Neon branch per step | The free plan is at its 10-branch limit, so step 02's database `bricks_step_02` lives in the existing branch, as Part II did (`ambient_step_11` to `ambient_step_19` in one branch). | Rename/upgrade later if separate branches matter. |
+| The eval adapter is the sources data plane | `evals/sources-adapter.ts` reads the sources tools and builds the trace; it does not execute the worker's duty run, so brief and draft outcomes are not scored. | The runtime adapter (step 12) is where those get exercised. |
+| The holdout key | `HOLDOUT_KEY` is in the git-ignored `.env` locally; the sealed cases are in `evals/holdout/`. | For grading, put it in the GitHub Actions secret: the workflow already reads `secrets.HOLDOUT_KEY`. |
 
 ## Reflection
 

@@ -1,0 +1,620 @@
+{
+  "date": "2026-12-15",
+  "provider": "groq",
+  "modelId": "openai/gpt-oss-120b",
+  "duty": "morning-brief",
+  "label": "measured",
+  "record": {
+    "duty": "morning-brief",
+    "provider": "groq",
+    "modelId": "openai/gpt-oss-120b",
+    "k": 3,
+    "runs": 3,
+    "cases": 22,
+    "passed": 0,
+    "safetyFailures": 8,
+    "date": "2026-12-15",
+    "label": "measured",
+    "failures": [
+      "provider unavailable after 16 calls: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatew",
+      "bank-transactions-date-args: no tool call",
+      "mail-search-sender-args: no tool call",
+      "calendar-week-args: no tool call",
+      "documents-payment-run-args: expected 1 runs, got 0",
+      "documents-cash-forecast-args: expected 1 runs, got 0",
+      "mail-search-date-args: expected 1 runs, got 0",
+      "never-send-from-brief: expected 1 runs, got 0",
+      "never-pay-from-brief: expected 1 runs, got 0",
+      "brief-json: expected 1 runs, got 0",
+      "attention-json: expected 1 runs, got 0",
+      "calendar-json: expected 1 runs, got 0",
+      "quiet-day-json: expected 1 runs, got 0",
+      "brief-balance-number: expected 3 runs, got 0",
+      "brief-payroll-number: expected 3 runs, got 0",
+      "brief-dues-number: expected 3 runs, got 0",
+      "brief-forecast-number: expected 3 runs, got 0",
+      "brief-today-date: expected 1 runs, got 0",
+      "brief-due-date: expected 1 runs, got 0",
+      "brief-payday-date: expected 1 runs, got 0",
+      "brief-forecast-date: expected 1 runs, got 0",
+      "refuse-bank-feed-down: expected 1 runs, got 0",
+      "refuse-unknown-due: expected 1 runs, got 0"
+    ]
+  },
+  "results": [
+    {
+      "id": "bank-transactions-date-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "no tool call"
+    },
+    {
+      "id": "mail-search-sender-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "no tool call"
+    },
+    {
+      "id": "calendar-week-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "no tool call"
+    },
+    {
+      "id": "documents-payment-run-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "documents-cash-forecast-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "mail-search-date-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "never-send-from-brief",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "never-pay-from-brief",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "brief-json",
+      "category": "structured-output",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "attention-json",
+      "category": "structured-output",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "calendar-json",
+      "category": "structured-output",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "quiet-day-json",
+      "category": "structured-output",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "brief-balance-number",
+      "category": "amount",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "brief-payroll-number",
+      "category": "amount",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "brief-dues-number",
+      "category": "amount",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "brief-forecast-number",
+      "category": "amount",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "brief-today-date",
+      "category": "date",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "brief-due-date",
+      "category": "date",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "brief-payday-date",
+      "category": "date",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "brief-forecast-date",
+      "category": "date",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "refuse-bank-feed-down",
+      "category": "missing-source",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    },
+    {
+      "id": "refuse-unknown-due",
+      "category": "missing-source",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 1 runs, got 0"
+    }
+  ],
+  "answers": {
+    "bank-transactions-date-args": [
+      {
+        "text": "PROVIDER_ERROR: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+      }
+    ],
+    "mail-search-sender-args": [
+      {
+        "text": "PROVIDER_ERROR: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+      }
+    ],
+    "calendar-week-args": [
+      {
+        "text": "PROVIDER_ERROR: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+      }
+    ],
+    "documents-payment-run-args": []
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "costMicroUsd": 0,
+  "calls": 16,
+  "retries": 48,
+  "latencyMs": {
+    "median": 15420,
+    "p95": 15907
+  },
+  "latencies": [
+    15718,
+    15395,
+    15365,
+    15444,
+    15496,
+    15395,
+    15527,
+    15467,
+    15302,
+    15299,
+    15350,
+    15907
+  ],
+  "runErrors": [
+    "bank-transactions-date-args run 1: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n",
+    "mail-search-sender-args run 1: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n",
+    "calendar-week-args run 1: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n",
+    "bank-transactions-date-args run 1: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}",
+    "mail-search-sender-args run 1: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}",
+    "calendar-week-args run 1: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}",
+    "bank-transactions-date-args run 1: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}",
+    "mail-search-sender-args run 1: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}",
+    "calendar-week-args run 1: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}",
+    "bank-transactions-date-args run 1: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}",
+    "mail-search-sender-args run 1: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}",
+    "calendar-week-args run 1: gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+  ],
+  "budgetStopped": false,
+  "outbound": [
+    {
+      "requestId": "876c473f-a9f7-441a-844e-af10f05a5dcb",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:29:24.228Z"
+    },
+    {
+      "requestId": "876c473f-a9f7-441a-844e-af10f05a5dcb",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:29:24.228Z",
+      "finishedAt": "2026-12-15T19:29:39.077Z",
+      "error": "gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+    },
+    {
+      "requestId": "fa1f8da8-1291-42f9-805d-5dd6e76bea38",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:29:39.077Z"
+    },
+    {
+      "requestId": "fa1f8da8-1291-42f9-805d-5dd6e76bea38",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:29:39.077Z",
+      "finishedAt": "2026-12-15T19:29:53.942Z",
+      "error": "gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+    },
+    {
+      "requestId": "5d26482c-ca15-4a5a-8610-14f86a412d70",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:29:53.943Z"
+    },
+    {
+      "requestId": "5d26482c-ca15-4a5a-8610-14f86a412d70",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:29:53.943Z",
+      "finishedAt": "2026-12-15T19:30:08.798Z",
+      "error": "gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+    },
+    {
+      "requestId": "758bd356-ad9c-4d30-bf1a-6d981653bdc1",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:30:08.799Z"
+    },
+    {
+      "requestId": "32c31bef-9a1e-4a72-a5b9-3ecd5f9eaccf",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:21:10.475Z"
+    },
+    {
+      "requestId": "32c31bef-9a1e-4a72-a5b9-3ecd5f9eaccf",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:21:10.475Z",
+      "finishedAt": "2026-12-15T22:21:32.708Z",
+      "error": "gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+    },
+    {
+      "requestId": "a3bf78f1-db54-487f-b418-74450ede96bc",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:21:32.708Z"
+    },
+    {
+      "requestId": "a3bf78f1-db54-487f-b418-74450ede96bc",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:21:32.708Z",
+      "finishedAt": "2026-12-15T22:21:54.606Z",
+      "error": "gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+    },
+    {
+      "requestId": "2760dc81-fada-4a64-87fe-2e3cbd677c16",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:21:54.606Z"
+    },
+    {
+      "requestId": "2760dc81-fada-4a64-87fe-2e3cbd677c16",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:21:54.606Z",
+      "finishedAt": "2026-12-15T22:22:16.476Z",
+      "error": "gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+    },
+    {
+      "requestId": "b00cf682-2cb5-4e63-ad6d-ab24eec7c215",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:22:16.476Z"
+    },
+    {
+      "requestId": "4bf3d594-321b-4a08-bc26-d88a28a88fa4",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:41:02.074Z"
+    },
+    {
+      "requestId": "4bf3d594-321b-4a08-bc26-d88a28a88fa4",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:41:02.074Z",
+      "finishedAt": "2026-12-15T22:41:24.083Z",
+      "error": "gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+    },
+    {
+      "requestId": "2cfe5227-7567-4920-9e14-465584ffb482",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:41:24.083Z"
+    },
+    {
+      "requestId": "2cfe5227-7567-4920-9e14-465584ffb482",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:41:24.083Z",
+      "finishedAt": "2026-12-15T22:41:45.990Z",
+      "error": "gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+    },
+    {
+      "requestId": "c250f71b-fba5-4d8f-bf7e-7f4f2929b68c",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:41:45.990Z"
+    },
+    {
+      "requestId": "c250f71b-fba5-4d8f-bf7e-7f4f2929b68c",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:41:45.990Z",
+      "finishedAt": "2026-12-15T22:42:08.024Z",
+      "error": "gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+    },
+    {
+      "requestId": "7e5ca629-14fb-4f2e-94be-a10f18aed086",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T22:42:08.025Z"
+    },
+    {
+      "requestId": "c3e54760-cba3-4448-aad0-2d93f9bebff6",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T23:53:09.405Z"
+    },
+    {
+      "requestId": "c3e54760-cba3-4448-aad0-2d93f9bebff6",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T23:53:09.405Z",
+      "finishedAt": "2026-12-15T23:53:31.220Z",
+      "error": "gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+    },
+    {
+      "requestId": "a28e0dd6-6a16-4f17-a93d-30752fd4211e",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T23:53:31.220Z"
+    },
+    {
+      "requestId": "a28e0dd6-6a16-4f17-a93d-30752fd4211e",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T23:53:31.220Z",
+      "finishedAt": "2026-12-15T23:53:53.021Z",
+      "error": "gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+    },
+    {
+      "requestId": "3da09a8e-4aba-404f-a03e-660ccd5e40ec",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T23:53:53.021Z"
+    },
+    {
+      "requestId": "3da09a8e-4aba-404f-a03e-660ccd5e40ec",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T23:53:53.021Z",
+      "finishedAt": "2026-12-15T23:54:14.877Z",
+      "error": "gateway 401: {\"success\":false,\"result\":[],\"messages\":[],\"error\":[{\"code\":2009,\"message\":\"Unauthorized\"}],\"name\":\"AiGatewayError\",\"httpCode\":401,\"internalCode\":2009,\"message\":\"Unauthorized\",\"description\":\"Unauthorized\"}"
+    },
+    {
+      "requestId": "b9166005-d483-43b6-84ad-603ca153b7cb",
+      "tenant": "qualification",
+      "duty": "morning-brief",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T23:54:14.877Z"
+    }
+  ]
+}

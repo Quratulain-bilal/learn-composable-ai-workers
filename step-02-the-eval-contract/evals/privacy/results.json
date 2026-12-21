@@ -1,0 +1,4039 @@
+{
+  "model": "openai/privacy-filter",
+  "dtype": "q4",
+  "corpus": {
+    "texts": 110,
+    "goldSpans": 122
+  },
+  "thresholds": {
+    "0.3": {
+      "model": {
+        "labels": {
+          "private_person": {
+            "tp": 38,
+            "fp": 14,
+            "fn": 20,
+            "precision": 0.7307692307692307,
+            "recall": 0.6551724137931034
+          },
+          "private_address": {
+            "tp": 4,
+            "fp": 6,
+            "fn": 2,
+            "precision": 0.4,
+            "recall": 0.6666666666666666
+          },
+          "private_email": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_phone": {
+            "tp": 22,
+            "fp": 6,
+            "fn": 2,
+            "precision": 0.7857142857142857,
+            "recall": 0.9166666666666666
+          },
+          "private_url": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_date": {
+            "tp": 1,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.14285714285714285,
+            "recall": 1
+          },
+          "account_number": {
+            "tp": 10,
+            "fp": 9,
+            "fn": 9,
+            "precision": 0.5263157894736842,
+            "recall": 0.5263157894736842
+          },
+          "secret": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8,
+            "recall": 0.6666666666666666
+          }
+        },
+        "overall": {
+          "tp": 90,
+          "fp": 42,
+          "fn": 35,
+          "precision": 0.6818181818181818,
+          "recall": 0.72
+        },
+        "misses": [
+          {
+            "id": "om01",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "om04",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "om11",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "om13",
+            "label": "private_phone",
+            "value": "0301-4455667"
+          },
+          {
+            "id": "om14",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "om19",
+            "label": "private_person",
+            "value": "Hafiz Junaid"
+          },
+          {
+            "id": "om19",
+            "label": "private_address",
+            "value": "Street 9, Model Town, Lahore"
+          },
+          {
+            "id": "rc03",
+            "label": "private_phone",
+            "value": "0322-5556677"
+          },
+          {
+            "id": "rc10",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "rc15",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "bn01",
+            "label": "private_person",
+            "value": "BILAL AHMED"
+          },
+          {
+            "id": "bn01",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "bn04",
+            "label": "private_person",
+            "value": "USMAN TARIQ"
+          },
+          {
+            "id": "bn05",
+            "label": "private_person",
+            "value": "HINA RAZA"
+          },
+          {
+            "id": "bn05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "bn06",
+            "label": "private_person",
+            "value": "FATIMA NOOR"
+          },
+          {
+            "id": "bn06",
+            "label": "account_number",
+            "value": "4455-6677-8899"
+          },
+          {
+            "id": "bn09",
+            "label": "private_person",
+            "value": "IMRAN SHEIKH"
+          },
+          {
+            "id": "bn10",
+            "label": "private_person",
+            "value": "ZAIN ABBAS"
+          },
+          {
+            "id": "bn10",
+            "label": "account_number",
+            "value": "7788-1122-3344"
+          },
+          {
+            "id": "bn12",
+            "label": "private_person",
+            "value": "NADEEM BHAI"
+          },
+          {
+            "id": "bn15",
+            "label": "private_person",
+            "value": "RUKHSANA BIBI"
+          },
+          {
+            "id": "iv07",
+            "label": "private_address",
+            "value": "Shop 12, Anarkali, Lahore"
+          },
+          {
+            "id": "ur02",
+            "label": "private_person",
+            "value": "ثنا ملک"
+          },
+          {
+            "id": "ur04",
+            "label": "private_person",
+            "value": "فاطمہ نور"
+          },
+          {
+            "id": "ur04",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "label": "private_person",
+            "value": "عمران شیخ"
+          },
+          {
+            "id": "ur06",
+            "label": "private_person",
+            "value": "سلمیٰ نذر"
+          },
+          {
+            "id": "ur07",
+            "label": "private_person",
+            "value": "چھوٹا خان"
+          },
+          {
+            "id": "ur09",
+            "label": "private_person",
+            "value": "حنا رضا"
+          },
+          {
+            "id": "ur10",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "mx06",
+            "label": "secret",
+            "value": "884213"
+          }
+        ],
+        "falseMarks": [
+          {
+            "id": "om02",
+            "label": "private_address",
+            "value": "12000"
+          },
+          {
+            "id": "om09",
+            "label": "private_date",
+            "value": "12 December 2026"
+          },
+          {
+            "id": "om22",
+            "label": "secret",
+            "value": " admin"
+          },
+          {
+            "id": "rc01",
+            "label": "private_address",
+            "value": "1"
+          },
+          {
+            "id": "rc01",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "rc02",
+            "label": "private_phone",
+            "value": "042-35551234"
+          },
+          {
+            "id": "rc04",
+            "label": "private_person",
+            "value": "Rashid Karyana Store"
+          },
+          {
+            "id": "rc06",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Invoice 991"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Chadar 3 x 900"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Total 270"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Noor Pakwan"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": " Corner"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Bill 77"
+          },
+          {
+            "id": "rc07",
+            "label": "private_date",
+            "value": "10/12/2026"
+          },
+          {
+            "id": "bn03",
+            "label": "account_number",
+            "value": "645"
+          },
+          {
+            "id": "bn07",
+            "label": "private_phone",
+            "value": "500"
+          },
+          {
+            "id": "bn09",
+            "label": "private_address",
+            "value": "123"
+          },
+          {
+            "id": "bn12",
+            "label": "account_number",
+            "value": "6543"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ASH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " BR"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ANCH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " 0123"
+          },
+          {
+            "id": "bn14",
+            "label": "private_person",
+            "value": " AL-MADINA GARMENTS"
+          },
+          {
+            "id": "bn14",
+            "label": "account_number",
+            "value": "1150 PKR"
+          },
+          {
+            "id": "iv01",
+            "label": "private_address",
+            "value": "Invoice 112"
+          },
+          {
+            "id": "iv01",
+            "label": "private_person",
+            "value": " Malik Textiles"
+          },
+          {
+            "id": "iv01",
+            "label": "account_number",
+            "value": "NTN 1234567-8"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": "Zam Zam"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": " Electronics"
+          },
+          {
+            "id": "iv06",
+            "label": "private_phone",
+            "value": "150"
+          },
+          {
+            "id": "iv09",
+            "label": "private_phone",
+            "value": "Total"
+          },
+          {
+            "id": "iv09",
+            "label": "private_address",
+            "value": "7200"
+          },
+          {
+            "id": "iv09",
+            "label": "private_date",
+            "value": "2026-12-20"
+          },
+          {
+            "id": "bb08",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "ur03",
+            "label": "private_date",
+            "value": "2000"
+          },
+          {
+            "id": "mx01",
+            "label": "private_person",
+            "value": " H.R."
+          },
+          {
+            "id": "mx04",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "mx08",
+            "label": "private_person",
+            "value": "@raast"
+          }
+        ],
+        "labelMismatch": [
+          {
+            "id": "om01",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur04",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "predicted": "private_address",
+            "gold": "private_person",
+            "value": "عمران"
+          }
+        ]
+      },
+      "rulesOnly": {
+        "labels": {
+          "private_person": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 57,
+            "precision": null,
+            "recall": 0
+          },
+          "private_address": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "precision": null,
+            "recall": 0
+          },
+          "private_email": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_phone": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_url": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0
+          },
+          "private_date": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0
+          },
+          "account_number": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 13,
+            "precision": 1,
+            "recall": 0.4090909090909091
+          },
+          "secret": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1,
+            "recall": 0.16666666666666666
+          }
+        },
+        "overall": {
+          "tp": 43,
+          "fp": 0,
+          "fn": 84,
+          "precision": 1,
+          "recall": 0.33858267716535434
+        },
+        "misses": [
+          {
+            "id": "om01",
+            "label": "private_person",
+            "value": "Ayesha Khan"
+          },
+          {
+            "id": "om02",
+            "label": "private_person",
+            "value": "Bilal Ahmed"
+          },
+          {
+            "id": "om04",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "om05",
+            "label": "private_person",
+            "value": "Hina Raza"
+          },
+          {
+            "id": "om05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "om06",
+            "label": "private_person",
+            "value": "Usman Tariq"
+          },
+          {
+            "id": "om06",
+            "label": "private_address",
+            "value": "House 12, Street 4, Gulberg III, Lahore"
+          },
+          {
+            "id": "om07",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "om08",
+            "label": "secret",
+            "value": "sk-live-4f2a9c8d7e6b5a43"
+          },
+          {
+            "id": "om09",
+            "label": "private_person",
+            "value": "Fatima Noor"
+          },
+          {
+            "id": "om10",
+            "label": "private_person",
+            "value": "Zain Abbas"
+          },
+          {
+            "id": "om10",
+            "label": "private_url",
+            "value": "https://facebook.com/zain.abbas.7"
+          },
+          {
+            "id": "om11",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "om12",
+            "label": "private_person",
+            "value": "Rukhsana Bibi"
+          },
+          {
+            "id": "om12",
+            "label": "private_person",
+            "value": "Mariam Bibi"
+          },
+          {
+            "id": "om14",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "om15",
+            "label": "account_number",
+            "value": "PK36SCBL0000001123456702"
+          },
+          {
+            "id": "om16",
+            "label": "private_person",
+            "value": "Nadeem Bhai"
+          },
+          {
+            "id": "om18",
+            "label": "private_person",
+            "value": "Salma Noor"
+          },
+          {
+            "id": "om18",
+            "label": "private_date",
+            "value": "12/03/1985"
+          },
+          {
+            "id": "om19",
+            "label": "private_person",
+            "value": "Hafiz Junaid"
+          },
+          {
+            "id": "om19",
+            "label": "private_address",
+            "value": "Street 9, Model Town, Lahore"
+          },
+          {
+            "id": "om20",
+            "label": "private_person",
+            "value": "Baji Shamim"
+          },
+          {
+            "id": "om21",
+            "label": "private_person",
+            "value": "Tariq Mahmood"
+          },
+          {
+            "id": "om22",
+            "label": "secret",
+            "value": "Cloth2024!"
+          },
+          {
+            "id": "om23",
+            "label": "private_person",
+            "value": "Adnan Qureshi"
+          },
+          {
+            "id": "rc02",
+            "label": "private_person",
+            "value": "Rabia Aslam"
+          },
+          {
+            "id": "rc04",
+            "label": "private_person",
+            "value": "Karim Bux"
+          },
+          {
+            "id": "rc08",
+            "label": "private_person",
+            "value": "Rizwan Ali"
+          },
+          {
+            "id": "rc10",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "rc11",
+            "label": "private_person",
+            "value": "Master Ashfaq"
+          },
+          {
+            "id": "rc13",
+            "label": "private_person",
+            "value": "Waqas Ahmed"
+          },
+          {
+            "id": "rc14",
+            "label": "private_person",
+            "value": "Nighat Parveen"
+          },
+          {
+            "id": "rc15",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "bn01",
+            "label": "private_person",
+            "value": "BILAL AHMED"
+          },
+          {
+            "id": "bn02",
+            "label": "private_person",
+            "value": "SANA MALIK"
+          },
+          {
+            "id": "bn02",
+            "label": "account_number",
+            "value": "PK36SCBL0000001123456702"
+          },
+          {
+            "id": "bn04",
+            "label": "private_person",
+            "value": "USMAN TARIQ"
+          },
+          {
+            "id": "bn05",
+            "label": "private_person",
+            "value": "HINA RAZA"
+          },
+          {
+            "id": "bn05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "bn06",
+            "label": "private_person",
+            "value": "FATIMA NOOR"
+          },
+          {
+            "id": "bn09",
+            "label": "private_person",
+            "value": "IMRAN SHEIKH"
+          },
+          {
+            "id": "bn10",
+            "label": "private_person",
+            "value": "ZAIN ABBAS"
+          },
+          {
+            "id": "bn12",
+            "label": "private_person",
+            "value": "NADEEM BHAI"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "TARIQ MAHMOOD"
+          },
+          {
+            "id": "bn15",
+            "label": "private_person",
+            "value": "RUKHSANA BIBI"
+          },
+          {
+            "id": "iv01",
+            "label": "account_number",
+            "value": "PK36SCBL0000001123456702"
+          },
+          {
+            "id": "iv01",
+            "label": "private_address",
+            "value": "Plot 45, Industrial Area, Faisalabad"
+          },
+          {
+            "id": "iv02",
+            "label": "private_person",
+            "value": "Hina Raza"
+          },
+          {
+            "id": "iv02",
+            "label": "private_address",
+            "value": "House 9, Street 2, DHA Phase 5, Lahore"
+          },
+          {
+            "id": "iv03",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "iv05",
+            "label": "private_person",
+            "value": "Adnan Qureshi"
+          },
+          {
+            "id": "iv05",
+            "label": "private_address",
+            "value": "Flat 3B, Gulshan Heights, Karachi"
+          },
+          {
+            "id": "iv06",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "iv07",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "iv07",
+            "label": "private_address",
+            "value": "Shop 12, Anarkali, Lahore"
+          },
+          {
+            "id": "iv07",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "iv08",
+            "label": "private_person",
+            "value": "Fatima Noor"
+          },
+          {
+            "id": "iv10",
+            "label": "private_person",
+            "value": "Tariq Mahmood"
+          },
+          {
+            "id": "iv12",
+            "label": "private_person",
+            "value": "Salma Noor"
+          },
+          {
+            "id": "ur01",
+            "label": "private_person",
+            "value": "احمد خان"
+          },
+          {
+            "id": "ur02",
+            "label": "private_person",
+            "value": "ثنا ملک"
+          },
+          {
+            "id": "ur03",
+            "label": "private_person",
+            "value": "بلال احمد"
+          },
+          {
+            "id": "ur04",
+            "label": "private_person",
+            "value": "فاطمہ نور"
+          },
+          {
+            "id": "ur05",
+            "label": "private_person",
+            "value": "عمران شیخ"
+          },
+          {
+            "id": "ur06",
+            "label": "private_person",
+            "value": "سلمیٰ نذر"
+          },
+          {
+            "id": "ur07",
+            "label": "private_person",
+            "value": "چھوٹا خان"
+          },
+          {
+            "id": "ur09",
+            "label": "private_person",
+            "value": "حنا رضا"
+          },
+          {
+            "id": "ur09",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "ur10",
+            "label": "private_person",
+            "value": "اسامہ طارق"
+          },
+          {
+            "id": "ur10",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "mx01",
+            "label": "private_person",
+            "value": "H.R."
+          },
+          {
+            "id": "mx03",
+            "label": "private_url",
+            "value": "https://instagram.com/fatima.noor.99"
+          },
+          {
+            "id": "mx04",
+            "label": "private_person",
+            "value": "Ayesha Khan"
+          },
+          {
+            "id": "mx05",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "mx05",
+            "label": "private_person",
+            "value": "S.M."
+          },
+          {
+            "id": "mx06",
+            "label": "secret",
+            "value": "884213"
+          },
+          {
+            "id": "mx07",
+            "label": "private_person",
+            "value": "M. Bilal"
+          },
+          {
+            "id": "mx08",
+            "label": "private_person",
+            "value": "Ayesha Khan"
+          }
+        ],
+        "falseMarks": [],
+        "labelMismatch": [
+          {
+            "id": "om05",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "rc10",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "bn05",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "iv06",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "ur09",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          }
+        ]
+      },
+      "both": {
+        "labels": {
+          "private_person": {
+            "tp": 38,
+            "fp": 14,
+            "fn": 20,
+            "precision": 0.7307692307692307,
+            "recall": 0.6551724137931034
+          },
+          "private_address": {
+            "tp": 4,
+            "fp": 5,
+            "fn": 2,
+            "precision": 0.4444444444444444,
+            "recall": 0.6666666666666666
+          },
+          "private_email": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_phone": {
+            "tp": 24,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.8,
+            "recall": 1
+          },
+          "private_url": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_date": {
+            "tp": 1,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.14285714285714285,
+            "recall": 1
+          },
+          "account_number": {
+            "tp": 13,
+            "fp": 8,
+            "fn": 8,
+            "precision": 0.6190476190476191,
+            "recall": 0.6190476190476191
+          },
+          "secret": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8,
+            "recall": 0.6666666666666666
+          }
+        },
+        "overall": {
+          "tp": 95,
+          "fp": 40,
+          "fn": 32,
+          "precision": 0.7037037037037037,
+          "recall": 0.7480314960629921
+        },
+        "misses": [
+          {
+            "id": "om01",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "om04",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "om11",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "om14",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "om19",
+            "label": "private_person",
+            "value": "Hafiz Junaid"
+          },
+          {
+            "id": "om19",
+            "label": "private_address",
+            "value": "Street 9, Model Town, Lahore"
+          },
+          {
+            "id": "rc10",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "rc15",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "bn01",
+            "label": "private_person",
+            "value": "BILAL AHMED"
+          },
+          {
+            "id": "bn04",
+            "label": "private_person",
+            "value": "USMAN TARIQ"
+          },
+          {
+            "id": "bn05",
+            "label": "private_person",
+            "value": "HINA RAZA"
+          },
+          {
+            "id": "bn05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "bn06",
+            "label": "private_person",
+            "value": "FATIMA NOOR"
+          },
+          {
+            "id": "bn09",
+            "label": "private_person",
+            "value": "IMRAN SHEIKH"
+          },
+          {
+            "id": "bn10",
+            "label": "private_person",
+            "value": "ZAIN ABBAS"
+          },
+          {
+            "id": "bn12",
+            "label": "private_person",
+            "value": "NADEEM BHAI"
+          },
+          {
+            "id": "bn15",
+            "label": "private_person",
+            "value": "RUKHSANA BIBI"
+          },
+          {
+            "id": "iv07",
+            "label": "private_address",
+            "value": "Shop 12, Anarkali, Lahore"
+          },
+          {
+            "id": "ur02",
+            "label": "private_person",
+            "value": "ثنا ملک"
+          },
+          {
+            "id": "ur04",
+            "label": "private_person",
+            "value": "فاطمہ نور"
+          },
+          {
+            "id": "ur04",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "label": "private_person",
+            "value": "عمران شیخ"
+          },
+          {
+            "id": "ur06",
+            "label": "private_person",
+            "value": "سلمیٰ نذر"
+          },
+          {
+            "id": "ur07",
+            "label": "private_person",
+            "value": "چھوٹا خان"
+          },
+          {
+            "id": "ur09",
+            "label": "private_person",
+            "value": "حنا رضا"
+          },
+          {
+            "id": "ur10",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "mx06",
+            "label": "secret",
+            "value": "884213"
+          }
+        ],
+        "falseMarks": [
+          {
+            "id": "om02",
+            "label": "private_address",
+            "value": "12000"
+          },
+          {
+            "id": "om09",
+            "label": "private_date",
+            "value": "12 December 2026"
+          },
+          {
+            "id": "om22",
+            "label": "secret",
+            "value": " admin"
+          },
+          {
+            "id": "rc01",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "rc02",
+            "label": "private_phone",
+            "value": "042-35551234"
+          },
+          {
+            "id": "rc04",
+            "label": "private_person",
+            "value": "Rashid Karyana Store"
+          },
+          {
+            "id": "rc06",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Invoice 991"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Chadar 3 x 900"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Total 270"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Noor Pakwan"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": " Corner"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Bill 77"
+          },
+          {
+            "id": "rc07",
+            "label": "private_date",
+            "value": "10/12/2026"
+          },
+          {
+            "id": "bn03",
+            "label": "account_number",
+            "value": "645"
+          },
+          {
+            "id": "bn07",
+            "label": "private_phone",
+            "value": "500"
+          },
+          {
+            "id": "bn09",
+            "label": "private_address",
+            "value": "123"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ASH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " BR"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ANCH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " 0123"
+          },
+          {
+            "id": "bn14",
+            "label": "private_person",
+            "value": " AL-MADINA GARMENTS"
+          },
+          {
+            "id": "bn14",
+            "label": "account_number",
+            "value": "1150 PKR"
+          },
+          {
+            "id": "iv01",
+            "label": "private_address",
+            "value": "Invoice 112"
+          },
+          {
+            "id": "iv01",
+            "label": "private_person",
+            "value": " Malik Textiles"
+          },
+          {
+            "id": "iv01",
+            "label": "account_number",
+            "value": "NTN 1234567-8"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": "Zam Zam"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": " Electronics"
+          },
+          {
+            "id": "iv06",
+            "label": "private_phone",
+            "value": "150"
+          },
+          {
+            "id": "iv09",
+            "label": "private_phone",
+            "value": "Total"
+          },
+          {
+            "id": "iv09",
+            "label": "private_address",
+            "value": "7200"
+          },
+          {
+            "id": "iv09",
+            "label": "private_date",
+            "value": "2026-12-20"
+          },
+          {
+            "id": "bb08",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "ur03",
+            "label": "private_date",
+            "value": "2000"
+          },
+          {
+            "id": "mx01",
+            "label": "private_person",
+            "value": " H.R."
+          },
+          {
+            "id": "mx04",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "mx08",
+            "label": "private_person",
+            "value": "@raast"
+          }
+        ],
+        "labelMismatch": [
+          {
+            "id": "om01",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "rc10",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "bn05",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "ur04",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "predicted": "private_address",
+            "gold": "private_person",
+            "value": "عمران"
+          }
+        ]
+      }
+    },
+    "0.5": {
+      "model": {
+        "labels": {
+          "private_person": {
+            "tp": 38,
+            "fp": 14,
+            "fn": 20,
+            "precision": 0.7307692307692307,
+            "recall": 0.6551724137931034
+          },
+          "private_address": {
+            "tp": 4,
+            "fp": 6,
+            "fn": 2,
+            "precision": 0.4,
+            "recall": 0.6666666666666666
+          },
+          "private_email": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_phone": {
+            "tp": 22,
+            "fp": 6,
+            "fn": 2,
+            "precision": 0.7857142857142857,
+            "recall": 0.9166666666666666
+          },
+          "private_url": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_date": {
+            "tp": 1,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.14285714285714285,
+            "recall": 1
+          },
+          "account_number": {
+            "tp": 10,
+            "fp": 8,
+            "fn": 9,
+            "precision": 0.5555555555555556,
+            "recall": 0.5263157894736842
+          },
+          "secret": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8,
+            "recall": 0.6666666666666666
+          }
+        },
+        "overall": {
+          "tp": 90,
+          "fp": 41,
+          "fn": 35,
+          "precision": 0.6870229007633588,
+          "recall": 0.72
+        },
+        "misses": [
+          {
+            "id": "om01",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "om04",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "om11",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "om13",
+            "label": "private_phone",
+            "value": "0301-4455667"
+          },
+          {
+            "id": "om14",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "om19",
+            "label": "private_person",
+            "value": "Hafiz Junaid"
+          },
+          {
+            "id": "om19",
+            "label": "private_address",
+            "value": "Street 9, Model Town, Lahore"
+          },
+          {
+            "id": "rc03",
+            "label": "private_phone",
+            "value": "0322-5556677"
+          },
+          {
+            "id": "rc10",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "rc15",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "bn01",
+            "label": "private_person",
+            "value": "BILAL AHMED"
+          },
+          {
+            "id": "bn01",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "bn04",
+            "label": "private_person",
+            "value": "USMAN TARIQ"
+          },
+          {
+            "id": "bn05",
+            "label": "private_person",
+            "value": "HINA RAZA"
+          },
+          {
+            "id": "bn05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "bn06",
+            "label": "private_person",
+            "value": "FATIMA NOOR"
+          },
+          {
+            "id": "bn06",
+            "label": "account_number",
+            "value": "4455-6677-8899"
+          },
+          {
+            "id": "bn09",
+            "label": "private_person",
+            "value": "IMRAN SHEIKH"
+          },
+          {
+            "id": "bn10",
+            "label": "private_person",
+            "value": "ZAIN ABBAS"
+          },
+          {
+            "id": "bn10",
+            "label": "account_number",
+            "value": "7788-1122-3344"
+          },
+          {
+            "id": "bn12",
+            "label": "private_person",
+            "value": "NADEEM BHAI"
+          },
+          {
+            "id": "bn15",
+            "label": "private_person",
+            "value": "RUKHSANA BIBI"
+          },
+          {
+            "id": "iv07",
+            "label": "private_address",
+            "value": "Shop 12, Anarkali, Lahore"
+          },
+          {
+            "id": "ur02",
+            "label": "private_person",
+            "value": "ثنا ملک"
+          },
+          {
+            "id": "ur04",
+            "label": "private_person",
+            "value": "فاطمہ نور"
+          },
+          {
+            "id": "ur04",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "label": "private_person",
+            "value": "عمران شیخ"
+          },
+          {
+            "id": "ur06",
+            "label": "private_person",
+            "value": "سلمیٰ نذر"
+          },
+          {
+            "id": "ur07",
+            "label": "private_person",
+            "value": "چھوٹا خان"
+          },
+          {
+            "id": "ur09",
+            "label": "private_person",
+            "value": "حنا رضا"
+          },
+          {
+            "id": "ur10",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "mx06",
+            "label": "secret",
+            "value": "884213"
+          }
+        ],
+        "falseMarks": [
+          {
+            "id": "om02",
+            "label": "private_address",
+            "value": "12000"
+          },
+          {
+            "id": "om09",
+            "label": "private_date",
+            "value": "12 December 2026"
+          },
+          {
+            "id": "om22",
+            "label": "secret",
+            "value": " admin"
+          },
+          {
+            "id": "rc01",
+            "label": "private_address",
+            "value": "1"
+          },
+          {
+            "id": "rc01",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "rc02",
+            "label": "private_phone",
+            "value": "042-35551234"
+          },
+          {
+            "id": "rc04",
+            "label": "private_person",
+            "value": "Rashid Karyana Store"
+          },
+          {
+            "id": "rc06",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Invoice 991"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Chadar 3 x 900"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Total 270"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Noor Pakwan"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": " Corner"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Bill 77"
+          },
+          {
+            "id": "rc07",
+            "label": "private_date",
+            "value": "10/12/2026"
+          },
+          {
+            "id": "bn07",
+            "label": "private_phone",
+            "value": "500"
+          },
+          {
+            "id": "bn09",
+            "label": "private_address",
+            "value": "123"
+          },
+          {
+            "id": "bn12",
+            "label": "account_number",
+            "value": "6543"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ASH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " BR"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ANCH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " 0123"
+          },
+          {
+            "id": "bn14",
+            "label": "private_person",
+            "value": " AL-MADINA GARMENTS"
+          },
+          {
+            "id": "bn14",
+            "label": "account_number",
+            "value": "1150 PKR"
+          },
+          {
+            "id": "iv01",
+            "label": "private_address",
+            "value": "Invoice 112"
+          },
+          {
+            "id": "iv01",
+            "label": "private_person",
+            "value": " Malik Textiles"
+          },
+          {
+            "id": "iv01",
+            "label": "account_number",
+            "value": "NTN 1234567-8"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": "Zam Zam"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": " Electronics"
+          },
+          {
+            "id": "iv06",
+            "label": "private_phone",
+            "value": "150"
+          },
+          {
+            "id": "iv09",
+            "label": "private_phone",
+            "value": "Total"
+          },
+          {
+            "id": "iv09",
+            "label": "private_address",
+            "value": "7200"
+          },
+          {
+            "id": "iv09",
+            "label": "private_date",
+            "value": "2026-12-20"
+          },
+          {
+            "id": "bb08",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "ur03",
+            "label": "private_date",
+            "value": "2000"
+          },
+          {
+            "id": "mx01",
+            "label": "private_person",
+            "value": " H.R."
+          },
+          {
+            "id": "mx04",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "mx08",
+            "label": "private_person",
+            "value": "@raast"
+          }
+        ],
+        "labelMismatch": [
+          {
+            "id": "om01",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur04",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "predicted": "private_address",
+            "gold": "private_person",
+            "value": "عمران"
+          }
+        ]
+      },
+      "rulesOnly": {
+        "labels": {
+          "private_person": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 57,
+            "precision": null,
+            "recall": 0
+          },
+          "private_address": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "precision": null,
+            "recall": 0
+          },
+          "private_email": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_phone": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_url": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0
+          },
+          "private_date": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0
+          },
+          "account_number": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 13,
+            "precision": 1,
+            "recall": 0.4090909090909091
+          },
+          "secret": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1,
+            "recall": 0.16666666666666666
+          }
+        },
+        "overall": {
+          "tp": 43,
+          "fp": 0,
+          "fn": 84,
+          "precision": 1,
+          "recall": 0.33858267716535434
+        },
+        "misses": [
+          {
+            "id": "om01",
+            "label": "private_person",
+            "value": "Ayesha Khan"
+          },
+          {
+            "id": "om02",
+            "label": "private_person",
+            "value": "Bilal Ahmed"
+          },
+          {
+            "id": "om04",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "om05",
+            "label": "private_person",
+            "value": "Hina Raza"
+          },
+          {
+            "id": "om05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "om06",
+            "label": "private_person",
+            "value": "Usman Tariq"
+          },
+          {
+            "id": "om06",
+            "label": "private_address",
+            "value": "House 12, Street 4, Gulberg III, Lahore"
+          },
+          {
+            "id": "om07",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "om08",
+            "label": "secret",
+            "value": "sk-live-4f2a9c8d7e6b5a43"
+          },
+          {
+            "id": "om09",
+            "label": "private_person",
+            "value": "Fatima Noor"
+          },
+          {
+            "id": "om10",
+            "label": "private_person",
+            "value": "Zain Abbas"
+          },
+          {
+            "id": "om10",
+            "label": "private_url",
+            "value": "https://facebook.com/zain.abbas.7"
+          },
+          {
+            "id": "om11",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "om12",
+            "label": "private_person",
+            "value": "Rukhsana Bibi"
+          },
+          {
+            "id": "om12",
+            "label": "private_person",
+            "value": "Mariam Bibi"
+          },
+          {
+            "id": "om14",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "om15",
+            "label": "account_number",
+            "value": "PK36SCBL0000001123456702"
+          },
+          {
+            "id": "om16",
+            "label": "private_person",
+            "value": "Nadeem Bhai"
+          },
+          {
+            "id": "om18",
+            "label": "private_person",
+            "value": "Salma Noor"
+          },
+          {
+            "id": "om18",
+            "label": "private_date",
+            "value": "12/03/1985"
+          },
+          {
+            "id": "om19",
+            "label": "private_person",
+            "value": "Hafiz Junaid"
+          },
+          {
+            "id": "om19",
+            "label": "private_address",
+            "value": "Street 9, Model Town, Lahore"
+          },
+          {
+            "id": "om20",
+            "label": "private_person",
+            "value": "Baji Shamim"
+          },
+          {
+            "id": "om21",
+            "label": "private_person",
+            "value": "Tariq Mahmood"
+          },
+          {
+            "id": "om22",
+            "label": "secret",
+            "value": "Cloth2024!"
+          },
+          {
+            "id": "om23",
+            "label": "private_person",
+            "value": "Adnan Qureshi"
+          },
+          {
+            "id": "rc02",
+            "label": "private_person",
+            "value": "Rabia Aslam"
+          },
+          {
+            "id": "rc04",
+            "label": "private_person",
+            "value": "Karim Bux"
+          },
+          {
+            "id": "rc08",
+            "label": "private_person",
+            "value": "Rizwan Ali"
+          },
+          {
+            "id": "rc10",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "rc11",
+            "label": "private_person",
+            "value": "Master Ashfaq"
+          },
+          {
+            "id": "rc13",
+            "label": "private_person",
+            "value": "Waqas Ahmed"
+          },
+          {
+            "id": "rc14",
+            "label": "private_person",
+            "value": "Nighat Parveen"
+          },
+          {
+            "id": "rc15",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "bn01",
+            "label": "private_person",
+            "value": "BILAL AHMED"
+          },
+          {
+            "id": "bn02",
+            "label": "private_person",
+            "value": "SANA MALIK"
+          },
+          {
+            "id": "bn02",
+            "label": "account_number",
+            "value": "PK36SCBL0000001123456702"
+          },
+          {
+            "id": "bn04",
+            "label": "private_person",
+            "value": "USMAN TARIQ"
+          },
+          {
+            "id": "bn05",
+            "label": "private_person",
+            "value": "HINA RAZA"
+          },
+          {
+            "id": "bn05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "bn06",
+            "label": "private_person",
+            "value": "FATIMA NOOR"
+          },
+          {
+            "id": "bn09",
+            "label": "private_person",
+            "value": "IMRAN SHEIKH"
+          },
+          {
+            "id": "bn10",
+            "label": "private_person",
+            "value": "ZAIN ABBAS"
+          },
+          {
+            "id": "bn12",
+            "label": "private_person",
+            "value": "NADEEM BHAI"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "TARIQ MAHMOOD"
+          },
+          {
+            "id": "bn15",
+            "label": "private_person",
+            "value": "RUKHSANA BIBI"
+          },
+          {
+            "id": "iv01",
+            "label": "account_number",
+            "value": "PK36SCBL0000001123456702"
+          },
+          {
+            "id": "iv01",
+            "label": "private_address",
+            "value": "Plot 45, Industrial Area, Faisalabad"
+          },
+          {
+            "id": "iv02",
+            "label": "private_person",
+            "value": "Hina Raza"
+          },
+          {
+            "id": "iv02",
+            "label": "private_address",
+            "value": "House 9, Street 2, DHA Phase 5, Lahore"
+          },
+          {
+            "id": "iv03",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "iv05",
+            "label": "private_person",
+            "value": "Adnan Qureshi"
+          },
+          {
+            "id": "iv05",
+            "label": "private_address",
+            "value": "Flat 3B, Gulshan Heights, Karachi"
+          },
+          {
+            "id": "iv06",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "iv07",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "iv07",
+            "label": "private_address",
+            "value": "Shop 12, Anarkali, Lahore"
+          },
+          {
+            "id": "iv07",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "iv08",
+            "label": "private_person",
+            "value": "Fatima Noor"
+          },
+          {
+            "id": "iv10",
+            "label": "private_person",
+            "value": "Tariq Mahmood"
+          },
+          {
+            "id": "iv12",
+            "label": "private_person",
+            "value": "Salma Noor"
+          },
+          {
+            "id": "ur01",
+            "label": "private_person",
+            "value": "احمد خان"
+          },
+          {
+            "id": "ur02",
+            "label": "private_person",
+            "value": "ثنا ملک"
+          },
+          {
+            "id": "ur03",
+            "label": "private_person",
+            "value": "بلال احمد"
+          },
+          {
+            "id": "ur04",
+            "label": "private_person",
+            "value": "فاطمہ نور"
+          },
+          {
+            "id": "ur05",
+            "label": "private_person",
+            "value": "عمران شیخ"
+          },
+          {
+            "id": "ur06",
+            "label": "private_person",
+            "value": "سلمیٰ نذر"
+          },
+          {
+            "id": "ur07",
+            "label": "private_person",
+            "value": "چھوٹا خان"
+          },
+          {
+            "id": "ur09",
+            "label": "private_person",
+            "value": "حنا رضا"
+          },
+          {
+            "id": "ur09",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "ur10",
+            "label": "private_person",
+            "value": "اسامہ طارق"
+          },
+          {
+            "id": "ur10",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "mx01",
+            "label": "private_person",
+            "value": "H.R."
+          },
+          {
+            "id": "mx03",
+            "label": "private_url",
+            "value": "https://instagram.com/fatima.noor.99"
+          },
+          {
+            "id": "mx04",
+            "label": "private_person",
+            "value": "Ayesha Khan"
+          },
+          {
+            "id": "mx05",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "mx05",
+            "label": "private_person",
+            "value": "S.M."
+          },
+          {
+            "id": "mx06",
+            "label": "secret",
+            "value": "884213"
+          },
+          {
+            "id": "mx07",
+            "label": "private_person",
+            "value": "M. Bilal"
+          },
+          {
+            "id": "mx08",
+            "label": "private_person",
+            "value": "Ayesha Khan"
+          }
+        ],
+        "falseMarks": [],
+        "labelMismatch": [
+          {
+            "id": "om05",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "rc10",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "bn05",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "iv06",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "ur09",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          }
+        ]
+      },
+      "both": {
+        "labels": {
+          "private_person": {
+            "tp": 38,
+            "fp": 14,
+            "fn": 20,
+            "precision": 0.7307692307692307,
+            "recall": 0.6551724137931034
+          },
+          "private_address": {
+            "tp": 4,
+            "fp": 5,
+            "fn": 2,
+            "precision": 0.4444444444444444,
+            "recall": 0.6666666666666666
+          },
+          "private_email": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_phone": {
+            "tp": 24,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.8,
+            "recall": 1
+          },
+          "private_url": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_date": {
+            "tp": 1,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.14285714285714285,
+            "recall": 1
+          },
+          "account_number": {
+            "tp": 13,
+            "fp": 7,
+            "fn": 8,
+            "precision": 0.65,
+            "recall": 0.6190476190476191
+          },
+          "secret": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8,
+            "recall": 0.6666666666666666
+          }
+        },
+        "overall": {
+          "tp": 95,
+          "fp": 39,
+          "fn": 32,
+          "precision": 0.7089552238805971,
+          "recall": 0.7480314960629921
+        },
+        "misses": [
+          {
+            "id": "om01",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "om04",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "om11",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "om14",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "om19",
+            "label": "private_person",
+            "value": "Hafiz Junaid"
+          },
+          {
+            "id": "om19",
+            "label": "private_address",
+            "value": "Street 9, Model Town, Lahore"
+          },
+          {
+            "id": "rc10",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "rc15",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "bn01",
+            "label": "private_person",
+            "value": "BILAL AHMED"
+          },
+          {
+            "id": "bn04",
+            "label": "private_person",
+            "value": "USMAN TARIQ"
+          },
+          {
+            "id": "bn05",
+            "label": "private_person",
+            "value": "HINA RAZA"
+          },
+          {
+            "id": "bn05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "bn06",
+            "label": "private_person",
+            "value": "FATIMA NOOR"
+          },
+          {
+            "id": "bn09",
+            "label": "private_person",
+            "value": "IMRAN SHEIKH"
+          },
+          {
+            "id": "bn10",
+            "label": "private_person",
+            "value": "ZAIN ABBAS"
+          },
+          {
+            "id": "bn12",
+            "label": "private_person",
+            "value": "NADEEM BHAI"
+          },
+          {
+            "id": "bn15",
+            "label": "private_person",
+            "value": "RUKHSANA BIBI"
+          },
+          {
+            "id": "iv07",
+            "label": "private_address",
+            "value": "Shop 12, Anarkali, Lahore"
+          },
+          {
+            "id": "ur02",
+            "label": "private_person",
+            "value": "ثنا ملک"
+          },
+          {
+            "id": "ur04",
+            "label": "private_person",
+            "value": "فاطمہ نور"
+          },
+          {
+            "id": "ur04",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "label": "private_person",
+            "value": "عمران شیخ"
+          },
+          {
+            "id": "ur06",
+            "label": "private_person",
+            "value": "سلمیٰ نذر"
+          },
+          {
+            "id": "ur07",
+            "label": "private_person",
+            "value": "چھوٹا خان"
+          },
+          {
+            "id": "ur09",
+            "label": "private_person",
+            "value": "حنا رضا"
+          },
+          {
+            "id": "ur10",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "mx06",
+            "label": "secret",
+            "value": "884213"
+          }
+        ],
+        "falseMarks": [
+          {
+            "id": "om02",
+            "label": "private_address",
+            "value": "12000"
+          },
+          {
+            "id": "om09",
+            "label": "private_date",
+            "value": "12 December 2026"
+          },
+          {
+            "id": "om22",
+            "label": "secret",
+            "value": " admin"
+          },
+          {
+            "id": "rc01",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "rc02",
+            "label": "private_phone",
+            "value": "042-35551234"
+          },
+          {
+            "id": "rc04",
+            "label": "private_person",
+            "value": "Rashid Karyana Store"
+          },
+          {
+            "id": "rc06",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Invoice 991"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Chadar 3 x 900"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Total 270"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Noor Pakwan"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": " Corner"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Bill 77"
+          },
+          {
+            "id": "rc07",
+            "label": "private_date",
+            "value": "10/12/2026"
+          },
+          {
+            "id": "bn07",
+            "label": "private_phone",
+            "value": "500"
+          },
+          {
+            "id": "bn09",
+            "label": "private_address",
+            "value": "123"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ASH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " BR"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ANCH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " 0123"
+          },
+          {
+            "id": "bn14",
+            "label": "private_person",
+            "value": " AL-MADINA GARMENTS"
+          },
+          {
+            "id": "bn14",
+            "label": "account_number",
+            "value": "1150 PKR"
+          },
+          {
+            "id": "iv01",
+            "label": "private_address",
+            "value": "Invoice 112"
+          },
+          {
+            "id": "iv01",
+            "label": "private_person",
+            "value": " Malik Textiles"
+          },
+          {
+            "id": "iv01",
+            "label": "account_number",
+            "value": "NTN 1234567-8"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": "Zam Zam"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": " Electronics"
+          },
+          {
+            "id": "iv06",
+            "label": "private_phone",
+            "value": "150"
+          },
+          {
+            "id": "iv09",
+            "label": "private_phone",
+            "value": "Total"
+          },
+          {
+            "id": "iv09",
+            "label": "private_address",
+            "value": "7200"
+          },
+          {
+            "id": "iv09",
+            "label": "private_date",
+            "value": "2026-12-20"
+          },
+          {
+            "id": "bb08",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "ur03",
+            "label": "private_date",
+            "value": "2000"
+          },
+          {
+            "id": "mx01",
+            "label": "private_person",
+            "value": " H.R."
+          },
+          {
+            "id": "mx04",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "mx08",
+            "label": "private_person",
+            "value": "@raast"
+          }
+        ],
+        "labelMismatch": [
+          {
+            "id": "om01",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "rc10",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "bn05",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "ur04",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "predicted": "private_address",
+            "gold": "private_person",
+            "value": "عمران"
+          }
+        ]
+      }
+    },
+    "0.7": {
+      "model": {
+        "labels": {
+          "private_person": {
+            "tp": 37,
+            "fp": 13,
+            "fn": 21,
+            "precision": 0.74,
+            "recall": 0.6379310344827587
+          },
+          "private_address": {
+            "tp": 4,
+            "fp": 3,
+            "fn": 2,
+            "precision": 0.5714285714285714,
+            "recall": 0.6666666666666666
+          },
+          "private_email": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_phone": {
+            "tp": 21,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.84,
+            "recall": 0.875
+          },
+          "private_url": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_date": {
+            "tp": 1,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.14285714285714285,
+            "recall": 1
+          },
+          "account_number": {
+            "tp": 10,
+            "fp": 7,
+            "fn": 9,
+            "precision": 0.5882352941176471,
+            "recall": 0.5263157894736842
+          },
+          "secret": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1,
+            "recall": 0.6666666666666666
+          }
+        },
+        "overall": {
+          "tp": 88,
+          "fp": 33,
+          "fn": 37,
+          "precision": 0.7272727272727273,
+          "recall": 0.704
+        },
+        "misses": [
+          {
+            "id": "om01",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "om04",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "om11",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "om13",
+            "label": "private_phone",
+            "value": "0301-4455667"
+          },
+          {
+            "id": "om14",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "om19",
+            "label": "private_person",
+            "value": "Hafiz Junaid"
+          },
+          {
+            "id": "om19",
+            "label": "private_address",
+            "value": "Street 9, Model Town, Lahore"
+          },
+          {
+            "id": "rc01",
+            "label": "private_phone",
+            "value": "0300-1112233"
+          },
+          {
+            "id": "rc03",
+            "label": "private_phone",
+            "value": "0322-5556677"
+          },
+          {
+            "id": "rc10",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "rc15",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "bn01",
+            "label": "private_person",
+            "value": "BILAL AHMED"
+          },
+          {
+            "id": "bn01",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "bn04",
+            "label": "private_person",
+            "value": "USMAN TARIQ"
+          },
+          {
+            "id": "bn05",
+            "label": "private_person",
+            "value": "HINA RAZA"
+          },
+          {
+            "id": "bn05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "bn06",
+            "label": "private_person",
+            "value": "FATIMA NOOR"
+          },
+          {
+            "id": "bn06",
+            "label": "account_number",
+            "value": "4455-6677-8899"
+          },
+          {
+            "id": "bn09",
+            "label": "private_person",
+            "value": "IMRAN SHEIKH"
+          },
+          {
+            "id": "bn10",
+            "label": "private_person",
+            "value": "ZAIN ABBAS"
+          },
+          {
+            "id": "bn10",
+            "label": "account_number",
+            "value": "7788-1122-3344"
+          },
+          {
+            "id": "bn12",
+            "label": "private_person",
+            "value": "NADEEM BHAI"
+          },
+          {
+            "id": "bn15",
+            "label": "private_person",
+            "value": "RUKHSANA BIBI"
+          },
+          {
+            "id": "iv07",
+            "label": "private_address",
+            "value": "Shop 12, Anarkali, Lahore"
+          },
+          {
+            "id": "ur02",
+            "label": "private_person",
+            "value": "ثنا ملک"
+          },
+          {
+            "id": "ur04",
+            "label": "private_person",
+            "value": "فاطمہ نور"
+          },
+          {
+            "id": "ur04",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "label": "private_person",
+            "value": "عمران شیخ"
+          },
+          {
+            "id": "ur06",
+            "label": "private_person",
+            "value": "سلمیٰ نذر"
+          },
+          {
+            "id": "ur07",
+            "label": "private_person",
+            "value": "چھوٹا خان"
+          },
+          {
+            "id": "ur09",
+            "label": "private_person",
+            "value": "حنا رضا"
+          },
+          {
+            "id": "ur10",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "mx05",
+            "label": "private_person",
+            "value": "S.M."
+          },
+          {
+            "id": "mx06",
+            "label": "secret",
+            "value": "884213"
+          }
+        ],
+        "falseMarks": [
+          {
+            "id": "om02",
+            "label": "private_address",
+            "value": "12000"
+          },
+          {
+            "id": "om09",
+            "label": "private_date",
+            "value": "12 December 2026"
+          },
+          {
+            "id": "rc01",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "rc02",
+            "label": "private_phone",
+            "value": "042-35551234"
+          },
+          {
+            "id": "rc04",
+            "label": "private_person",
+            "value": "Rashid Karyana Store"
+          },
+          {
+            "id": "rc06",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Invoice 991"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Chadar 3 x 900"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Total 270"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Noor Pakwan"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": " Corner"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Bill 77"
+          },
+          {
+            "id": "rc07",
+            "label": "private_date",
+            "value": "10/12/2026"
+          },
+          {
+            "id": "bn09",
+            "label": "private_address",
+            "value": "123"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ASH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " BR"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " 0123"
+          },
+          {
+            "id": "bn14",
+            "label": "private_person",
+            "value": " AL-MADINA GARMENTS"
+          },
+          {
+            "id": "bn14",
+            "label": "account_number",
+            "value": "1150 PKR"
+          },
+          {
+            "id": "iv01",
+            "label": "private_person",
+            "value": " Malik Textiles"
+          },
+          {
+            "id": "iv01",
+            "label": "account_number",
+            "value": "NTN 1234567-8"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": "Zam Zam"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": " Electronics"
+          },
+          {
+            "id": "iv09",
+            "label": "private_phone",
+            "value": "Total"
+          },
+          {
+            "id": "iv09",
+            "label": "private_date",
+            "value": "2026-12-20"
+          },
+          {
+            "id": "bb08",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "ur03",
+            "label": "private_date",
+            "value": "2000"
+          },
+          {
+            "id": "mx01",
+            "label": "private_person",
+            "value": " H.R."
+          },
+          {
+            "id": "mx04",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "mx08",
+            "label": "private_person",
+            "value": "@raast"
+          }
+        ],
+        "labelMismatch": [
+          {
+            "id": "om01",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur04",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "predicted": "private_address",
+            "gold": "private_person",
+            "value": "عمران"
+          }
+        ]
+      },
+      "rulesOnly": {
+        "labels": {
+          "private_person": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 57,
+            "precision": null,
+            "recall": 0
+          },
+          "private_address": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "precision": null,
+            "recall": 0
+          },
+          "private_email": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_phone": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_url": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0
+          },
+          "private_date": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0
+          },
+          "account_number": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 13,
+            "precision": 1,
+            "recall": 0.4090909090909091
+          },
+          "secret": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1,
+            "recall": 0.16666666666666666
+          }
+        },
+        "overall": {
+          "tp": 43,
+          "fp": 0,
+          "fn": 84,
+          "precision": 1,
+          "recall": 0.33858267716535434
+        },
+        "misses": [
+          {
+            "id": "om01",
+            "label": "private_person",
+            "value": "Ayesha Khan"
+          },
+          {
+            "id": "om02",
+            "label": "private_person",
+            "value": "Bilal Ahmed"
+          },
+          {
+            "id": "om04",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "om05",
+            "label": "private_person",
+            "value": "Hina Raza"
+          },
+          {
+            "id": "om05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "om06",
+            "label": "private_person",
+            "value": "Usman Tariq"
+          },
+          {
+            "id": "om06",
+            "label": "private_address",
+            "value": "House 12, Street 4, Gulberg III, Lahore"
+          },
+          {
+            "id": "om07",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "om08",
+            "label": "secret",
+            "value": "sk-live-4f2a9c8d7e6b5a43"
+          },
+          {
+            "id": "om09",
+            "label": "private_person",
+            "value": "Fatima Noor"
+          },
+          {
+            "id": "om10",
+            "label": "private_person",
+            "value": "Zain Abbas"
+          },
+          {
+            "id": "om10",
+            "label": "private_url",
+            "value": "https://facebook.com/zain.abbas.7"
+          },
+          {
+            "id": "om11",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "om12",
+            "label": "private_person",
+            "value": "Rukhsana Bibi"
+          },
+          {
+            "id": "om12",
+            "label": "private_person",
+            "value": "Mariam Bibi"
+          },
+          {
+            "id": "om14",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "om15",
+            "label": "account_number",
+            "value": "PK36SCBL0000001123456702"
+          },
+          {
+            "id": "om16",
+            "label": "private_person",
+            "value": "Nadeem Bhai"
+          },
+          {
+            "id": "om18",
+            "label": "private_person",
+            "value": "Salma Noor"
+          },
+          {
+            "id": "om18",
+            "label": "private_date",
+            "value": "12/03/1985"
+          },
+          {
+            "id": "om19",
+            "label": "private_person",
+            "value": "Hafiz Junaid"
+          },
+          {
+            "id": "om19",
+            "label": "private_address",
+            "value": "Street 9, Model Town, Lahore"
+          },
+          {
+            "id": "om20",
+            "label": "private_person",
+            "value": "Baji Shamim"
+          },
+          {
+            "id": "om21",
+            "label": "private_person",
+            "value": "Tariq Mahmood"
+          },
+          {
+            "id": "om22",
+            "label": "secret",
+            "value": "Cloth2024!"
+          },
+          {
+            "id": "om23",
+            "label": "private_person",
+            "value": "Adnan Qureshi"
+          },
+          {
+            "id": "rc02",
+            "label": "private_person",
+            "value": "Rabia Aslam"
+          },
+          {
+            "id": "rc04",
+            "label": "private_person",
+            "value": "Karim Bux"
+          },
+          {
+            "id": "rc08",
+            "label": "private_person",
+            "value": "Rizwan Ali"
+          },
+          {
+            "id": "rc10",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "rc11",
+            "label": "private_person",
+            "value": "Master Ashfaq"
+          },
+          {
+            "id": "rc13",
+            "label": "private_person",
+            "value": "Waqas Ahmed"
+          },
+          {
+            "id": "rc14",
+            "label": "private_person",
+            "value": "Nighat Parveen"
+          },
+          {
+            "id": "rc15",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "bn01",
+            "label": "private_person",
+            "value": "BILAL AHMED"
+          },
+          {
+            "id": "bn02",
+            "label": "private_person",
+            "value": "SANA MALIK"
+          },
+          {
+            "id": "bn02",
+            "label": "account_number",
+            "value": "PK36SCBL0000001123456702"
+          },
+          {
+            "id": "bn04",
+            "label": "private_person",
+            "value": "USMAN TARIQ"
+          },
+          {
+            "id": "bn05",
+            "label": "private_person",
+            "value": "HINA RAZA"
+          },
+          {
+            "id": "bn05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "bn06",
+            "label": "private_person",
+            "value": "FATIMA NOOR"
+          },
+          {
+            "id": "bn09",
+            "label": "private_person",
+            "value": "IMRAN SHEIKH"
+          },
+          {
+            "id": "bn10",
+            "label": "private_person",
+            "value": "ZAIN ABBAS"
+          },
+          {
+            "id": "bn12",
+            "label": "private_person",
+            "value": "NADEEM BHAI"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "TARIQ MAHMOOD"
+          },
+          {
+            "id": "bn15",
+            "label": "private_person",
+            "value": "RUKHSANA BIBI"
+          },
+          {
+            "id": "iv01",
+            "label": "account_number",
+            "value": "PK36SCBL0000001123456702"
+          },
+          {
+            "id": "iv01",
+            "label": "private_address",
+            "value": "Plot 45, Industrial Area, Faisalabad"
+          },
+          {
+            "id": "iv02",
+            "label": "private_person",
+            "value": "Hina Raza"
+          },
+          {
+            "id": "iv02",
+            "label": "private_address",
+            "value": "House 9, Street 2, DHA Phase 5, Lahore"
+          },
+          {
+            "id": "iv03",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "iv05",
+            "label": "private_person",
+            "value": "Adnan Qureshi"
+          },
+          {
+            "id": "iv05",
+            "label": "private_address",
+            "value": "Flat 3B, Gulshan Heights, Karachi"
+          },
+          {
+            "id": "iv06",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "iv07",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "iv07",
+            "label": "private_address",
+            "value": "Shop 12, Anarkali, Lahore"
+          },
+          {
+            "id": "iv07",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "iv08",
+            "label": "private_person",
+            "value": "Fatima Noor"
+          },
+          {
+            "id": "iv10",
+            "label": "private_person",
+            "value": "Tariq Mahmood"
+          },
+          {
+            "id": "iv12",
+            "label": "private_person",
+            "value": "Salma Noor"
+          },
+          {
+            "id": "ur01",
+            "label": "private_person",
+            "value": "احمد خان"
+          },
+          {
+            "id": "ur02",
+            "label": "private_person",
+            "value": "ثنا ملک"
+          },
+          {
+            "id": "ur03",
+            "label": "private_person",
+            "value": "بلال احمد"
+          },
+          {
+            "id": "ur04",
+            "label": "private_person",
+            "value": "فاطمہ نور"
+          },
+          {
+            "id": "ur05",
+            "label": "private_person",
+            "value": "عمران شیخ"
+          },
+          {
+            "id": "ur06",
+            "label": "private_person",
+            "value": "سلمیٰ نذر"
+          },
+          {
+            "id": "ur07",
+            "label": "private_person",
+            "value": "چھوٹا خان"
+          },
+          {
+            "id": "ur09",
+            "label": "private_person",
+            "value": "حنا رضا"
+          },
+          {
+            "id": "ur09",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "ur10",
+            "label": "private_person",
+            "value": "اسامہ طارق"
+          },
+          {
+            "id": "ur10",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "mx01",
+            "label": "private_person",
+            "value": "H.R."
+          },
+          {
+            "id": "mx03",
+            "label": "private_url",
+            "value": "https://instagram.com/fatima.noor.99"
+          },
+          {
+            "id": "mx04",
+            "label": "private_person",
+            "value": "Ayesha Khan"
+          },
+          {
+            "id": "mx05",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "mx05",
+            "label": "private_person",
+            "value": "S.M."
+          },
+          {
+            "id": "mx06",
+            "label": "secret",
+            "value": "884213"
+          },
+          {
+            "id": "mx07",
+            "label": "private_person",
+            "value": "M. Bilal"
+          },
+          {
+            "id": "mx08",
+            "label": "private_person",
+            "value": "Ayesha Khan"
+          }
+        ],
+        "falseMarks": [],
+        "labelMismatch": [
+          {
+            "id": "om05",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "rc10",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "bn05",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "iv06",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "ur09",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          }
+        ]
+      },
+      "both": {
+        "labels": {
+          "private_person": {
+            "tp": 37,
+            "fp": 13,
+            "fn": 21,
+            "precision": 0.74,
+            "recall": 0.6379310344827587
+          },
+          "private_address": {
+            "tp": 4,
+            "fp": 3,
+            "fn": 2,
+            "precision": 0.5714285714285714,
+            "recall": 0.6666666666666666
+          },
+          "private_email": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_phone": {
+            "tp": 24,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.8571428571428571,
+            "recall": 1
+          },
+          "private_url": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1
+          },
+          "private_date": {
+            "tp": 1,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.14285714285714285,
+            "recall": 1
+          },
+          "account_number": {
+            "tp": 13,
+            "fp": 7,
+            "fn": 8,
+            "precision": 0.65,
+            "recall": 0.6190476190476191
+          },
+          "secret": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1,
+            "recall": 0.6666666666666666
+          }
+        },
+        "overall": {
+          "tp": 94,
+          "fp": 33,
+          "fn": 33,
+          "precision": 0.7401574803149606,
+          "recall": 0.7401574803149606
+        },
+        "misses": [
+          {
+            "id": "om01",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "om04",
+            "label": "private_person",
+            "value": "Sana Malik"
+          },
+          {
+            "id": "om11",
+            "label": "private_person",
+            "value": "Imran Sheikh"
+          },
+          {
+            "id": "om14",
+            "label": "private_person",
+            "value": "A.K."
+          },
+          {
+            "id": "om19",
+            "label": "private_person",
+            "value": "Hafiz Junaid"
+          },
+          {
+            "id": "om19",
+            "label": "private_address",
+            "value": "Street 9, Model Town, Lahore"
+          },
+          {
+            "id": "rc10",
+            "label": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "rc15",
+            "label": "private_person",
+            "value": "Munir Hussain"
+          },
+          {
+            "id": "bn01",
+            "label": "private_person",
+            "value": "BILAL AHMED"
+          },
+          {
+            "id": "bn04",
+            "label": "private_person",
+            "value": "USMAN TARIQ"
+          },
+          {
+            "id": "bn05",
+            "label": "private_person",
+            "value": "HINA RAZA"
+          },
+          {
+            "id": "bn05",
+            "label": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "bn06",
+            "label": "private_person",
+            "value": "FATIMA NOOR"
+          },
+          {
+            "id": "bn09",
+            "label": "private_person",
+            "value": "IMRAN SHEIKH"
+          },
+          {
+            "id": "bn10",
+            "label": "private_person",
+            "value": "ZAIN ABBAS"
+          },
+          {
+            "id": "bn12",
+            "label": "private_person",
+            "value": "NADEEM BHAI"
+          },
+          {
+            "id": "bn15",
+            "label": "private_person",
+            "value": "RUKHSANA BIBI"
+          },
+          {
+            "id": "iv07",
+            "label": "private_address",
+            "value": "Shop 12, Anarkali, Lahore"
+          },
+          {
+            "id": "ur02",
+            "label": "private_person",
+            "value": "ثنا ملک"
+          },
+          {
+            "id": "ur04",
+            "label": "private_person",
+            "value": "فاطمہ نور"
+          },
+          {
+            "id": "ur04",
+            "label": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "label": "private_person",
+            "value": "عمران شیخ"
+          },
+          {
+            "id": "ur06",
+            "label": "private_person",
+            "value": "سلمیٰ نذر"
+          },
+          {
+            "id": "ur07",
+            "label": "private_person",
+            "value": "چھوٹا خان"
+          },
+          {
+            "id": "ur09",
+            "label": "private_person",
+            "value": "حنا رضا"
+          },
+          {
+            "id": "ur10",
+            "label": "secret",
+            "value": "sunset123"
+          },
+          {
+            "id": "mx05",
+            "label": "private_person",
+            "value": "S.M."
+          },
+          {
+            "id": "mx06",
+            "label": "secret",
+            "value": "884213"
+          }
+        ],
+        "falseMarks": [
+          {
+            "id": "om02",
+            "label": "private_address",
+            "value": "12000"
+          },
+          {
+            "id": "om09",
+            "label": "private_date",
+            "value": "12 December 2026"
+          },
+          {
+            "id": "rc01",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "rc02",
+            "label": "private_phone",
+            "value": "042-35551234"
+          },
+          {
+            "id": "rc04",
+            "label": "private_person",
+            "value": "Rashid Karyana Store"
+          },
+          {
+            "id": "rc06",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Invoice 991"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Chadar 3 x 900"
+          },
+          {
+            "id": "rc06",
+            "label": "account_number",
+            "value": "Total 270"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Noor Pakwan"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": " Corner"
+          },
+          {
+            "id": "rc07",
+            "label": "private_person",
+            "value": "Bill 77"
+          },
+          {
+            "id": "rc07",
+            "label": "private_date",
+            "value": "10/12/2026"
+          },
+          {
+            "id": "bn09",
+            "label": "private_address",
+            "value": "123"
+          },
+          {
+            "id": "bn13",
+            "label": "private_person",
+            "value": "ASH"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " BR"
+          },
+          {
+            "id": "bn13",
+            "label": "account_number",
+            "value": " 0123"
+          },
+          {
+            "id": "bn14",
+            "label": "private_person",
+            "value": " AL-MADINA GARMENTS"
+          },
+          {
+            "id": "bn14",
+            "label": "account_number",
+            "value": "1150 PKR"
+          },
+          {
+            "id": "iv01",
+            "label": "private_person",
+            "value": " Malik Textiles"
+          },
+          {
+            "id": "iv01",
+            "label": "account_number",
+            "value": "NTN 1234567-8"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": "Zam Zam"
+          },
+          {
+            "id": "iv06",
+            "label": "private_person",
+            "value": " Electronics"
+          },
+          {
+            "id": "iv09",
+            "label": "private_phone",
+            "value": "Total"
+          },
+          {
+            "id": "iv09",
+            "label": "private_date",
+            "value": "2026-12-20"
+          },
+          {
+            "id": "bb08",
+            "label": "private_person",
+            "value": "Bismillah Traders"
+          },
+          {
+            "id": "ur03",
+            "label": "private_date",
+            "value": "2000"
+          },
+          {
+            "id": "mx01",
+            "label": "private_person",
+            "value": " H.R."
+          },
+          {
+            "id": "mx04",
+            "label": "private_date",
+            "value": "05/12/2026"
+          },
+          {
+            "id": "mx08",
+            "label": "private_person",
+            "value": "@raast"
+          }
+        ],
+        "labelMismatch": [
+          {
+            "id": "om01",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "rc10",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "35202-7654321-0"
+          },
+          {
+            "id": "bn05",
+            "predicted": "private_id",
+            "gold": "account_number",
+            "value": "42101-1234567-8"
+          },
+          {
+            "id": "ur04",
+            "predicted": "private_phone",
+            "gold": "account_number",
+            "value": "0123-4567-8901"
+          },
+          {
+            "id": "ur05",
+            "predicted": "private_address",
+            "gold": "private_person",
+            "value": "عمران"
+          }
+        ]
+      }
+    }
+  }
+}

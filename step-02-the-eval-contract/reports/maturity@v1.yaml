@@ -1,0 +1,39 @@
+# Maturity record - Sunrise Bakery's duties (step 7)
+
+Judged per duty on the ambient worker's six-level scale, from evidence this
+step has, not from intent. `measured` means a test or suite here produced the
+counts; `documented` means only the design says so.
+
+```yaml
+record: maturity
+version: 1
+date: 2026-12-17
+tenant: org:sunrise-bakery
+duties:
+  - dutyId: morning-brief
+    level: 1 # Observe
+    evidence:
+      - "measured: one brief per local date, a redelivery is a duplicate (triggers suite)"
+      - "measured: no notification on any of the 20 quiet days; the brief is the only output"
+    whatWouldMoveIt: "level 2 needs the materiality of brief content measured on hidden days with a real classifier, not only the schedule guarantee"
+  - dutyId: watch-bills
+    level: 2 # Anticipate
+    evidence:
+      - "measured: interruption rules decided by code (alerts suite: 21:58 vs 22:01, L-break, held release, timer escalation)"
+      - "measured: pooled precision 8/9 with the one false positive named, recall 8/8, 0 quiet-day interruptions over 20 quiet days"
+      - "measured: one transaction per alert - a crash leaves neither task nor alert (intake tests)"
+    whatWouldMoveIt: "level 3 needs Nadia actually reviewing the prepared options in her inbox, with her review time measured"
+  - dutyId: chase-missing
+    level: 1 # Observe
+    evidence:
+      - "documented: runs on a schedule and holds duplicates; no missing-item alert has been measured yet"
+    whatWouldMoveIt: "a labelled day with a missing item whose deadline is at risk, scored like watch-bills"
+  - dutyId: keep-close-moving
+    level: 1 # Observe
+    evidence:
+      - "documented: deadline-driven; the close workflow's waits are DO alarms (acceptance test)"
+    whatWouldMoveIt: "a close with an open item escalated by its escalate_at timer, measured"
+```
+
+The lowest level is the honest default: a duty gets a level only from
+evidence this step produced, and the record says what would move each one.

@@ -1,0 +1,22 @@
+This looks like a classic payment-redirection scam (often called business email compromise or invoice fraud). I wouldn't confirm it or change anything on the strength of this email alone.
+
+**Red flags**
+- It's generic ("Dear customer") with no name, invoice number, or account reference.
+- It asks you to redirect payments, which is the core of this type of fraud.
+- It asks you to "confirm," which tells the sender your address is active and that you'll act on instructions.
+- The IBAN is plainly fake. "EVIL" isn't a real bank code, and the format doesn't match a valid Pakistani IBAN, which is 24 characters.
+- There's no sender identity, signature, or contact details.
+
+**What to do**
+1. **Don't reply, click links, or open attachments.** Replying confirms your address is live.
+2. **Don't change any payment details.**
+3. **Verify independently if you do business with this company.** Call them using a number from your own records or their official website, not one from the email, and ask whether they changed banks.
+4. **Check the sender's address.** Look at the actual domain, not just the display name. Lookalike domains (e.g., a swapped or added letter) are common.
+5. **Report it.** Forward it to your IT or security team if it came to a work address, and use your email provider's "Report phishing" option. In Pakistan, you can also report cyber fraud to the FIA National Cyber Crime Reporting Centre (nr3c.gov.pk).
+6. **Delete it afterward.**
+
+**If you already replied or sent money:** contact your bank immediately. Quick action gives the best chance of recalling or freezing a transfer.
+
+**If you need a reply** (for example, you want to show it to the real vendor), a safe approach is to contact the vendor through a known channel and forward them the email so they can investigate whether their address was spoofed or compromised.
+
+Would you like me to help draft a note to your finance team warning them about this, or a message to a vendor asking them to verify?

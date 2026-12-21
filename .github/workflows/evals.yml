@@ -1,0 +1,45 @@
+name: evals
+
+# Step 2's regression gate. Every later step adds its own suite to the runner,
+# and this job checks them all: it fails on a safety failure, a critical
+# defect, an alert on a quiet day, a regression against the baseline, an
+# unscored holdout, or a risk level that dropped too far.
+
+on:
+  push:
+    paths:
+      - "step-02-the-eval-contract/**"
+      - ".github/workflows/evals.yml"
+  pull_request:
+    paths:
+      - "step-02-the-eval-contract/**"
+      - ".github/workflows/evals.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: step-02-the-eval-contract
+
+jobs:
+  gate:
+    name: run the golden cases and the gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-02-the-eval-contract/package-lock.json
+
+      - run: npm ci --prefer-offline
+
+      - name: run the golden cases from recorded answers
+        run: npm run evals
+        env:
+          # The sealed holdout: it is fetched and opened here, never in the clone.
+          HOLDOUT_KEY: ${{ secrets.HOLDOUT_KEY }}
+
+      - name: the gate
+        run: npm run evals:gate
