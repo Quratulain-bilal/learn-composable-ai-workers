@@ -1,0 +1,24 @@
+# The prepare-close-workbook duty (step 14), as a record. It starts the
+# company's machine, runs the fixed scripts, and stops it after. Its script
+# list is part of the activation: the owner approves the names and hashes.
+tenant: org:sunrise-bakery
+ownerId: user-nadia
+duties:
+  - dutyId: prepare-close-workbook
+    name: Prepare the close workbook
+    scope:
+      sources: [bank/sunrise, mail/sunrise, documents/sunrise]
+      suppliers: [Metro Flour, Gulf Pack]
+      actions: [read, prepare]
+    schedule: ["0 9 1 * *"]
+    events: []
+    deadline: null
+    envelope:
+      approvals: []
+      autoApproveBelowMinor: 0
+      quietHours: { start: "22:00", end: "07:00" }
+      stopConditions: [owner.cancel]
+      targetLevel: 3
+    jobs:
+      - { name: reconcile-bank, scriptHash: "sha256:reconcile-bank@v1" }
+      - { name: build-workbook, scriptHash: "sha256:build-workbook@v1" }

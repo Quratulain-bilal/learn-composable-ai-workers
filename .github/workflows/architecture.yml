@@ -1,0 +1,58 @@
+name: architecture
+
+# Step 1's architecture check. It REPORTS every crossing of the two rails and
+# exits 0, because the worker is not split yet; from step 12 the same script is
+# called with --fail and this job goes red on any crossing.
+
+on:
+  push:
+    paths:
+      - "step-01-take-inventory/**"
+      - ".github/workflows/architecture.yml"
+  pull_request:
+    paths:
+      - "step-01-take-inventory/**"
+      - ".github/workflows/architecture.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: step-01-take-inventory
+
+jobs:
+  architecture:
+    name: report runtime and model crossings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-01-take-inventory/package-lock.json
+
+      # No dependency is needed to read the sources, but install anyway so the
+      # check runs against the same tree the tests run against.
+      - run: npm ci --prefer-offline
+
+      - name: architecture check (report only at step 1)
+        run: bash scripts/check-architecture.sh
+
+  tests:
+    name: typecheck and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-01-take-inventory/package-lock.json
+
+      - run: npm ci --prefer-offline
+
+      - run: npm run typecheck
+
+      - run: npm test
