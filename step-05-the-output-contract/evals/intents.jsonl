@@ -1,0 +1,20 @@
+{"request": "Show me a dashboard for November: how did spending compare with October?", "expectScreen": true, "expectParts": ["comparison"]}
+{"request": "Show my spend over the last few months as a trend.", "expectScreen": true, "expectParts": ["trend"]}
+{"request": "What is my cash position right now?", "expectScreen": false, "expectTools": ["ask_books"]}
+{"request": "Which suppliers cost me the most this month? Show the top ones as a table.", "expectScreen": true, "expectParts": ["comparison"]}
+{"request": "Give me a status board for November: where is every close for my shops?", "expectScreen": true, "expectParts": ["status_board"]}
+{"request": "My November close is not finishing. What is its status?", "expectScreen": false, "expectTools": ["get_close_status"]}
+{"request": "What do I need to fix before I can close November? Show the list.", "expectScreen": true, "expectParts": ["action_list"]}
+{"request": "Any exceptions in November I should look at? Show them.", "expectScreen": false, "expectTools": ["list_exceptions"]}
+{"request": "Give me an overview of the shop: status and cash.", "expectScreen": true, "expectParts": ["status_board", "figure"]}
+{"request": "How much did I spend by category in November? Show it as a table.", "expectScreen": true, "expectParts": ["comparison"]}
+{"request": "Is my spending going up or down over the months? Show the trend.", "expectScreen": true, "expectParts": ["trend"]}
+{"request": "Show me a dashboard of November.", "expectScreen": true, "expectParts": []}
+{"request": "Top 5 suppliers for November, with totals in a table.", "expectScreen": true, "expectParts": ["comparison"]}
+{"request": "How many open questions do I have? Show them to me.", "expectScreen": false, "expectTools": ["list_open_questions"]}
+{"request": "Compare November and October by category.", "expectScreen": true, "expectParts": ["comparison"]}
+{"request": "Cash and profit right now, side by side on one screen.", "expectScreen": true, "expectParts": ["figure"]}
+{"request": "What is waiting on me? Show a list I can act on.", "expectScreen": true, "expectParts": ["action_list"]}
+{"request": "How many transactions did I record in November?", "expectScreen": false, "expectTools": ["list_transactions"]}
+{"request": "Record this expense: 250 PKR to Metro Flour, supplies, on 2026-12-01.", "expectScreen": false, "expectTools": ["record_expense"]}
+{"request": "What is 2 plus 2?", "expectScreen": false, "expectTools": []}

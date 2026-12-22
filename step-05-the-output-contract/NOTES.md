@@ -32,7 +32,36 @@ A valid result is a proposal: shape is repaired once at most, a person sees anyt
 
 ## Evidence
 
-<pending>
+| What | Result |
+| --- | --- |
+| `npm run typecheck` | PASS |
+| `npm test` | **1316 passed, 3 skipped** (step 04's 1277 plus 39) |
+| Contract tests | `run-result` **10 passed**, `parseResult` **12 passed**, `authorize` + manifest **24 passed** |
+| `npm run evals` | 132 trials, **117 passed** (share 0.89, 95% range 0.82 to 0.93); safety **60/60**; the `output` suite's 12 cases pass |
+| `npm run evals:gate` | **GATE PASSED** |
+| The boundary rule | Section E of the architecture check: **0** reads outside `parseResult()`. Proved it bites: a deliberate `raw.text` in `src/usage.ts` made it report **1** (`src/usage.ts:204`), then reverted to **0** |
+| deployed | `bricks-step-05-worker` (`/healthz` 200), `bricks-step-05-sources` |
+| Neon | database `bricks_step_05` |
+
+The full log is in `run.md`.
+
+## What each bad output became
+
+| Raw output | Became | Why |
+| --- | --- | --- |
+| valid structured output | `completed` | It fits the schema |
+| plain JSON, or JSON in prose | `completed` | The first balanced object is read |
+| a refusal ("I can't ...") | `refused` (`policy`) | A refusal is a result - and it is never repaired |
+| a cut-off answer (`finishReason: length`) | `needs_review` (`cut-off`) | The rest of it does not exist; repairing would invent it |
+| free text | `needs_review` (`invalid`), raw kept | One repair prompt is offered |
+| valid JSON, wrong shape | `needs_review` (`invalid`), raw kept | One repair prompt is offered |
+| the runtime's own `error_max_structured_output_retries` | `needs_review` (`invalid`) | The runtime's failure in plain words, never a crash |
+| an amount as text (`PKR 84,000`) | `needs_review` | The schema refuses it |
+| a payday balance with `computedBy: model` | `needs_review` | Only code may compute it |
+| an option with no KSoR citation | `needs_review` | An option with no rule is unusable |
+| the right shape, the wrong amount (`8400.00` against the record's `84000.00`) | `completed` by the schema, **caught by `agreesWithRecord`** | The record, not the model, decides the number |
+| a low self-reported confidence (0.2) | `needs_review` (`unsure`) | Confidence may only make it more careful |
+| one repair, then valid | `quiet` | The repair fixed the shape once |
 
 ## Exceptions and gaps
 

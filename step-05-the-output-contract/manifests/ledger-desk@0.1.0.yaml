@@ -1,0 +1,23 @@
+# The role manifest: how this worker version is assembled.
+# Operational, not signed: a budget change is a manifest change, never a
+# contract re-signature - and it can never widen what the contract allows.
+worker: ledger-desk
+version: 0.1.0
+roleContract: ledger-desk@1.0.0
+output: ledger-desk.result@1.0.0
+duties: [morning-brief, watch-bills, chase-missing, keep-close-moving]
+skills:
+  - name: bank-statement-parser
+    version: 1.0.0
+mcpServers:
+  - name: ledger
+    tools: [bank_transactions, mail_search, calendar_list, documents_read, spend_on_supplies]
+memorySet: placeholder
+modelPolicy: placeholder
+budget:
+  maxTurns: 12
+  maxSeconds: 120
+  maxCostUsd: 0.25
+  runsPerDay: 200
+  approvalThresholdUsd: 0
+runtimeAdapter: pi-durable

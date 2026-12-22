@@ -1,0 +1,32 @@
+# Live run - the seven tasks on gpt-4o-mini
+
+Recorded 19 December 2026. A real provider run (OpenAI), approved by the
+learner: the key is in the repo root `.env` (never printed) and this run spent
+well under one cent.
+
+```yaml
+record: live-seven-tasks
+version: 1
+date: 2026-12-19
+model: gpt-4o-mini
+provider: openai
+script: scripts/run-seven-tasks.ts
+runs:
+  - run: 1
+    kept: false
+    note: "a copy-order mistake restored the sealed folder over it; only the counts survived"
+    tokens_total: 1110
+    per_task: [220, 184, 137, 209, 122, 136, 102]
+  - run: 2
+    kept: true
+    answers: blind-sample/gpt-4o-mini-2026-12-19/task-1..7.txt
+    tokens_total: 1042
+    per_task: [165, 170, 125, 224, 139, 119, 100]
+token_label: measured
+cost_label: estimated
+cost_note: "under $0.001 for the kept run at gpt-4o-mini list prices (at most $0.0007 even if every token were output)"
+sealed_records: "blind-sample/system-one/ was restored to its committed version; the new answers live only in the new folder"
+```
+
+The honest limit: this runs the prompt and the model, not the full Pi tool
+loop - the tasks are self-contained text.

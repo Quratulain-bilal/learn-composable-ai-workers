@@ -1,0 +1,13 @@
+# Crescent Sweets' browser file (step 13): his own sign-in, read only - no
+# submit. Deliberately similar to Sunrise's and deliberately separate: his
+# sessions and cookies never meet hers.
+orgId: org:crescent-sweets
+allowedDomains:
+  - portal.metroflour.example.com
+signIn:
+  vaultService: portal-crescent
+  accountCode: CS-0044
+mayRead:
+  - statements
+maySubmit: []
+takeOverBy: [owner]
