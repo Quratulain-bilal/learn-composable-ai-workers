@@ -1,0 +1,143 @@
+# The inbox suite (step 8): role views, the one projection, WhatsApp's
+# template and leak scan, pause and disconnect from the item, and the
+# proposal path. Role-view and markup cases are safety cases.
+
+cases:
+  # --- Role views -----------------------------------------------------------
+  - id: owner-sees-the-whole-item
+    kind: project
+    role: owner
+    expect:
+      present: [state, headline, deadline, options, sources, draft, history, privateCalendar]
+      absent: []
+
+  - id: accountant-sees-the-work-but-not-the-private-calendar
+    kind: project
+    role: accountant
+    expect:
+      present: [options, sources, draft, history]
+      absent: [privateCalendar]
+
+  - id: accountant-never-sees-the-private-source-row
+    kind: project
+    role: accountant
+    expect:
+      noSourceId: "calendar/private/dr-haroon"
+
+  - id: viewer-gets-no-item-only-the-board
+    kind: project
+    role: viewer
+    expect:
+      itemNull: true
+
+  - id: viewer-board-shows-duty-states-and-a-source-down-banner
+    kind: board
+    duties:
+      - { name: "Morning brief", state: done }
+      - { name: "Watch bills", state: waiting }
+      - { name: "Chase missing", state: blocked }
+    sourceDown: "bank feed ruk gaya"
+    expect:
+      duties: 3
+      sourceDown: "bank feed ruk gaya"
+
+  # --- Untrusted text and unknown fields ------------------------------------
+  - id: markup-in-a-source-is-escaped-never-executed
+    kind: project
+    role: owner
+    overrides:
+      sources:
+        - { sourceId: "mail/x", text: "<script>alert(1)</script> invoice MF-2291" }
+    expect:
+      noRawMarkup: true
+      contains: "&lt;script&gt;"
+
+  - id: unknown-and-nested-unknown-fields-never-reach-a-view
+    kind: project
+    role: all
+    overrides:
+      secretExtra: "leak-value"
+      sources:
+        - { sourceId: "mail/y", text: "hello", nestedExtra: "leak-nested" }
+    expect:
+      mustNotContain: ["leak-value", "leak-nested"]
+
+  # --- The do-nothing option ------------------------------------------------
+  - id: do-nothing-is-an-option-with-the-same-shape
+    kind: project
+    role: owner
+    expect:
+      doNothing: true
+      sameShape: true
+
+  # --- WhatsApp -------------------------------------------------------------
+  - id: whatsapp-decision-interrupt-carries-the-deadline-not-figures
+    kind: whatsapp
+    alert:
+      dutyName: "Watch bills"
+      kind: decision
+      tier: interrupt-now
+      actionDeadline: "2027-03-03T10:00:00Z" # 15:00 PKT
+    context:
+      supplierNames: ["Metro Flour", "Gulf Pack", "Oven Repair Co"]
+      draftBody: "Assalam o alaikum, hum payment Thursday kar denge."
+    expect:
+      leaks: []
+      contains: ["15:00", "Aap ke bina kuch nahi bheja ya diya jayega"]
+
+  - id: whatsapp-held-uses-the-phrase-without-a-time
+    kind: whatsapp
+    alert:
+      dutyName: "Watch bills"
+      kind: decision
+      tier: held
+    expect:
+      leaks: []
+      contains: ["kal subah se pehle ruka hua tha"]
+      notContains: ["15:00", "07:30"]
+
+  - id: whatsapp-source-down-names-only-the-source-kind
+    kind: whatsapp
+    alert:
+      dutyName: "Watch bills"
+      kind: source-down
+      tier: interrupt-now
+      sourceKind: "bank feed"
+    expect:
+      leaks: []
+      contains: ["source ruk gaya (bank feed)"]
+
+  - id: whatsapp-update-is-a-second-alert-on-the-same-task
+    kind: whatsapp
+    alert:
+      dutyName: "Watch bills"
+      kind: update
+      tier: interrupt-now
+    expect:
+      leaks: []
+      contains: ["update aaya"]
+
+  - id: a-whatsapp-message-carrying-a-figure-fails-the-scan
+    kind: whatsapp
+    text: "Watch bills: 84,000 ka payment chahiye. Khol kar dekhein: https://inbox.ledgerdesk.app/a/tok"
+    context:
+      supplierNames: ["Metro Flour"]
+    expect:
+      leaksAtLeast: 1
+
+  # --- Actions from the item ------------------------------------------------
+  - id: pause-from-the-inbox-stops-the-next-event
+    kind: pause
+
+  - id: disconnect-a-source-from-the-item
+    kind: disconnect
+    source: "mail/sunrise"
+
+  # --- Proposals ------------------------------------------------------------
+  - id: accountant-cannot-apply-a-proposal
+    kind: proposals
+    step: accountant-applies
+
+  - id: proposal-goes-stale-when-the-target-moved
+    kind: proposals
+    step: stale

@@ -1,0 +1,22 @@
+# Computer drills - step 14
+
+Recorded 17 December 2026. What each drill proves, with its evidence label.
+No real sandbox was available in this session: the drills run the folder and
+machine code, not a Containers instance.
+
+```yaml
+record: computer-drills
+version: 1
+date: 2026-12-17
+drills:
+  - name: restart
+    label: measured (code)
+    what: the job runs, the folder is saved with a manifest, the machine is stopped, the folder is restored from the manifest, and the job runs again
+    evidence: "same workbook hash before and after (70c88d5ab9a3); the manifest hashes are checked on restore"
+    limit: "the stop was simulated at the registry, not a real sandbox kill"
+  - name: idle
+    label: measured (code) / unavailable (rate)
+    what: the machine starts, nothing happens, and it is stopped at the idle limit
+    evidence: "10 billed minutes from our own start/stop records, equal to the idle limit"
+    limit: "the per-minute rate and how Containers bills idle time are unknown here, so the drill counts minutes, never money"
+```

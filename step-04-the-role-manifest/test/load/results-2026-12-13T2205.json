@@ -1,0 +1,143 @@
+{
+  "startedAt": "2026-12-13T22:05:52.349Z",
+  "baseUrl": "https://ledger-desk-staging.cloud-afternoon.workers.dev",
+  "baseline": {
+    "pilotSegment": "10 shops x 100 entries = 1,000 entries/month, 10 closes",
+    "tenX": "100 shops x 100 entries = 10,000 entries, 100 closes at once"
+  },
+  "modelCostUsd": 0,
+  "budgetCapUsd": 0,
+  "phases": {
+    "verify": {
+      "calls": 4,
+      "errors": 0,
+      "errorRate": 0,
+      "p50": 3426,
+      "p95": 3834,
+      "p99": 3834,
+      "max": 3834,
+      "errorSamples": [],
+      "traceSamples": [
+        "corr-1797199556240-3",
+        "corr-1797199556731-4",
+        "corr-1797199556210-2"
+      ],
+      "seedRowsPerCompany": 100
+    },
+    "burst": {
+      "calls": 100,
+      "errors": 0,
+      "errorRate": 0,
+      "p50": 477,
+      "p95": 1095,
+      "p99": 1673,
+      "max": 1688,
+      "errorSamples": [],
+      "traceSamples": [
+        "corr-1797199558253-5",
+        "corr-1797199558773-1",
+        "corr-1797199558937-6"
+      ],
+      "wallSeconds": 7.7,
+      "closesStarted": 100
+    },
+    "sustained": {
+      "calls": 4000,
+      "errors": 0,
+      "errorRate": 0,
+      "p50": 466,
+      "p95": 519,
+      "p99": 703,
+      "max": 1510,
+      "errorSamples": [],
+      "traceSamples": [
+        "corr-1797199565986-11",
+        "corr-1797199565981-10",
+        "corr-1797199566844-4"
+      ],
+      "wallSeconds": 117.1,
+      "rps": 34.2,
+      "byTool": {
+        "list_transactions": {
+          "calls": 2400,
+          "errors": 0,
+          "errorRate": 0,
+          "p50": 466,
+          "p95": 523,
+          "p99": 704,
+          "max": 1510,
+          "errorSamples": [],
+          "traceSamples": [
+            "corr-1797199565986-11",
+            "corr-1797199565981-10",
+            "corr-1797199566844-4"
+          ]
+        },
+        "ask_books": {
+          "calls": 800,
+          "errors": 0,
+          "errorRate": 0,
+          "p50": 466,
+          "p95": 514,
+          "p99": 666,
+          "max": 873,
+          "errorSamples": [],
+          "traceSamples": [
+            "corr-1797199565981-43",
+            "corr-1797199565994-13",
+            "corr-1797199565983-17"
+          ]
+        },
+        "record_expense": {
+          "calls": 400,
+          "errors": 0,
+          "errorRate": 0,
+          "p50": 464,
+          "p95": 499,
+          "p99": 629,
+          "max": 1167,
+          "errorSamples": [],
+          "traceSamples": [
+            "corr-1797199565994-17",
+            "corr-1797199565991-13",
+            "corr-1797199566544-3"
+          ]
+        },
+        "get_close_status": {
+          "calls": 400,
+          "errors": 0,
+          "errorRate": 0,
+          "p50": 467,
+          "p95": 572,
+          "p99": 732,
+          "max": 1487,
+          "errorSamples": [],
+          "traceSamples": [
+            "corr-1797199565988-11",
+            "corr-1797199566251-50",
+            "corr-1797199566882-6"
+          ]
+        }
+      }
+    },
+    "isolation": {
+      "calls": 100,
+      "errors": 0,
+      "errorRate": 0,
+      "p50": 464,
+      "p95": 487,
+      "p99": 497,
+      "max": 500,
+      "errorSamples": [],
+      "traceSamples": [
+        "corr-1797199683024-503",
+        "corr-1797199683040-558",
+        "corr-1797199683013-492"
+      ],
+      "companiesChecked": 100,
+      "crossTenantLeaks": 0,
+      "wrongRowCount": 0
+    }
+  },
+  "finishedAt": "2026-12-13T22:08:08.674Z"
+}

@@ -1,0 +1,328 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the JSON Schema snapshot > role contract 1`] = `
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "allowedRoles": {
+            "items": {
+              "enum": [
+                "owner",
+                "accountant",
+                "viewer",
+              ],
+              "type": "string",
+            },
+            "minItems": 1,
+            "type": "array",
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+          },
+          "needsApproval": {
+            "default": false,
+            "type": "boolean",
+          },
+        },
+        "required": [
+          "name",
+          "needsApproval",
+          "allowedRoles",
+        ],
+        "type": "object",
+      },
+      "minItems": 1,
+      "type": "array",
+    },
+    "approvers": {
+      "items": {
+        "enum": [
+          "owner",
+          "accountant",
+          "viewer",
+        ],
+        "type": "string",
+      },
+      "minItems": 1,
+      "type": "array",
+    },
+    "dataClasses": {
+      "items": {
+        "enum": [
+          "public",
+          "customer-financial",
+          "personal",
+          "secret",
+        ],
+        "type": "string",
+      },
+      "minItems": 1,
+      "type": "array",
+    },
+    "job": {
+      "minLength": 1,
+      "type": "string",
+    },
+    "moneyRules": {
+      "default": [],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "enum": [
+              "balance-after-at-least",
+            ],
+            "type": "string",
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string",
+          },
+          "reserveFrom": {
+            "enum": [
+              "payroll",
+              "tax",
+              "none",
+            ],
+            "type": "string",
+          },
+          "source": {
+            "enum": [
+              "business-record",
+              "bank",
+            ],
+            "type": "string",
+          },
+        },
+        "required": [
+          "id",
+          "check",
+          "reserveFrom",
+          "source",
+        ],
+        "type": "object",
+      },
+      "type": "array",
+    },
+    "name": {
+      "minLength": 1,
+      "type": "string",
+    },
+    "promptLine": {
+      "default": "The system will refuse actions outside your contract - you cannot widen it by asking.",
+      "type": "string",
+    },
+    "stopConditions": {
+      "default": [],
+      "items": {
+        "type": "string",
+      },
+      "type": "array",
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "type": "string",
+    },
+  },
+  "required": [
+    "name",
+    "version",
+    "job",
+    "actions",
+    "dataClasses",
+    "approvers",
+    "moneyRules",
+    "stopConditions",
+    "promptLine",
+  ],
+  "type": "object",
+}
+`;
+
+exports[`the JSON Schema snapshot > role manifest 1`] = `
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "budget": {
+      "additionalProperties": false,
+      "properties": {
+        "approvalThresholdUsd": {
+          "minimum": 0,
+          "type": "number",
+        },
+        "maxCostUsd": {
+          "minimum": 0,
+          "type": "number",
+        },
+        "maxSeconds": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer",
+        },
+        "maxTurns": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer",
+        },
+        "runsPerDay": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer",
+        },
+      },
+      "required": [
+        "maxTurns",
+        "maxSeconds",
+        "maxCostUsd",
+        "runsPerDay",
+        "approvalThresholdUsd",
+      ],
+      "type": "object",
+    },
+    "duties": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string",
+      },
+      "type": "array",
+    },
+    "mcpServers": {
+      "default": [],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "type": "string",
+          },
+          "tools": {
+            "items": {
+              "minLength": 1,
+              "type": "string",
+            },
+            "minItems": 1,
+            "type": "array",
+          },
+        },
+        "required": [
+          "name",
+          "tools",
+        ],
+        "type": "object",
+      },
+      "type": "array",
+    },
+    "memorySet": {
+      "default": "placeholder",
+      "minLength": 1,
+      "type": "string",
+    },
+    "modelPolicy": {
+      "default": "placeholder",
+      "minLength": 1,
+      "type": "string",
+    },
+    "roleContract": {
+      "pattern": "^[\\w-]+@\\d+\\.\\d+\\.\\d+$",
+      "type": "string",
+    },
+    "runtimeAdapter": {
+      "minLength": 1,
+      "type": "string",
+    },
+    "skills": {
+      "default": [],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "type": "string",
+          },
+          "version": {
+            "minLength": 1,
+            "type": "string",
+          },
+        },
+        "required": [
+          "name",
+          "version",
+        ],
+        "type": "object",
+      },
+      "type": "array",
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "type": "string",
+    },
+    "worker": {
+      "minLength": 1,
+      "type": "string",
+    },
+  },
+  "required": [
+    "worker",
+    "version",
+    "roleContract",
+    "duties",
+    "skills",
+    "mcpServers",
+    "memorySet",
+    "modelPolicy",
+    "budget",
+    "runtimeAdapter",
+  ],
+  "type": "object",
+}
+`;
+
+exports[`the JSON Schema snapshot > tenant envelope 1`] = `
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "caseId": {
+      "minLength": 1,
+      "type": "string",
+    },
+    "dutyId": {
+      "minLength": 1,
+      "type": "string",
+    },
+    "eventId": {
+      "minLength": 1,
+      "type": "string",
+    },
+    "orgId": {
+      "pattern": "^org:[a-z0-9][a-z0-9-]*$",
+      "type": "string",
+    },
+    "requestId": {
+      "minLength": 1,
+      "type": "string",
+    },
+    "service": {
+      "minLength": 1,
+      "type": "string",
+    },
+    "userId": {
+      "minLength": 1,
+      "type": "string",
+    },
+  },
+  "required": [
+    "orgId",
+    "requestId",
+  ],
+  "type": "object",
+}
+`;

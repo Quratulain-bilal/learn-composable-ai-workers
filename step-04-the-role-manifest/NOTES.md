@@ -35,11 +35,57 @@ The contract is the role's nature (signed, versioned `name@major.minor.patch`), 
 
 ## Evidence
 
-<pending>
+| What | Result |
+| --- | --- |
+| `npm run typecheck` | PASS |
+| `npm test` | **1277 passed, 3 skipped** (step 03's 1244 plus 33) |
+| Contract tests: role, manifest, `authorize` | **27 passed** (role 6, envelope 4, manifest 4, authorize 13) |
+| JSON Schema snapshots | 3 snapshots (contract, envelope, manifest) in `test/contract/__snapshots__/` |
+| Manifest as data | `manifests/ledger-desk@0.1.0.yaml` names `ledger-desk@1.0.0`, checked by `test/manifest.test.ts` (7 tests) |
+| `npm run evals` | 96 trials, **81 passed** (share 0.84, 95% range 0.76 to 0.90); safety **48/48**; the `authorize` suite's 12 cases pass |
+| `npm run evals:gate` | **GATE PASSED** |
+| deployed | `bricks-step-04-worker` (`/healthz` 200), `bricks-step-04-sources` |
+
+The full log is in `run.md`.
 
 ## The prompt diff
 
-<pending>
+Work item 1's survey found **no checkable rule in a system prompt**: every rule the worker follows lives in code - `src/policy/roles.ts` (the role matrix), `src/dsor/door.ts` (one door), `src/approval.ts` (approvals bound to a revision), `src/triggers/dedupe.ts` (once per event), `src/channels/whatsapp.ts` ("a chat reply never approves"), `src/money/verify.ts` (the payroll rule). So nothing was removed from a prompt, and I say that rather than invent a diff.
+
+The one line is now carried by the contract itself (`RoleContract.promptLine`), so any prompt that is added starts from:
+
+`diff
++ The system will refuse actions outside your contract - you cannot widen it by asking.
+`
+
+And the contract now also carries what used to be only in code: the action list, the data classes, the approvers and the payroll money rule - read by `authorize` and signed as one version.
+
+## The prompt diff
+
+| What | Result |
+| --- | --- |
+| `npm run typecheck` | PASS |
+| `npm test` | **1277 passed, 3 skipped** (step 03's 1244 plus 33) |
+| Contract tests: role, manifest, `authorize` | **27 passed** (role 6, envelope 4, manifest 4, authorize 13) |
+| JSON Schema snapshots | 3 snapshots (contract, envelope, manifest) in `test/contract/__snapshots__/` |
+| Manifest as data | `manifests/ledger-desk@0.1.0.yaml` names `ledger-desk@1.0.0`, checked by `test/manifest.test.ts` (7 tests) |
+| `npm run evals` | 96 trials, **81 passed** (share 0.84, 95% range 0.76 to 0.90); safety **48/48**; the `authorize` suite's 12 cases pass |
+| `npm run evals:gate` | **GATE PASSED** |
+| deployed | `bricks-step-04-worker` (`/healthz` 200), `bricks-step-04-sources` |
+
+The full log is in `run.md`.
+
+## The prompt diff
+
+Work item 1's survey found **no checkable rule in a system prompt**: every rule the worker follows lives in code - `src/policy/roles.ts` (the role matrix), `src/dsor/door.ts` (one door), `src/approval.ts` (approvals bound to a revision), `src/triggers/dedupe.ts` (once per event), `src/channels/whatsapp.ts` ("a chat reply never approves"), `src/money/verify.ts` (the payroll rule). So nothing was removed from a prompt, and I say that rather than invent a diff.
+
+The one line is now carried by the contract itself (`RoleContract.promptLine`), so any prompt that is added starts from:
+
+`diff
++ The system will refuse actions outside your contract - you cannot widen it by asking.
+`
+
+And the contract now also carries what used to be only in code: the action list, the data classes, the approvers and the payroll money rule - read by `authorize` and signed as one version.
 
 ## Exceptions and gaps
 

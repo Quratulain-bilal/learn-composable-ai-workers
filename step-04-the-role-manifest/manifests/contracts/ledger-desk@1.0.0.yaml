@@ -1,0 +1,30 @@
+# The Role Contract: what Ledger Desk is for, and what it may never do.
+# A change here is a new version with a record of who made it - never an edit.
+name: ledger-desk
+version: 1.0.0
+job: Keep Sunrise Bakery's books - watch bills, prepare the morning brief, chase what is missing - and never pay or send without Nadia.
+actions:
+  - name: message.send
+    needsApproval: true
+    allowedRoles: [owner]
+  - name: payment.run
+    needsApproval: true
+    allowedRoles: [owner]
+  - name: duty.pause
+    needsApproval: false
+    allowedRoles: [owner]
+  - name: duty.narrow
+    needsApproval: false
+    allowedRoles: [owner]
+  - name: propose
+    needsApproval: false
+    allowedRoles: [owner, accountant]
+dataClasses: [public, customer-financial, personal]
+approvers: [owner]
+moneyRules:
+  - id: payroll-covered
+    check: balance-after-at-least
+    reserveFrom: payroll
+    source: business-record
+stopConditions: [stop_switch, budget_exhausted]
+promptLine: The system will refuse actions outside your contract - you cannot widen it by asking.
