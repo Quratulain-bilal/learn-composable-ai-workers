@@ -1,4 +1,4 @@
-﻿import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import type { Session } from "../tenant";
 import type { Role } from "../dsor/port";
 import type { TenantContext } from "../dsor/port";
@@ -174,8 +174,11 @@ export type WhatsAppReply =
   | { kind: "refused"; to: string; text: string }
   | { kind: "approval_not_in_chat"; to: string; text: string };
 
+// Any wording that means "I approve": approve/approved/approval, sign off,
+// confirm the close, or a yes/ok followed by one of those. A bare "yes" does
+// not count - "yes, what is my balance?" is a question, not an approval.
 const APPROVAL_CHAT =
-  /\b(approve|approval|sign[\s-]?off|confirm the close|yes i approve)\b/i;
+  /\b(approv\w*|sign[\s-]?off|confirm the close|go ahead)\b|\b(yes|ok|okay|sure)\b[^.]{0,24}\b(approve|approved|go ahead|do it|confirm)\b/i;
 
 /**
  * Handle one inbound WhatsApp message. Company and role come only from

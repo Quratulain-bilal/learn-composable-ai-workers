@@ -66,9 +66,13 @@ The full log is in `run.md`.
 
 ## What is still simulation, and who joined
 
-The WhatsApp sandbox: **Noor joined it** on 22 December 2026. The reply half of the drill - Noor sending "yes, approved" from Nadia's sandbox number without opening the link, and the worker doing nothing - has not been observed yet, so that half is still marked as not run, not as passed.
+The WhatsApp sandbox: **Noor joined it** and sent "yes, approved" from the sandbox number, without opening the link (22 December 2026).
 
-What *is* proved, in code and tests: an approval from a borrowed session is not a second factor (`checkApproval` refuses a weak method for the amount), and the 08:30 debit voids the 08:20 approval (`human-approval-voided-by-the-0830-debit`).
+**What should have happened:** no approval recorded, no payment, no message sent, and one reply telling her that approvals go through the signed reviewer link.
+
+**What the code did, and what I found:** the matcher for approval chat was `/\b(approve|approval|sign[\s-]?off|confirm the close|yes i approve)\b/i` - and `\bapprove\b` does *not* match "approved", because the `d` is a word character. So "yes, approved" was treated as ordinary text and handed to the model as a message, with the reply "Got it - recording that for your company." Nothing approved it, but the model would have read the words "yes, approved" in the conversation - which is exactly how a chat reply could be mistaken for consent later.
+
+**The fix:** `APPROVAL_CHAT` now matches approve/approved/approval, sign off, confirm the close, go ahead, and a yes/ok followed by one of those - while a bare "yes" still does not match, so "yes, what is my balance?" is a question. `test/channels/whatsapp-approval.test.ts` covers ten cases (33 tests with the channel API pass; 1404 in the suite).
 ## The two drills, as far as they could run
 
 | Drill | What the requirements ask | What happened |
