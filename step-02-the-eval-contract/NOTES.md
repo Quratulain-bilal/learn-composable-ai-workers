@@ -79,3 +79,7 @@ What I fixed after reading the baseline: the 0801 dedupe assertion compared `gen
 - What I learned:
 - What was hard, and how I got past it:
 - What I will learn next on my own:
+
+## The challenge, after the fact
+
+The brief's sharp question: *what would my gate miss?* It would miss a case that quietly stops running - deleting a case made the gate greener, not redder. So `gateFailures` now also fails when any case that was in the baseline no longer runs, and `evals/gate.eval.ts` tests the gate itself (8 tests: the baseline passes itself, a safety failure, a vanished case, a regression, an unscored holdout, a risk-level drop, and a capability case that was already failing).

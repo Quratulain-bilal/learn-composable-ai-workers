@@ -1,6 +1,6 @@
 # Eval report (baseline)
 
-Adapter: `sources` · 2026-12-21
+Adapter: `sources` · 2026-12-22
 
 > **Read this before the numbers.** This adapter replays the same inputs every time, so k runs are identical: pass^k equals pass@k, and the runs prove nothing about reliability. They prove the cases run and score. A live run on the runtime is what measures reliability.
 
@@ -131,4 +131,4 @@ Adapter: `sources` · 2026-12-21
 ## Cost and latency
 
 - cost per trial run: 0.0000 USD (total 0.0000)
-- latency per event: 25 ms
+- latency per event: 31 ms

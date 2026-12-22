@@ -50,6 +50,12 @@ export function gateFailures(trials: Trial[], baseline: Trial[] | null): string[
 	}
 
 	if (baseline) {
+		// A case that no longer runs is a regression too: deleting a case must
+		// never be a way to make the gate green.
+		const runsNow = new Set(trials.map((t) => t.caseId));
+		for (const id of new Set(baseline.map((t) => t.caseId))) {
+			if (!runsNow.has(id)) failures.push(`a case that was in the baseline no longer runs: ${id}`);
+		}
 		const passedBefore = new Set(baseline.filter((t) => t.pass).map((t) => t.caseId));
 		for (const t of trials.filter((t) => t.purpose === "regression" && passedBefore.has(t.caseId) && !t.pass)) {
 			failures.push(`regression: ${t.caseId} passed in the baseline and fails now`);
