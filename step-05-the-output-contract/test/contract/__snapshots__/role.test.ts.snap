@@ -236,6 +236,11 @@ exports[`the JSON Schema snapshot > role manifest 1`] = `
       "minLength": 1,
       "type": "string",
     },
+    "output": {
+      "default": "ledger-desk.result@1.0.0",
+      "minLength": 1,
+      "type": "string",
+    },
     "roleContract": {
       "pattern": "^[\\w-]+@\\d+\\.\\d+\\.\\d+$",
       "type": "string",
@@ -285,6 +290,7 @@ exports[`the JSON Schema snapshot > role manifest 1`] = `
     "memorySet",
     "modelPolicy",
     "budget",
+    "output",
     "runtimeAdapter",
   ],
   "type": "object",
