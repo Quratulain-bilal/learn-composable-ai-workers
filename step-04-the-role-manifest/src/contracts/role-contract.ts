@@ -43,6 +43,13 @@ export const RoleContract = z
 		actions: z.array(ActionRule).min(1),
 		dataClasses: z.array(DataClass).min(1),
 		approvers: z.array(ActorRole).min(1),
+		/**
+		 * The lowest amount at which an action that needs approval must get it.
+		 * The manifest's own threshold can only make approval stricter (lower),
+		 * never looser: `authorize` uses the smaller of the two. So a budget
+		 * change can never turn "never pay without Nadia" into "pay without her".
+		 */
+		approvalFloorUsd: z.number().nonnegative().default(0),
 		moneyRules: z.array(MoneyRule).default([]),
 		stopConditions: z.array(z.string()).default([]),
 		/** The one line the system prompt keeps: the system refuses what the contract doesn't allow. */

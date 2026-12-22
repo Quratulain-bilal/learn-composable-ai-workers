@@ -40,6 +40,11 @@ exports[`the JSON Schema snapshot > role contract 1`] = `
       "minItems": 1,
       "type": "array",
     },
+    "approvalFloorUsd": {
+      "default": 0,
+      "minimum": 0,
+      "type": "number",
+    },
     "approvers": {
       "items": {
         "enum": [
@@ -137,6 +142,7 @@ exports[`the JSON Schema snapshot > role contract 1`] = `
     "actions",
     "dataClasses",
     "approvers",
+    "approvalFloorUsd",
     "moneyRules",
     "stopConditions",
     "promptLine",

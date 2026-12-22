@@ -21,6 +21,8 @@ actions:
     allowedRoles: [owner, accountant]
 dataClasses: [public, customer-financial, personal]
 approvers: [owner]
+# The manifest may make approval stricter, never looser.
+approvalFloorUsd: 0
 moneyRules:
   - id: payroll-covered
     check: balance-after-at-least

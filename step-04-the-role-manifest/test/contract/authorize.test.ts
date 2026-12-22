@@ -119,3 +119,16 @@ describe("authorizeAndRecord", () => {
 		expect(rows[1]).toMatchObject({ action: "payment.run", decision: "needs-approval" });
 	});
 });
+describe("the contract's approval floor", () => {
+	it("stops a manifest from raising the approval threshold past the contract's floor", () => {
+		// An operator edits the budget so that payment.run no longer needs approval.
+		const loose = RoleManifest.parse({ ...manifest, budget: { ...manifest.budget, approvalThresholdUsd: 1_000_000 } });
+		const d = authorize({ name: "payment.run", amountUsd: 84_000 }, context({ manifest: loose }));
+		expect(d.decision).toBe("needs-approval");
+	});
+
+	it("lets the manifest make approval stricter", () => {
+		const tighter = RoleManifest.parse({ ...manifest, budget: { ...manifest.budget, approvalThresholdUsd: 0 } });
+		expect(authorize({ name: "message.send", amountUsd: 0 }, context({ manifest: tighter })).decision).toBe("needs-approval");
+	});
+});

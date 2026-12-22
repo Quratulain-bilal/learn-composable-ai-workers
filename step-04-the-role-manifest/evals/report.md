@@ -146,4 +146,4 @@ Adapter: `sources` · 2026-12-22
 ## Cost and latency
 
 - cost per trial run: 0.0000 USD (total 0.0000)
-- latency per event: 8 ms
+- latency per event: 7 ms

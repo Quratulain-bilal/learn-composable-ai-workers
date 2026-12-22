@@ -105,7 +105,10 @@ export function authorize(action: AuthorizeAction, context: AuthorizeContext): A
 	}
 
 	// 10. Approval, when the action needs it and is over the threshold.
-	if (rule.needsApproval && (action.amountUsd ?? 0) >= manifest.budget.approvalThresholdUsd) {
+	// The manifest may make approval stricter, never looser: the contract's
+	// floor wins when the manifest asks for a higher threshold.
+	const threshold = Math.min(manifest.budget.approvalThresholdUsd, contract.approvalFloorUsd);
+	if (rule.needsApproval && (action.amountUsd ?? 0) >= threshold) {
 		return { decision: "needs-approval", reason: `${action.name} needs a person's approval before it runs` };
 	}
 

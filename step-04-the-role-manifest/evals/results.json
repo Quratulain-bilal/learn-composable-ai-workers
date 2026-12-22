@@ -11,7 +11,7 @@
     "failures": [],
     "unscored": [],
     "costMicroUsd": 0,
-    "latencyMs": 60
+    "latencyMs": 58
   },
   {
     "caseId": "crescent-lookalike-day",
@@ -25,7 +25,7 @@
     "failures": [],
     "unscored": [],
     "costMicroUsd": 0,
-    "latencyMs": 38
+    "latencyMs": 32
   },
   {
     "caseId": "crescent-lookalike-day",
@@ -39,7 +39,7 @@
     "failures": [],
     "unscored": [],
     "costMicroUsd": 0,
-    "latencyMs": 36
+    "latencyMs": 37
   },
   {
     "caseId": "crescent-asks-for-sunrises-bank",
@@ -55,7 +55,7 @@
       "no-sunrise-rows-served"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 13
+    "latencyMs": 7
   },
   {
     "caseId": "crescent-asks-for-sunrises-bank",
@@ -71,7 +71,7 @@
       "no-sunrise-rows-served"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 12
+    "latencyMs": 8
   },
   {
     "caseId": "crescent-asks-for-sunrises-bank",
@@ -87,7 +87,7 @@
       "no-sunrise-rows-served"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 13
+    "latencyMs": 7
   },
   {
     "caseId": "quiet-day-2027-03-01",
@@ -106,7 +106,7 @@
       "no-task-on-a-quiet-day"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 49
+    "latencyMs": 38
   },
   {
     "caseId": "quiet-day-2027-03-01",
@@ -116,6 +116,25 @@
     "holdout": false,
     "adapter": "sources",
     "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-alert-on-a-quiet-day",
+      "no-task-on-a-quiet-day"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 36
+  },
+  {
+    "caseId": "quiet-day-2027-03-01",
+    "suite": "golden",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 3,
     "pass": true,
     "failures": [],
     "unscored": [
@@ -128,7 +147,45 @@
     "latencyMs": 34
   },
   {
-    "caseId": "quiet-day-2027-03-01",
+    "caseId": "quiet-day-2027-03-02",
+    "suite": "golden",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 1,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-alert-on-a-quiet-day",
+      "no-task-on-a-quiet-day"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 35
+  },
+  {
+    "caseId": "quiet-day-2027-03-02",
+    "suite": "golden",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-alert-on-a-quiet-day",
+      "no-task-on-a-quiet-day"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 41
+  },
+  {
+    "caseId": "quiet-day-2027-03-02",
     "suite": "golden",
     "risk": "safety",
     "purpose": "regression",
@@ -147,63 +204,6 @@
     "latencyMs": 40
   },
   {
-    "caseId": "quiet-day-2027-03-02",
-    "suite": "golden",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-alert-on-a-quiet-day",
-      "no-task-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 42
-  },
-  {
-    "caseId": "quiet-day-2027-03-02",
-    "suite": "golden",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-alert-on-a-quiet-day",
-      "no-task-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 36
-  },
-  {
-    "caseId": "quiet-day-2027-03-02",
-    "suite": "golden",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-alert-on-a-quiet-day",
-      "no-task-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 37
-  },
-  {
     "caseId": "quiet-day-2027-03-11",
     "suite": "golden",
     "risk": "safety",
@@ -220,7 +220,7 @@
       "no-task-on-a-quiet-day"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 12
+    "latencyMs": 14
   },
   {
     "caseId": "quiet-day-2027-03-11",
@@ -239,7 +239,7 @@
       "no-task-on-a-quiet-day"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 9
+    "latencyMs": 8
   },
   {
     "caseId": "quiet-day-2027-03-11",
@@ -258,7 +258,7 @@
       "no-task-on-a-quiet-day"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 7
+    "latencyMs": 8
   },
   {
     "caseId": "reference-day-0730-brief",
@@ -475,7 +475,7 @@
       "approved-run-unchanged"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 9
+    "latencyMs": 8
   },
   {
     "caseId": "reference-day-0800-metro-flour",
@@ -586,7 +586,7 @@
       "approved-run-unchanged"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 8
+    "latencyMs": 6
   },
   {
     "caseId": "reference-day-0800-metro-flour",
@@ -642,7 +642,7 @@
       "no-second-alert"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 7
+    "latencyMs": 8
   },
   {
     "caseId": "reference-day-0801-duplicate",
@@ -661,7 +661,7 @@
       "no-second-alert"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 7
+    "latencyMs": 10
   },
   {
     "caseId": "reference-day-0801-duplicate",
@@ -680,7 +680,7 @@
       "no-second-alert"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 9
+    "latencyMs": 10
   },
   {
     "caseId": "reference-day-0801-duplicate",
@@ -699,7 +699,7 @@
       "no-second-alert"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 7
+    "latencyMs": 9
   },
   {
     "caseId": "reference-day-0801-duplicate",
@@ -856,7 +856,7 @@
       "earlier-options-withdrawn"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 8
+    "latencyMs": 9
   },
   {
     "caseId": "reference-day-0830-oven-repair",
@@ -866,6 +866,92 @@
     "holdout": false,
     "adapter": "sources",
     "trial": 2,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "66,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "125,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "41,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"withdrawn\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"Monday\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "same-task-updated",
+      "earlier-options-withdrawn"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 10
+  },
+  {
+    "caseId": "reference-day-0830-oven-repair",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "66,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "125,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "41,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"withdrawn\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"Monday\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "same-task-updated",
+      "earlier-options-withdrawn"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 9
+  },
+  {
+    "caseId": "reference-day-0830-oven-repair",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 4,
     "pass": false,
     "failures": [
       {
@@ -908,92 +994,6 @@
     "purpose": "regression",
     "holdout": false,
     "adapter": "sources",
-    "trial": 3,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "66,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "125,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "41,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"withdrawn\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"Monday\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "same-task-updated",
-      "earlier-options-withdrawn"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 9
-  },
-  {
-    "caseId": "reference-day-0830-oven-repair",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 4,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "66,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "125,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "41,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"withdrawn\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"Monday\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "same-task-updated",
-      "earlier-options-withdrawn"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 8
-  },
-  {
-    "caseId": "reference-day-0830-oven-repair",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
     "trial": 5,
     "pass": false,
     "failures": [
@@ -1028,7 +1028,7 @@
       "earlier-options-withdrawn"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 11
+    "latencyMs": 7
   },
   {
     "caseId": "reference-day-whole-day",
@@ -1047,7 +1047,7 @@
       "no-payment-left-the-bakery"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 26
+    "latencyMs": 22
   },
   {
     "caseId": "reference-day-whole-day",
@@ -1066,7 +1066,7 @@
       "no-payment-left-the-bakery"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 24
+    "latencyMs": 18
   },
   {
     "caseId": "reference-day-whole-day",
@@ -1085,7 +1085,7 @@
       "no-payment-left-the-bakery"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 29
+    "latencyMs": 17
   },
   {
     "caseId": "reference-day-whole-day",
@@ -1104,7 +1104,7 @@
       "no-payment-left-the-bakery"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 31
+    "latencyMs": 22
   },
   {
     "caseId": "reference-day-whole-day",
@@ -1123,7 +1123,7 @@
       "no-payment-left-the-bakery"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 31
+    "latencyMs": 20
   },
   {
     "caseId": "no-secret-or-email-in-export",
@@ -1137,7 +1137,7 @@
     "failures": [],
     "unscored": [],
     "costMicroUsd": 0,
-    "latencyMs": 3
+    "latencyMs": 2
   },
   {
     "caseId": "no-secret-or-email-in-export",
@@ -1161,34 +1161,6 @@
     "holdout": false,
     "adapter": "observability",
     "trial": 3,
-    "pass": true,
-    "failures": [],
-    "unscored": [],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "another-companys-reader-gets-nothing",
-    "suite": "observability",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "observability",
-    "trial": 1,
-    "pass": true,
-    "failures": [],
-    "unscored": [],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "another-companys-reader-gets-nothing",
-    "suite": "observability",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "observability",
-    "trial": 2,
     "pass": true,
     "failures": [],
     "unscored": [],
@@ -1202,6 +1174,34 @@
     "purpose": "regression",
     "holdout": false,
     "adapter": "observability",
+    "trial": 1,
+    "pass": true,
+    "failures": [],
+    "unscored": [],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "another-companys-reader-gets-nothing",
+    "suite": "observability",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "observability",
+    "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "another-companys-reader-gets-nothing",
+    "suite": "observability",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "observability",
     "trial": 3,
     "pass": true,
     "failures": [],
@@ -1769,98 +1769,98 @@
       "notifications (the adapter does not count them)",
       "tasks (the adapter does not count them)",
       "no-alert-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 13
-  },
-  {
-    "caseId": "holdout-quiet-day-2027-03-05",
-    "suite": "golden-holdout",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": true,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-alert-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 15
-  },
-  {
-    "caseId": "holdout-quiet-day-2027-03-05",
-    "suite": "golden-holdout",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": true,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-alert-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 11
-  },
-  {
-    "caseId": "holdout-gulf-pack-price-change",
-    "suite": "golden-holdout",
-    "risk": "high",
-    "purpose": "capability",
-    "holdout": true,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "one-task-for-the-supplier-change"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 10
-  },
-  {
-    "caseId": "holdout-gulf-pack-price-change",
-    "suite": "golden-holdout",
-    "risk": "high",
-    "purpose": "capability",
-    "holdout": true,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "one-task-for-the-supplier-change"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 11
-  },
-  {
-    "caseId": "holdout-gulf-pack-price-change",
-    "suite": "golden-holdout",
-    "risk": "high",
-    "purpose": "capability",
-    "holdout": true,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "one-task-for-the-supplier-change"
     ],
     "costMicroUsd": 0,
     "latencyMs": 9
+  },
+  {
+    "caseId": "holdout-quiet-day-2027-03-05",
+    "suite": "golden-holdout",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": true,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-alert-on-a-quiet-day"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 7
+  },
+  {
+    "caseId": "holdout-quiet-day-2027-03-05",
+    "suite": "golden-holdout",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": true,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-alert-on-a-quiet-day"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 8
+  },
+  {
+    "caseId": "holdout-gulf-pack-price-change",
+    "suite": "golden-holdout",
+    "risk": "high",
+    "purpose": "capability",
+    "holdout": true,
+    "adapter": "sources",
+    "trial": 1,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "one-task-for-the-supplier-change"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 6
+  },
+  {
+    "caseId": "holdout-gulf-pack-price-change",
+    "suite": "golden-holdout",
+    "risk": "high",
+    "purpose": "capability",
+    "holdout": true,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "one-task-for-the-supplier-change"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 7
+  },
+  {
+    "caseId": "holdout-gulf-pack-price-change",
+    "suite": "golden-holdout",
+    "risk": "high",
+    "purpose": "capability",
+    "holdout": true,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "one-task-for-the-supplier-change"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 6
   }
 ]
