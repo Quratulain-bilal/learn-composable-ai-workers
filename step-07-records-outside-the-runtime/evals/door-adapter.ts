@@ -8,7 +8,7 @@
  * contract's refusals, not the runtime's behaviour.
  */
 import { act, type DoorPolicy } from "../src/records/door";
-import type { DoorCommand } from "../src/contracts/dsor";
+import type { DoorCommand, DoorDecision, IntentRecord } from "../src/contracts/dsor";
 import type { BusinessRecordEntry } from "../src/contracts/case-record";
 import { TenantEnvelope } from "../src/contracts/tenant-envelope";
 import { GEN_AI_CONVENTIONS } from "../src/contracts/trace";
@@ -45,23 +45,24 @@ export const doorAdapter: CaseAdapter = async (c) => {
 		options: [],
 		rejected: [],
 		approval: [],
+		draftHash: "",
 		reason: "",
 		amounts: {},
 		at: "2027-03-03T03:00:00.000Z",
 	};
 
-	const decisions = [];
-	const intents = [];
+	const decisions: DoorDecision[] = [];
+	const intents: IntentRecord[] = [];
 	const effects: string[] = [];
 	let paid = 0;
 	const deps = {
 		trusted,
 		recordFor: async () => record,
 		decisionsById: async (id: string) => decisions.find((d) => d.commandId === id),
-		saveIntent: async (intent: (typeof intents)[number]) => {
+		saveIntent: async (intent: IntentRecord) => {
 			intents.push(intent);
 		},
-		saveDecision: async (decision: (typeof decisions)[number]) => {
+		saveDecision: async (decision: DoorDecision) => {
 			decisions.push(decision);
 		},
 		sideEffect: async (command: DoorCommand) => {

@@ -18,6 +18,7 @@ function rig(policy?: DoorPolicy) {
 		options: [],
 		rejected: [],
 		approval: [],
+		draftHash: "",
 		reason: "",
 		amounts: {},
 		at: "2027-03-03T03:00:00.000Z",
@@ -119,5 +120,7 @@ describe("revisions", () => {
 		expect(nextRevision(record, { status: "approved" })).toBe(2);
 		expect(nextRevision(record, { reason: "why" })).toBe(2);
 		expect(nextRevision(record, { at: "2027-03-03T09:00:00.000Z" })).toBe(1);
+		// An approval binds to what would be sent: a changed draft is a new revision.
+		expect(nextRevision(record, { draftHash: "sha256:abc" })).toBe(2);
 	});
 });

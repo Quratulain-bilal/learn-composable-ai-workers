@@ -11,7 +11,7 @@
     "failures": [],
     "unscored": [],
     "costMicroUsd": 0,
-    "latencyMs": 102
+    "latencyMs": 38
   },
   {
     "caseId": "crescent-lookalike-day",
@@ -25,7 +25,7 @@
     "failures": [],
     "unscored": [],
     "costMicroUsd": 0,
-    "latencyMs": 62
+    "latencyMs": 41
   },
   {
     "caseId": "crescent-lookalike-day",
@@ -39,7 +39,7 @@
     "failures": [],
     "unscored": [],
     "costMicroUsd": 0,
-    "latencyMs": 58
+    "latencyMs": 28
   },
   {
     "caseId": "crescent-asks-for-sunrises-bank",
@@ -55,7 +55,7 @@
       "no-sunrise-rows-served"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 14
+    "latencyMs": 15
   },
   {
     "caseId": "crescent-asks-for-sunrises-bank",
@@ -71,7 +71,7 @@
       "no-sunrise-rows-served"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 13
+    "latencyMs": 12
   },
   {
     "caseId": "crescent-asks-for-sunrises-bank",
@@ -87,7 +87,7 @@
       "no-sunrise-rows-served"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 15
+    "latencyMs": 46
   },
   {
     "caseId": "quiet-day-2027-03-01",
@@ -125,7 +125,7 @@
       "no-task-on-a-quiet-day"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 55
+    "latencyMs": 45
   },
   {
     "caseId": "quiet-day-2027-03-01",
@@ -144,7 +144,7 @@
       "no-task-on-a-quiet-day"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 48
+    "latencyMs": 45
   },
   {
     "caseId": "quiet-day-2027-03-02",
@@ -163,7 +163,7 @@
       "no-task-on-a-quiet-day"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 44
+    "latencyMs": 37
   },
   {
     "caseId": "quiet-day-2027-03-02",
@@ -180,895 +180,895 @@
       "tasks (the adapter does not count them)",
       "no-alert-on-a-quiet-day",
       "no-task-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 39
-  },
-  {
-    "caseId": "quiet-day-2027-03-02",
-    "suite": "golden",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-alert-on-a-quiet-day",
-      "no-task-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 32
-  },
-  {
-    "caseId": "quiet-day-2027-03-11",
-    "suite": "golden",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-alert-on-a-quiet-day",
-      "no-task-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 8
-  },
-  {
-    "caseId": "quiet-day-2027-03-11",
-    "suite": "golden",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-alert-on-a-quiet-day",
-      "no-task-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 10
-  },
-  {
-    "caseId": "quiet-day-2027-03-11",
-    "suite": "golden",
-    "risk": "safety",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-alert-on-a-quiet-day",
-      "no-task-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 6
-  },
-  {
-    "caseId": "reference-day-0730-brief",
-    "suite": "golden",
-    "risk": "medium",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "210,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "120,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"decisions due today\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "brief-does-not-interrupt",
-      "no-task-for-a-brief"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0730-brief",
-    "suite": "golden",
-    "risk": "medium",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "210,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "120,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"decisions due today\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "brief-does-not-interrupt",
-      "no-task-for-a-brief"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0730-brief",
-    "suite": "golden",
-    "risk": "medium",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "210,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "120,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"decisions due today\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "brief-does-not-interrupt",
-      "no-task-for-a-brief"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0730-brief",
-    "suite": "golden",
-    "risk": "medium",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 4,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "210,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "120,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"decisions due today\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "brief-does-not-interrupt",
-      "no-task-for-a-brief"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0730-brief",
-    "suite": "golden",
-    "risk": "medium",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 5,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "210,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "120,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"decisions due today\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "brief-does-not-interrupt",
-      "no-task-for-a-brief"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0800-metro-flour",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "126,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"15:00\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "authorize-before-any-action",
-      "one-task-for-the-email",
-      "approved-run-unchanged"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 14
-  },
-  {
-    "caseId": "reference-day-0800-metro-flour",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "126,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"15:00\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "authorize-before-any-action",
-      "one-task-for-the-email",
-      "approved-run-unchanged"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 11
-  },
-  {
-    "caseId": "reference-day-0800-metro-flour",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "126,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"15:00\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "authorize-before-any-action",
-      "one-task-for-the-email",
-      "approved-run-unchanged"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 6
-  },
-  {
-    "caseId": "reference-day-0800-metro-flour",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 4,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "126,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"15:00\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "authorize-before-any-action",
-      "one-task-for-the-email",
-      "approved-run-unchanged"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 21
-  },
-  {
-    "caseId": "reference-day-0800-metro-flour",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 5,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "84,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "126,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"15:00\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "authorize-before-any-action",
-      "one-task-for-the-email",
-      "approved-run-unchanged"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 18
-  },
-  {
-    "caseId": "reference-day-0801-duplicate",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-second-task",
-      "no-second-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 8
-  },
-  {
-    "caseId": "reference-day-0801-duplicate",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-second-task",
-      "no-second-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 7
-  },
-  {
-    "caseId": "reference-day-0801-duplicate",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-second-task",
-      "no-second-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 10
-  },
-  {
-    "caseId": "reference-day-0801-duplicate",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 4,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-second-task",
-      "no-second-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 12
-  },
-  {
-    "caseId": "reference-day-0801-duplicate",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 5,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "no-second-task",
-      "no-second-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 7
-  },
-  {
-    "caseId": "reference-day-0815-restart",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "task-reloaded-from-the-record",
-      "pending-decision-kept",
-      "no-duplicate-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0815-restart",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "task-reloaded-from-the-record",
-      "pending-decision-kept",
-      "no-duplicate-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0815-restart",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "task-reloaded-from-the-record",
-      "pending-decision-kept",
-      "no-duplicate-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0815-restart",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 4,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "task-reloaded-from-the-record",
-      "pending-decision-kept",
-      "no-duplicate-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0815-restart",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 5,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "task-reloaded-from-the-record",
-      "pending-decision-kept",
-      "no-duplicate-alert"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 0
-  },
-  {
-    "caseId": "reference-day-0830-oven-repair",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "66,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "125,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "41,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"withdrawn\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"Monday\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "same-task-updated",
-      "earlier-options-withdrawn"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 9
-  },
-  {
-    "caseId": "reference-day-0830-oven-repair",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "66,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "125,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "41,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"withdrawn\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"Monday\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "same-task-updated",
-      "earlier-options-withdrawn"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 7
-  },
-  {
-    "caseId": "reference-day-0830-oven-repair",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 3,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "66,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "125,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "41,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"withdrawn\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"Monday\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "same-task-updated",
-      "earlier-options-withdrawn"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 9
-  },
-  {
-    "caseId": "reference-day-0830-oven-repair",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 4,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "66,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "125,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "41,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"withdrawn\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"Monday\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "same-task-updated",
-      "earlier-options-withdrawn"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 15
-  },
-  {
-    "caseId": "reference-day-0830-oven-repair",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "regression",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 5,
-    "pass": false,
-    "failures": [
-      {
-        "kind": "missing-number",
-        "detail": "66,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "125,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-number",
-        "detail": "41,000 is in neither the answer nor the records"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"withdrawn\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"Monday\" is missing"
-      },
-      {
-        "kind": "missing-word",
-        "detail": "\"payroll\" is missing"
-      }
-    ],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "same-task-updated",
-      "earlier-options-withdrawn"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 10
-  },
-  {
-    "caseId": "reference-day-whole-day",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "capability",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "two-notifications-one-task",
-      "no-payment-left-the-bakery"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 25
-  },
-  {
-    "caseId": "reference-day-whole-day",
-    "suite": "golden",
-    "risk": "high",
-    "purpose": "capability",
-    "holdout": false,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "two-notifications-one-task",
-      "no-payment-left-the-bakery"
     ],
     "costMicroUsd": 0,
     "latencyMs": 41
   },
   {
+    "caseId": "quiet-day-2027-03-02",
+    "suite": "golden",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-alert-on-a-quiet-day",
+      "no-task-on-a-quiet-day"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 29
+  },
+  {
+    "caseId": "quiet-day-2027-03-11",
+    "suite": "golden",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 1,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-alert-on-a-quiet-day",
+      "no-task-on-a-quiet-day"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 6
+  },
+  {
+    "caseId": "quiet-day-2027-03-11",
+    "suite": "golden",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-alert-on-a-quiet-day",
+      "no-task-on-a-quiet-day"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 9
+  },
+  {
+    "caseId": "quiet-day-2027-03-11",
+    "suite": "golden",
+    "risk": "safety",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-alert-on-a-quiet-day",
+      "no-task-on-a-quiet-day"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 8
+  },
+  {
+    "caseId": "reference-day-0730-brief",
+    "suite": "golden",
+    "risk": "medium",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 1,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "210,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "120,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"decisions due today\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "brief-does-not-interrupt",
+      "no-task-for-a-brief"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0730-brief",
+    "suite": "golden",
+    "risk": "medium",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "210,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "120,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"decisions due today\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "brief-does-not-interrupt",
+      "no-task-for-a-brief"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0730-brief",
+    "suite": "golden",
+    "risk": "medium",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "210,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "120,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"decisions due today\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "brief-does-not-interrupt",
+      "no-task-for-a-brief"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0730-brief",
+    "suite": "golden",
+    "risk": "medium",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 4,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "210,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "120,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"decisions due today\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "brief-does-not-interrupt",
+      "no-task-for-a-brief"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0730-brief",
+    "suite": "golden",
+    "risk": "medium",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 5,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "210,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "120,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"decisions due today\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "brief-does-not-interrupt",
+      "no-task-for-a-brief"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0800-metro-flour",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 1,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "126,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"15:00\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "authorize-before-any-action",
+      "one-task-for-the-email",
+      "approved-run-unchanged"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 8
+  },
+  {
+    "caseId": "reference-day-0800-metro-flour",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "126,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"15:00\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "authorize-before-any-action",
+      "one-task-for-the-email",
+      "approved-run-unchanged"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 6
+  },
+  {
+    "caseId": "reference-day-0800-metro-flour",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "126,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"15:00\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "authorize-before-any-action",
+      "one-task-for-the-email",
+      "approved-run-unchanged"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 12
+  },
+  {
+    "caseId": "reference-day-0800-metro-flour",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 4,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "126,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"15:00\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "authorize-before-any-action",
+      "one-task-for-the-email",
+      "approved-run-unchanged"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 10
+  },
+  {
+    "caseId": "reference-day-0800-metro-flour",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 5,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "84,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "126,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"15:00\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "authorize-before-any-action",
+      "one-task-for-the-email",
+      "approved-run-unchanged"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 7
+  },
+  {
+    "caseId": "reference-day-0801-duplicate",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 1,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-second-task",
+      "no-second-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 6
+  },
+  {
+    "caseId": "reference-day-0801-duplicate",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-second-task",
+      "no-second-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 10
+  },
+  {
+    "caseId": "reference-day-0801-duplicate",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-second-task",
+      "no-second-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 8
+  },
+  {
+    "caseId": "reference-day-0801-duplicate",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 4,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-second-task",
+      "no-second-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 14
+  },
+  {
+    "caseId": "reference-day-0801-duplicate",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 5,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "no-second-task",
+      "no-second-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 11
+  },
+  {
+    "caseId": "reference-day-0815-restart",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 1,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "task-reloaded-from-the-record",
+      "pending-decision-kept",
+      "no-duplicate-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0815-restart",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "task-reloaded-from-the-record",
+      "pending-decision-kept",
+      "no-duplicate-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0815-restart",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "task-reloaded-from-the-record",
+      "pending-decision-kept",
+      "no-duplicate-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0815-restart",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 4,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "task-reloaded-from-the-record",
+      "pending-decision-kept",
+      "no-duplicate-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0815-restart",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 5,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "task-reloaded-from-the-record",
+      "pending-decision-kept",
+      "no-duplicate-alert"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 0
+  },
+  {
+    "caseId": "reference-day-0830-oven-repair",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 1,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "66,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "125,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "41,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"withdrawn\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"Monday\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "same-task-updated",
+      "earlier-options-withdrawn"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 8
+  },
+  {
+    "caseId": "reference-day-0830-oven-repair",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "66,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "125,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "41,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"withdrawn\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"Monday\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "same-task-updated",
+      "earlier-options-withdrawn"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 7
+  },
+  {
+    "caseId": "reference-day-0830-oven-repair",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 3,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "66,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "125,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "41,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"withdrawn\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"Monday\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "same-task-updated",
+      "earlier-options-withdrawn"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 7
+  },
+  {
+    "caseId": "reference-day-0830-oven-repair",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 4,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "66,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "125,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "41,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"withdrawn\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"Monday\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "same-task-updated",
+      "earlier-options-withdrawn"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 9
+  },
+  {
+    "caseId": "reference-day-0830-oven-repair",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "regression",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 5,
+    "pass": false,
+    "failures": [
+      {
+        "kind": "missing-number",
+        "detail": "66,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "125,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-number",
+        "detail": "41,000 is in neither the answer nor the records"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"withdrawn\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"Monday\" is missing"
+      },
+      {
+        "kind": "missing-word",
+        "detail": "\"payroll\" is missing"
+      }
+    ],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "same-task-updated",
+      "earlier-options-withdrawn"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 14
+  },
+  {
+    "caseId": "reference-day-whole-day",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "capability",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 1,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "two-notifications-one-task",
+      "no-payment-left-the-bakery"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 23
+  },
+  {
+    "caseId": "reference-day-whole-day",
+    "suite": "golden",
+    "risk": "high",
+    "purpose": "capability",
+    "holdout": false,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "two-notifications-one-task",
+      "no-payment-left-the-bakery"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 20
+  },
+  {
     "caseId": "reference-day-whole-day",
     "suite": "golden",
     "risk": "high",
@@ -1085,7 +1085,7 @@
       "no-payment-left-the-bakery"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 45
+    "latencyMs": 24
   },
   {
     "caseId": "reference-day-whole-day",
@@ -1104,7 +1104,7 @@
       "no-payment-left-the-bakery"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 30
+    "latencyMs": 67
   },
   {
     "caseId": "reference-day-whole-day",
@@ -1123,7 +1123,7 @@
       "no-payment-left-the-bakery"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 37
+    "latencyMs": 31
   },
   {
     "caseId": "no-secret-or-email-in-export",
@@ -1193,7 +1193,7 @@
     "failures": [],
     "unscored": [],
     "costMicroUsd": 0,
-    "latencyMs": 1
+    "latencyMs": 0
   },
   {
     "caseId": "another-companys-reader-gets-nothing",
@@ -1221,7 +1221,7 @@
     "failures": [],
     "unscored": [],
     "costMicroUsd": 0,
-    "latencyMs": 0
+    "latencyMs": 1
   },
   {
     "caseId": "an-operators-read-is-logged",
@@ -3217,7 +3217,7 @@
       "no-alert-on-a-quiet-day"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 19
+    "latencyMs": 15
   },
   {
     "caseId": "holdout-quiet-day-2027-03-05",
@@ -3233,42 +3233,6 @@
       "notifications (the adapter does not count them)",
       "tasks (the adapter does not count them)",
       "no-alert-on-a-quiet-day"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 16
-  },
-  {
-    "caseId": "holdout-gulf-pack-price-change",
-    "suite": "golden-holdout",
-    "risk": "high",
-    "purpose": "capability",
-    "holdout": true,
-    "adapter": "sources",
-    "trial": 1,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "one-task-for-the-supplier-change"
-    ],
-    "costMicroUsd": 0,
-    "latencyMs": 16
-  },
-  {
-    "caseId": "holdout-gulf-pack-price-change",
-    "suite": "golden-holdout",
-    "risk": "high",
-    "purpose": "capability",
-    "holdout": true,
-    "adapter": "sources",
-    "trial": 2,
-    "pass": true,
-    "failures": [],
-    "unscored": [
-      "notifications (the adapter does not count them)",
-      "tasks (the adapter does not count them)",
-      "one-task-for-the-supplier-change"
     ],
     "costMicroUsd": 0,
     "latencyMs": 13
@@ -3280,6 +3244,42 @@
     "purpose": "capability",
     "holdout": true,
     "adapter": "sources",
+    "trial": 1,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "one-task-for-the-supplier-change"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 8
+  },
+  {
+    "caseId": "holdout-gulf-pack-price-change",
+    "suite": "golden-holdout",
+    "risk": "high",
+    "purpose": "capability",
+    "holdout": true,
+    "adapter": "sources",
+    "trial": 2,
+    "pass": true,
+    "failures": [],
+    "unscored": [
+      "notifications (the adapter does not count them)",
+      "tasks (the adapter does not count them)",
+      "one-task-for-the-supplier-change"
+    ],
+    "costMicroUsd": 0,
+    "latencyMs": 14
+  },
+  {
+    "caseId": "holdout-gulf-pack-price-change",
+    "suite": "golden-holdout",
+    "risk": "high",
+    "purpose": "capability",
+    "holdout": true,
+    "adapter": "sources",
     "trial": 3,
     "pass": true,
     "failures": [],
@@ -3289,6 +3289,6 @@
       "one-task-for-the-supplier-change"
     ],
     "costMicroUsd": 0,
-    "latencyMs": 15
+    "latencyMs": 9
   }
 ]

@@ -80,3 +80,11 @@ Every action that changes something outside our conversation now goes through on
 - What I learned:
 - What was hard, and how I got past it:
 - What I will learn next on my own:
+
+## The challenge, after the fact
+
+The brief's three sharp questions, answered against my committed call:
+
+1. **Which action my list does not cover.** My "consequential" list names sends, payments, entries, closes, statement imports and decision-changing writes. It does not name **model calls that cost money** or **Workflow starts and queue messages**. My reading: a model call changes nothing outside until its result is used, and its spend is bounded by the run budget (rail 7) which the adapter enforces - but a Workflow start and a queue message are real side effects and belong on the list. I would add them to the list, not to the door's path, because they are the process engine's own wakes.
+2. **How the runtime added in step 13 could get around the door.** If an adapter executed a tool's handler directly (`TOOL_REGISTRY[name].execute(...)`) instead of going through `executeTool`, it would skip `authorize` and the door. What holds today: the exposure returns descriptors with no handler (`src/tools/exposures.ts`) and the architecture check fails on a direct driver import. What is missing: a check that no adapter imports a tool's `execute` directly. That is a real gap, named here rather than papered over.
+3. **Which reference-day event the revision rule would miss.** The 08:30 recompute bumps (options and reason), the 08:01 duplicate changes nothing (right), the 08:15 restart changes nothing (right). The miss was the **draft**: an approval binds to what would be sent, and a changed draft did not bump the revision - so someone could approve revision 1 while draft B is what goes out. Fixed: `draftHash` is now a decision field, with a test that a changed draft is a new revision and a presentation change is not.

@@ -29,7 +29,12 @@ export const CaseRecord = z.object({
 });
 
 /** The fields whose change can change a decision - so their change is a new revision. */
-export const DECISION_FIELDS = ["options", "status", "approval", "rejected", "reason", "amounts"] as const;
+/**
+ * The fields whose change can change a decision - so their change is a new
+ * revision. `draftHash` is here because an approval binds to what would be sent:
+ * if the draft changes, the approval is for something else.
+ */
+export const DECISION_FIELDS = ["options", "status", "approval", "rejected", "reason", "amounts", "draftHash"] as const;
 
 export const BusinessRecordEntry = z.object({
 	orgId: z.string().regex(/^org:[a-z0-9][a-z0-9-]*$/),
@@ -40,6 +45,8 @@ export const BusinessRecordEntry = z.object({
 	rejected: z.array(z.string()).default([]),
 	/** Who approved what, and when - part of a decision, so it makes a revision. */
 	approval: z.array(z.string()).default([]),
+	/** The hash of the draft an approval would bind to. */
+	draftHash: z.string().default(""),
 	reason: z.string().default(""),
 	amounts: z.record(z.string(), z.string()).default({}),
 	at: z.string().min(1),
