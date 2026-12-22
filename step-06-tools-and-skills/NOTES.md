@@ -1,0 +1,58 @@
+# Step 06 notes: Tools and Skills
+
+Workers: https://bricks-step-06-worker.umayaimanshah.workers.dev and https://bricks-step-06-sources.umayaimanshah.workers.dev
+Resources: Worker `bricks-step-06-worker` (the same Durable Objects and two Workflows, renamed), Neon database `bricks_step_06`
+Runtime: Pi Durable in a Cloudflare Durable Object (primary), the OpenAI Agents SDK adapter present
+Route: On my own
+Hours: in class 0 · at home 10 · total 10
+
+## What I built and how to run it
+
+One registry for every tool the worker and its MCP server use, both exposures generated from it, every handler through `authorize` first, the skills in one `skills/<name>/SKILL.md` format with versions and their KSoR source, and the exposure contract test that fails if the two exposures ever differ.
+
+```bash
+npm run typecheck
+npm test
+npm run evals
+npm run evals:gate
+```
+
+## Decisions
+
+| Decision | Options I considered | Who decided | Why | What would change it |
+| --- | --- | --- | --- | --- |
+| How each runtime receives tools and skills (design call) | A) tools in process for Pi Durable and the OpenAI Agents SDK, over MCP for the Claude runtime and any outside connector; skills native where the runtime reads files (Claude), through Skills over MCP everywhere else. B) everything over MCP. C) everything in process. | **Me** | A: the two open runtimes already hold the tool list in the same isolate, so in process avoids a network hop per call and the trusted context comes from the adapter (never from an argument); the Claude runtime and outside connectors reach the worker only through the MCP server, where the trusted context comes from the verified token. Skills are files, so a runtime that reads files gets them natively, and the rest get them from the same server over the standard extension. B costs a hop on every call for the runtimes that don't need it; C leaves outside connectors with no way in. The learner delegated the choice after seeing the three options and accepted A. | If Pi Durable gains a native skill loader, move its skills to native too and note the doc that says so. |
+| Where a tool is defined | one registry (`src/tools/registry.ts`); the MCP server and the in-process list both read it | Rail | A second copy drifts, and the exposure test exists to prove it doesn't. | Never |
+| `authorize` before every handler | (none) | Rail | The contract is checked before the door, on both exposures, with the trusted context from the adapter or the token - never from the args. | Never |
+| Skills carry their KSoR source | `version`, `ksor_document`, `ksor_version` in each SKILL.md's front matter | Default I kept | A skill that encodes a rule must say which rule and which version, or it silently outlives the rule. | Never |
+
+## The design call in one line
+
+Tools are defined once and exposed twice - in process where the runtime is in the same isolate, over MCP where it isn't - and skills are files first, served over MCP to whatever cannot read them.
+
+## Which runtimes read the skill files natively today
+
+| Runtime | Reads `skills/<name>/SKILL.md` natively? | The doc that says so |
+| --- | --- | --- |
+| Claude Agent SDK / Claude Managed Agents | yes - it loads skills from files, and through Skills over MCP | `AGENTS.md`, Tech stack row "Tools": "skills (`SKILL.md`, natively or through Skills over MCP)" |
+| Pi Durable | not shown - it gets them through Skills over MCP | same row; `docs/skills-over-mcp.md` describes the server side |
+| OpenAI Agents SDK | not shown - it gets them through Skills over MCP | same row |
+
+I have not verified the two "not shown" rows against the vendors' current docs; I say so rather than guess.
+
+## Evidence
+
+<pending>
+
+## Exceptions and gaps
+
+| Item | What it is | Plan |
+| --- | --- | --- |
+| Cron triggers not registered on step 06 | The Free account allows 5 Cron Triggers in total and step 01 uses them (`code: 10072`). SUBMITTING.md and this step's README do not grade cron triggers. | Nothing to fix for marks; Workers Paid ($5) if you want them on every step. |
+| Neon branch per step | The free plan is at its 10-branch limit, so `bricks_step_06` is a database inside the existing branch. | Rename/upgrade later if separate branches matter. |
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:
