@@ -13,6 +13,7 @@ export { Exporter, type ExportInput, type ExportOutcome, type SpanSink } from ".
 export {
 	MemoryTraceStore,
 	NeonTraceStore,
+	expire,
 	readTrace,
 	type AccessLog,
 	type AccessRecord,

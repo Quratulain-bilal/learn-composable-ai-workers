@@ -83,3 +83,9 @@ The times are under the timer's resolution; the point is that the answer comes f
 - What I learned:
 - What was hard, and how I got past it:
 - What I will learn next on my own:
+
+## The challenge, after the fact
+
+I asked myself the brief's sharp questions on my committed call. What a customer's security review would ask: *what deletes the traces?* The policy said content 30 days, identifiers 90, safety and approvals 365 - but nothing enforced it. A retention policy with no deletion is a promise, not a rule.
+
+So the fix: `expire(store, policy, companyId, now)` in `src/observability/store.ts` (with `deleteBefore` on both stores), and two tests - an old trace is deleted, a fresh one stays, and another company's traces are never touched. Typecheck passes, 21 tests in `test/observability/` pass.

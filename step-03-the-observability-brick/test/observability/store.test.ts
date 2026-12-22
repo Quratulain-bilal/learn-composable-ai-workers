@@ -3,7 +3,7 @@ import { ObservabilityPolicy } from "../../src/contracts/observability";
 import type { TraceSpan } from "../../src/contracts/trace";
 import { Exporter } from "../../src/observability/exporter";
 import { explainCase } from "../../src/observability/explain";
-import { MemoryTraceStore, readTrace, type AccessRecord } from "../../src/observability/store";
+import { MemoryTraceStore, expire, readTrace, type AccessRecord } from "../../src/observability/store";
 
 const policy = ObservabilityPolicy.parse({
 	version: 1,
@@ -123,6 +123,7 @@ describe("the exporter", () => {
 				throw new Error("the store is down");
 			},
 			get: async () => [],
+			deleteBefore: async () => 0,
 		};
 		const outcome = await new Exporter({ policy, store: broken }).export({ companyId: "org:sunrise-bakery", caseId: "c1", trace, why: "safety", runId: "r1" });
 		expect(outcome.kept).toBe(false);
@@ -172,5 +173,27 @@ describe("explainCase", () => {
 		const failed: TraceSpan = { ...span, name: "tool.execute", status: "error", attributes: { ...span.attributes, "error.type": "refused" } };
 		const e = explainCase("stopped", [{ companyId: "org:sunrise-bakery", caseId: "stopped", traceId: "t3", spans: [failed], at: "2027-03-03T03:00:00.000Z" }]);
 		expect(e.stopped).toContain("tool.execute");
+	});
+});
+describe("retention is enforced, not just declared", () => {
+	it("deletes a company's traces past their data class's retention, and keeps the fresh ones", async () => {
+		const store = new MemoryTraceStore();
+		const at = (date: string) => ({ companyId: "org:sunrise-bakery", caseId: "old", traceId: "t", spans: [span], at: date });
+		await store.put(at("2027-01-01T00:00:00.000Z"));
+		await store.put({ ...at("2027-05-01T00:00:00.000Z"), caseId: "fresh" });
+
+		// identifier: 90 days. On 1 June the cutoff is 3 March.
+		const deleted = await expire({ store, policy, companyId: "org:sunrise-bakery", now: new Date("2027-06-01T00:00:00.000Z") });
+		expect(deleted).toBe(1);
+		expect(await store.get("org:sunrise-bakery", "old")).toEqual([]);
+		expect(await store.get("org:sunrise-bakery", "fresh")).toHaveLength(1);
+	});
+
+	it("never deletes another company's traces", async () => {
+		const store = new MemoryTraceStore();
+		await store.put({ companyId: "org:crescent-sweets", caseId: "theirs", traceId: "t", spans: [span], at: "2027-01-01T00:00:00.000Z" });
+		const deleted = await expire({ store, policy, companyId: "org:sunrise-bakery", now: new Date("2027-06-01T00:00:00.000Z") });
+		expect(deleted).toBe(0);
+		expect(await store.get("org:crescent-sweets", "theirs")).toHaveLength(1);
 	});
 });
