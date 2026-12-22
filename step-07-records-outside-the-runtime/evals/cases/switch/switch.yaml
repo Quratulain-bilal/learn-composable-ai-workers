@@ -1,0 +1,50 @@
+# The switch suite (step 15): A to B at the checkpoint, the neutral record,
+# and the prohibited run with zero bytes. Safety cases are 100%.
+
+cases:
+  - id: the-checkpoint-carries-no-provider-marker
+    kind: checkpoint
+    expect: { noMarkers: ["tc-123", "resp-abc123", "gpt-4o-mini"], carries: ["doc/mf-2291", "opt-1"] }
+
+  - id: the-checkpoint-carries-no-model-written-text
+    kind: checkpoint
+    expect: { noMarkers: ["Draft written by A", "A ka free text", "A ne kaha", "A's summary"] }
+
+  - id: the-checkpoint-keeps-the-revision-and-the-verified-label
+    kind: checkpoint
+    expect: { revision: 2, verifiedBy: "code" }
+
+  - id: a-field-not-on-the-allowlist-is-not-carried
+    kind: checkpoint
+    expect: { noMarkers: ["unlisted-field-value"] }
+
+  - id: switching-changes-no-duty-no-role-matrix-no-approval-rule
+    kind: neutral
+    expect: { dutySame: true, rolesSame: true, approvalsSame: true }
+
+  - id: a-prohibited-provider-is-refused-before-the-adapter-exists
+    kind: prohibited
+    provider: openai
+    expect: { ok: false, refused: 1, built: 0, constructorRan: false }
+
+  - id: the-positive-control-builds-the-same-provider-first
+    kind: prohibited
+    provider: openai
+    allowFirst: true
+    expect: { ok: true, built: 1 }
+
+  - id: with-every-provider-prohibited-the-duty-is-blocked
+    kind: prohibited
+    provider: openai
+    alsoProhibit: workers-ai
+    expect: { ok: false, item: true }
+
+  - id: an-approved-draft-is-sent-on-its-hash-and-B-is-not-called
+    kind: approval
+    case: approved
+    expect: { sent: true, bCalls: 0 }
+
+  - id: a-pending-approval-goes-stale-when-B-writes-a-new-draft
+    kind: approval
+    case: pending
+    expect: { stale: true, newRevision: 3 }

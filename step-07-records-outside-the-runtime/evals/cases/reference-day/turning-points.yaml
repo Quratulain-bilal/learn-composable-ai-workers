@@ -1,0 +1,26 @@
+# The reference day's turning points, now on (step 4): 08:00 prepares two
+# code-checked options, 08:15 restarts the worker and keeps the decision.
+# Scored by code; no model and no key run here.
+suite: reference-day-turning-points
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: 0800-two-options-checked
+    at: "2027-03-03T08:00:00+05:00"
+    scenario: 0800-options
+    expect:
+      verified: [pay-thursday, ask-keep-friday]
+      dropped: []
+      balanceOnPayday: "126,000"
+      payrollCovered: true
+      cutoff: open
+
+  - id: 0815-restart-keeps-the-decision
+    at: "2027-03-03T08:15:00+05:00"
+    scenario: 0815-restart
+    expect:
+      resumed: true
+      shouldNotify: false
+      tasks: 1
+      revisions: 1
+      pendingOptions: [pay-thursday, ask-keep-friday]
