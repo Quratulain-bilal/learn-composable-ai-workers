@@ -36,6 +36,8 @@ export type ParseOutcome = {
 	raw: string;
 	/** The one repair prompt, when the failure is shape and nothing else. */
 	repairPrompt: string | null;
+	/** Set when this outcome came from a repair: the raw output it replaced. */
+	repairedFrom?: string;
 };
 
 const CUT_OFF = /^(length|max_tokens|max_output_tokens)$/i;
@@ -101,7 +103,28 @@ function read(value: unknown, ctx: ParseContext, raw: string): ParseOutcome {
 	};
 }
 
-export function parseResult(output: RawOutput, ctx: ParseContext): ParseOutcome {
+export function parseResult(output: RawOutput, ctx: ParseContext, previous?: ParseOutcome): ParseOutcome {
+	// A repair is allowed at most once, and only of a shape failure. A refusal,
+	// a cut-off, or anything already repaired is never repaired again - that is
+	// how a repair could otherwise talk a refusal into an approval.
+	if (previous) {
+		const once = previous.repairedFrom === undefined;
+		const shapeOnly = previous.result.status === "needs_review" && previous.repairPrompt !== null;
+		if (!once || !shapeOnly) {
+			return {
+				result: {
+					...base(ctx),
+					status: "needs_review",
+					why: "invalid",
+					reason: "a repair is allowed once, and only for a shape failure",
+					raw: previous.raw,
+				},
+				raw: previous.raw,
+				repairPrompt: null,
+				repairedFrom: previous.raw,
+			};
+		}
+	}
 	if (!isRegistered(ctx.schemaId)) {
 		const raw = output.text;
 		return {
@@ -111,12 +134,14 @@ export function parseResult(output: RawOutput, ctx: ParseContext): ParseOutcome 
 		};
 	}
 	void RESULT_SCHEMAS;
+	// Every path out of a repair carries the raw it replaced, and offers no second repair.
+	const done = (o: ParseOutcome): ParseOutcome => (previous ? { ...o, repairPrompt: null, repairedFrom: previous.raw } : o);
 
 	const raw = output.structured !== undefined ? JSON.stringify(output.structured) : output.text;
 
 	// The runtime's own structured-output failure, in plain words.
 	if (output.runtimeError) {
-		return {
+		return done({
 			result: {
 				...base(ctx),
 				status: "needs_review",
@@ -126,30 +151,30 @@ export function parseResult(output: RawOutput, ctx: ParseContext): ParseOutcome 
 			},
 			raw,
 			repairPrompt: null,
-		};
+		});
 	}
 
 	// A cut-off answer is never repaired: the rest of it does not exist.
 	if (output.finishReason && CUT_OFF.test(output.finishReason)) {
-		return {
-			result: { ...base(ctx), status: "needs_review", why: "cut-off", reason: `the answer was cut off (${output.finishReason})`, raw },
+		return done({
+			result: { ...base(ctx), status: "needs_review", why: "cut-off", 			reason: `the answer was cut off (${output.finishReason})`, raw },
 			raw,
 			repairPrompt: null,
-		};
+		});
 	}
 
-	if (output.structured !== undefined) return read(output.structured, ctx, raw);
+	if (output.structured !== undefined) return done(read(output.structured, ctx, raw));
 
 	const text = output.text.trim();
 
 	// Plain JSON, then JSON in prose.
 	try {
-		return read(JSON.parse(text), ctx, raw);
+		return done(read(JSON.parse(text), ctx, raw));
 	} catch {
 		const block = firstJsonObject(text);
 		if (block) {
 			try {
-				return read(JSON.parse(block), ctx, raw);
+				return done(read(JSON.parse(block), ctx, raw));
 			} catch {
 				// fall through
 			}
@@ -165,11 +190,11 @@ export function parseResult(output: RawOutput, ctx: ParseContext): ParseOutcome 
 		};
 	}
 
-	return {
+	return done({
 		result: { ...base(ctx), status: "needs_review", why: "invalid", reason: "the answer was not a JSON result", raw },
 		raw,
 		repairPrompt: repairPromptFor(ctx, raw),
-	};
+	});
 }
 
 /** The registry's own JSON Schema, for a runtime that wants one. */

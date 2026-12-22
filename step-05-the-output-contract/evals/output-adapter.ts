@@ -31,7 +31,7 @@ export const outputAdapter: CaseAdapter = async (c) => {
 	let final = out;
 	if (out.repairPrompt !== null && typeof p.repaired === "string") {
 		repaired = 1;
-		final = parseResult({ text: p.repaired }, ctx);
+		final = parseResult({ text: p.repaired }, ctx, out);
 	}
 
 	const agreement = agreesWithRecord(final.result, record);

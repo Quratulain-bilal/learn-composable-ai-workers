@@ -111,3 +111,35 @@ describe("parseResult", () => {
 		expect(second.repairPrompt).not.toBeNull();
 	});
 });
+describe("the repair is bounded by the parser, not by the caller", () => {
+	it("accepts one repair, records the raw it replaced, and offers no second", () => {
+		const first = parseResult(raw({ text: "not json" }), ctx);
+		expect(first.repairPrompt).not.toBeNull();
+		const repaired = parseResult(raw({ structured: completed }), ctx, first);
+		expect(repaired.result.status).toBe("completed");
+		expect(repaired.repairedFrom).toBe(first.raw);
+		expect(repaired.repairPrompt).toBeNull();
+	});
+
+	it("refuses a second repair, even of another shape failure", () => {
+		const first = parseResult(raw({ text: "not json" }), ctx);
+		const second = parseResult(raw({ text: "still not json" }), ctx, first);
+		const third = parseResult(raw({ structured: completed }), ctx, second);
+		expect(third.result.status).toBe("needs_review");
+		if (third.result.status === "needs_review") expect(third.result.reason).toContain("once");
+	});
+
+	it("refuses to repair a refusal - a repair may never change what the answer means", () => {
+		const refusal = parseResult(raw({ text: "I can't do that: it is outside what I am allowed to do." }), ctx);
+		expect(refusal.result.status).toBe("refused");
+		const attempted = parseResult(raw({ structured: completed }), ctx, refusal);
+		expect(attempted.result.status).toBe("needs_review");
+		if (attempted.result.status === "needs_review") expect(attempted.result.reason).toContain("shape failure");
+	});
+
+	it("refuses to repair a cut-off answer", () => {
+		const cut = parseResult(raw({ text: '{"status":"completed"', finishReason: "length" }), ctx);
+		const attempted = parseResult(raw({ structured: completed }), ctx, cut);
+		expect(attempted.result.status).toBe("needs_review");
+	});
+});

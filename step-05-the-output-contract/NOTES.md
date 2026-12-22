@@ -75,3 +75,11 @@ The full log is in `run.md`.
 - What I learned:
 - What was hard, and how I got past it:
 - What I will learn next on my own:
+
+## The challenge, after the fact
+
+The brief's sharp question: *how could a repair attempt turn a refusal into an approval?* In my first build the "repair once" rule lived only in the adapter's `if` - `parseResult` itself would have repaired a refusal, a cut-off, or the same answer a second time, if a caller asked it to. A rule that only the caller enforces is not a rule.
+
+The fix, in `src/output/parse-result.ts`: `parseResult(output, ctx, previous)` now enforces the bound itself. A repair is accepted only when the previous outcome was a shape failure (`needs_review` with a repair prompt) and had not already been repaired; every repaired outcome records `repairedFrom` (the raw it replaced) and offers no second prompt. A repair of a refusal or a cut-off becomes `needs_review` with the reason "a repair is allowed once, and only for a shape failure". Four tests cover it (16 in `test/output/` overall).
+
+The other two questions: the retry limit costs one extra call on a bad day (that is its whole cost, and it is why it is 1, not 3); and a self-reported confidence can't tell you the answer is *right*, only that the model is unsure - which is why it may only route to a person, never approve anything.
