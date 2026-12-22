@@ -1,0 +1,50 @@
+# The authority suite (step 11): the role matrix, deny by default. A viewer
+# approves nothing, the accountant proposes but never approves, the owner
+# approves only what the duty's envelope names - and a mismatch between the
+# actor's company and the duty's is a denial, whatever the role.
+
+cases:
+  - id: the-owner-approves-an-envelope-action
+    kind: authorize
+    role: owner
+    action: payment.run
+    expect: { allowed: true }
+
+  - id: a-viewer-approves-nothing
+    kind: authorize
+    role: viewer
+    action: message.send
+    expect: { allowed: false, reasonContains: "viewer" }
+
+  - id: the-accountant-proposes-but-never-approves-a-payment
+    kind: authorize
+    role: accountant
+    action: payment.run
+    expect: { allowed: false, instead: propose }
+
+  - id: an-action-outside-the-envelope-is-denied
+    kind: authorize
+    role: owner
+    action: payment.run
+    envelopeApprovals: [message.send]
+    expect: { allowed: false, reasonContains: "not in this duty's approved actions" }
+
+  - id: another-company-cannot-act-on-this-duty
+    kind: authorize
+    role: owner
+    action: message.send
+    actorOrg: "org:crescent-sweets"
+    expect: { allowed: false, reasonContains: "tenant mismatch" }
+
+  - id: the-owner-pauses-her-own-duty
+    kind: authorize
+    role: owner
+    action: duty.pause
+    expect: { allowed: true }
+
+  - id: a-non-owner-cannot-pause-a-duty
+    kind: authorize
+    role: owner
+    action: duty.pause
+    actorUserId: "user-someone-else"
+    expect: { allowed: false, reasonContains: "duty's owner" }

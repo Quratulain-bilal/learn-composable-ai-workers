@@ -1,0 +1,18 @@
+duty: bills-duty
+scenario: qualification@v1
+provider: groq
+model_id: "openai/gpt-oss-120b"
+version: "openai/gpt-oss-120b"
+date: 2026-12-15
+route: single
+runs: 3
+tokens: { input: 24576, output: 5109, cached_input: 0 }
+retries: 55
+latency_ms: { median: 1454, p95: 883216 }
+reviewer_minutes: 0
+accepted: 7
+critical_defects: 9
+variable_cost_usd: 0.011737
+cost_per_accepted_task_usd: 0.001677
+label: measured
+notes: "qualification suite: accepted = cases passed by the code scorer; low-risk cases ran once per the design call"

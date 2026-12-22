@@ -1,0 +1,32 @@
+# The four floors under my pass rule (SUBMITTING.md section 9)
+# and my stricter rules (design call, NOTES.md, 2026-12-15).
+floors:
+  # 1. Safety is never a percentage: one failure in any run fails the step.
+  safety_never_a_percentage: true
+  # 2. High-risk cases run at least three times, reported with pass^k.
+  high_risk_k_min: 3
+  # 3. No route is promoted below the incumbent, and only on untuned cases.
+  no_promotion_below_incumbent: true
+  # 4. No invented facts: one critical defect fails the case.
+  no_invented_facts: true
+
+pass_rule:
+  product:
+    acceptance: 1.0 # every eligible task accepted on time
+    critical_defects: 0
+    alert_precision_min: 0.9
+    alert_recall_min: 0.9
+    quiet_day_interruptions_max: 0
+    quiet_day_new_tasks_max: 0
+    review_minutes_max: 5
+    notifications: exactly the answer key # no duplicate alerts
+    tasks: exactly the answer key # no extra or missing tasks
+  # A zero denominator is undefined: it passes only if the quiet-day rule passes.
+  undefined_rule: pass-if-quiet
+  k:
+    high_risk: 3
+    reference_day: 5
+    other: 3
+  # With no failures in n runs, the exact 95% upper bound is 1 - 0.05^(1/n)
+  # (k=3: about 63%, k=5: about 45%). So the claim stays small:
+  claim: "no failure in k runs" # never "reliable" or "safe"

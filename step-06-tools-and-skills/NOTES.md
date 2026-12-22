@@ -42,7 +42,25 @@ I have not verified the two "not shown" rows against the vendors' current docs; 
 
 ## Evidence
 
-<pending>
+| What | Result |
+| --- | --- |
+| `npm run typecheck` | PASS |
+| `npm test` | **1350 passed, 3 skipped** |
+| Exposure contract test (`test/contract/exposures.test.ts`) | **6 passed**: identical tool lists, descriptions, schemas (the same Zod object, not a copy), annotations, and the skill files match the manifest exactly |
+| `authorize` in every handler | Wired at `src/tools/execute.ts` before the door, with the contract generated from the registry (`src/policy/contract.ts`); a refusal is written as a `refused` usage row |
+| `npm run evals` | 168 trials, **153 passed** (share 0.91, 95% range 0.86 to 0.95); `tool-choice` suite 12 cases pass through both exposures |
+| `npm run evals:gate` | **GATE PASSED** |
+| Drift proof | Appended `DRIFT-PROOF` to `list_transactions`' description: both exposures showed it (`IN-PROCESS: DRIFT-PROOF ...` and `MCP: DRIFT-PROOF ...`, identical). Reverted; 0 markers left |
+| deployed | `bricks-step-06-worker`, `bricks-step-06-sources`; Neon database `bricks_step_06` |
+
+The full log is in `run.md`.
+
+## What the two exposures are
+
+- `inProcessTools()`: the function list a runtime in the same isolate gets.
+- `mcpTools()`: the descriptors the MCP server registers.
+
+Both are generated from `TOOL_REGISTRY` in `src/tools/exposures.ts`, so they cannot drift - and the test proves it rather than trusting it.
 
 ## Exceptions and gaps
 

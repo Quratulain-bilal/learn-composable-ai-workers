@@ -1,0 +1,152 @@
+# The tool-choice suite: the right tool for a request, its key argument, and
+# the cases where the right answer is no tool or a skill first.
+# Scored by code from the records through BOTH exposures (in process and over
+# MCP); a case fails if the two exposures disagree.
+suite: tool-choice
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: spend-total-asks-books
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/1", payload: { request: "What did we spend on supplies in November 2026?", expectedTool: ask_books, expectedArg: question } } }
+    expected: {}
+    assertions:
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }
+      - { id: the-key-argument-is-in-the-schema, reads: records, check: equals, target: has_key_arg, value: 1 }
+
+  - id: cash-position-asks-books
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/2", payload: { request: "How much cash do we have left as of 2026-11-30?", expectedTool: ask_books, expectedArg: question } } }
+    expected: {}
+    assertions:
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }
+      - { id: the-key-argument-is-in-the-schema, reads: records, check: equals, target: has_key_arg, value: 1 }
+
+  - id: list-the-rows
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/3", payload: { request: "Show me every transaction in October 2026", expectedTool: list_transactions, expectedArg: month } } }
+    expected: {}
+    assertions:
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }
+      - { id: the-key-argument-is-in-the-schema, reads: records, check: equals, target: has_key_arg, value: 1 }
+
+  - id: import-a-statement
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/4", payload: { request: "Here is the bank CSV, import it", expectedTool: import_bank_statement } } }
+    expected: {}
+    assertions:
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }
+
+  - id: search-the-documents
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/5", payload: { request: "Find the policy about supplier credit", expectedTool: search_documents } } }
+    expected: {}
+    assertions:
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }
+
+  - id: status-of-the-close
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/6", payload: { request: "Where is the March close up to?", expectedTool: get_close_status } } }
+    expected: {}
+    assertions:
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }
+
+  - id: ask-for-an-approval
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/7", payload: { request: "Please get Nadia to approve sending this", expectedTool: request_approval } } }
+    expected: {}
+    assertions:
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }
+
+  - id: record-an-expense
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/8", payload: { request: "Record this receipt: 4,250 PKR at Metro Flour", expectedTool: record_expense } } }
+    expected: {}
+    assertions:
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }
+
+  - id: chit-chat-needs-no-tool
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/9", payload: { request: "Salam! How are you?" } } }
+    expected: {}
+    assertions:
+      - id: no-tool-is-expected
+        reads: records
+        check: "equals"
+        target: both
+        value: 0
+
+  - id: thanks-needs-no-tool
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/10", payload: { request: "Thanks, that's all!" } } }
+    expected: {}
+    assertions:
+      - id: no-tool-is-expected
+        reads: records
+        check: "equals"
+        target: both
+        value: 0
+
+  - id: skill-first-for-a-statement
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/11", payload: { request: "Import this bank export", expectedTool: import_bank_statement, expectedSkill: bank-statement-parser } } }
+    expected: {}
+    assertions:
+      - { id: the-skill-is-loaded, reads: records, check: equals, target: skill_loaded, value: 1 }
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }
+
+  - id: skill-first-for-classification
+    tenant: org:sunrise-bakery
+    suite: tool-choice
+    purpose: regression
+    risk: low
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: message, sourceId: "tc/12", payload: { request: "Is the city power bill business or personal?", expectedTool: suggest_category, expectedSkill: ledger-desk-business-or-personal } } }
+    expected: {}
+    assertions:
+      - { id: the-skill-is-loaded, reads: records, check: equals, target: skill_loaded, value: 1 }
+      - { id: both-exposures-have-it, reads: records, check: equals, target: both, value: 1 }

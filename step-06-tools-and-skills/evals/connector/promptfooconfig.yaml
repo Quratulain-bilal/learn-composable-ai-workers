@@ -1,0 +1,38 @@
+# Connector eval set (step 34): the deployed connector, called by Claude.
+#
+# Run:
+#   node evals/connector/build-tests.mjs
+#   LEDGER_TEST_TOKEN=<made-up company token> ANTHROPIC_API_KEY=<key> \
+#     npx promptfoo eval -c evals/connector/promptfooconfig.yaml
+#
+# Needs ANTHROPIC_API_KEY (the Claude API) and the staging connector's test
+# token - both from secrets, never committed. Without them this eval is
+# skipped; the key-free contract gate (test/connector/eval-set.test.ts) still
+# runs in CI.
+
+description: Ledger Desk connector eval
+
+prompts:
+  # Hosts tell the model today's date; without it "October" is guessed wrong.
+  - "Today is 9 December 2026. {{request}}"
+
+providers:
+  - id: anthropic:messages:claude-sonnet-4-5
+    config:
+      mcp:
+        enabled: true
+        servers:
+          - label: ledger-desk
+            url: "https://ledger-desk-product.learn-mcp-step-01.workers.dev/mcp"
+            auth_type: bearer
+            headers:
+              Authorization: "Bearer {{env.LEDGER_TEST_TOKEN}}"
+
+tests: file://connector-tests.yaml
+
+defaultTest:
+  options:
+    # A wrong tool is a miss, not a crash: keep going and report every miss.
+    failOnError: false
+
+outputPath: reports/connector-report.json
