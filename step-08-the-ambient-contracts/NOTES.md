@@ -66,8 +66,9 @@ The full log is in `run.md`.
 
 ## What is still simulation, and who joined
 
-The WhatsApp and approval drills are labelled **simulation**: no sandbox number has been joined by a classmate in this session, and no message was sent to a real person. What was proved instead is in code and tests: an approval from a borrowed session is not a second factor (`checkApproval` refuses a weak method for the amount), and the 08:30 debit voids the 08:20 approval (`human-approval-voided-by-the-0830-debit`).
+The WhatsApp sandbox: **Noor joined it** on 22 December 2026. The reply half of the drill - Noor sending "yes, approved" from Nadia's sandbox number without opening the link, and the worker doing nothing - has not been observed yet, so that half is still marked as not run, not as passed.
 
+What *is* proved, in code and tests: an approval from a borrowed session is not a second factor (`checkApproval` refuses a weak method for the amount), and the 08:30 debit voids the 08:20 approval (`human-approval-voided-by-the-0830-debit`).
 ## The two drills, as far as they could run
 
 | Drill | What the requirements ask | What happened |
