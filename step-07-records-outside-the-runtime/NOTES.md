@@ -1,0 +1,54 @@
+# Step 07 notes: Records Outside the Runtime
+
+Workers: https://bricks-step-07-worker.umayaimanshah.workers.dev and https://bricks-step-07-sources.umayaimanshah.workers.dev
+Resources: Worker `bricks-step-07-worker` (the same Durable Objects and two Workflows, renamed), Neon database `bricks_step_07`
+Runtime: Pi Durable in a Cloudflare Durable Object (primary), the OpenAI Agents SDK adapter present
+Route: On my own
+Hours: in class 0 · at home 12 · total 12
+
+## What I built and how to run it
+
+KSoR, SSoR with the business record, and the DSoR door behind contracts that name no runtime, with the no-other-door test and the stricter architecture check.
+
+```bash
+npm run typecheck
+npm test
+npm run evals
+npm run evals:gate
+```
+
+## Decisions
+
+| Decision | Options I considered | Who decided | Why | What would change it |
+| --- | --- | --- | --- | --- |
+| Where the door lives: a module in the Worker or its own Worker (design call) | A) a module in the Worker (`src/dsor/door.ts`, reached in process); B) a separate Worker reached by a service binding | **Me** | A: the door is already a module with one entry, and a service binding adds a network hop and a second auth surface for the same check. The tenant envelope travels in process, so nothing is gained by serialising it. B is worth it only when a second Worker needs the same door - which is a later step's question, not this one's. The learner delegated the choice after seeing both options and accepted A. | If a second Worker (a handoff partner, step 16) must act through the same door, expose it as a service binding then. |
+| How commands and case records are split per tool (design call) | A) one command per consequential tool, one case record per task (not per tool); B) one case record per tool call; C) one command for the whole run | A | A: a task is what a person sees and what an audit reads, and a tool call is a step inside it - so the case record is per task and each consequential tool inside it is a command with its own idempotency key. B multiplies records by steps and makes the task unreadable; C cannot retry one step or refuse one command. | If a tool leaves the task's scope (a background process started by a duty), give it its own case record. |
+| What "consequential" means here (design call) | A) this list: sending a message, changing the payment run, posting entries, starting or approving a close, importing a bank statement, and any write that changes a decision in the record - but NOT drafting a reply to Metro Flour (a draft is a row in the review store, nobody outside sees it), reading, or saving a review draft; B) every write; C) every model call | A | A: consequential means "something outside the conversation changed" - a draft changes nothing outside, a send does. B floods the door with reads and drafts; C treats a model call as an action, which it is not until its result is used. | If a draft ever leaves automatically (an auto-send), it becomes consequential the day it does. |
+| Which changes to the business record make a new revision (design call) | A) a change to a decision field (options, status, approval, rejected, reason, amounts) is a new revision; a presentation change (summary text, read flags) is not; B) every write is a new revision; C) revisions only on approval | A | A: a revision is what a decision was made on, so it changes only when the decision could change. B makes every typo a new revision and hides the real ones; C loses the 08:30 recompute, which withdraws options without an approval. | If a field turns out to feed a decision (a summary that the model reads), it moves into the decision group. |
+| The runtime and worker version on every case record | (none) | Rail | Step 14 compares runtimes from the records alone, so the record itself must say which runtime ran it. | Never |
+| `OUTCOME_UNKNOWN` is never success or failure | (none) | Rail | A vendor timeout is not a result: reporting it as either would be a guess about someone's money. | Never |
+
+## The design call in one line
+
+The door stays one module in the Worker, one command per consequential tool inside one case record per task, revisions change only when a decision could, and "consequential" means something outside the conversation changed.
+
+## Evidence
+
+<pending>
+
+## Imran's answer
+
+<pending>
+
+## Exceptions and gaps
+
+| Item | What it is | Plan |
+| --- | --- | --- |
+| Cron triggers not registered on step 07 | The Free account allows 5 Cron Triggers in total and step 01 uses them (`code: 10072`). SUBMITTING.md and this step's README do not grade cron triggers. | Nothing to fix for marks; Workers Paid ($5) if you want them on every step. |
+| Neon branch per step | The free plan is at its 10-branch limit, so `bricks_step_07` is a database inside the existing branch. | Rename/upgrade later if separate branches matter. |
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:
