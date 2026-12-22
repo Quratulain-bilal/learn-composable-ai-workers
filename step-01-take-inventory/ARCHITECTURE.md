@@ -138,6 +138,7 @@ from step 12, by the `no-other-door` and `adapter-conformance` suites.
 A. runtime imports outside src/runtime/: 8
 B. model calls outside src/models/:       1
 C. runtime imports inside src/models/:    7   (exempt at step 1)
+D. governing state in a runtime storage: 12   (rule 3, reported)
 REPORT ONLY: 9 crossing(s). This step reports; step 12 fails on them.
 ```
 
@@ -146,9 +147,11 @@ the same script runs with `--fail` and the job goes red on any crossing.
 
 ## The question the check cannot answer
 
-Rule 3 ("everything that governs lives outside the runtime") is not a rule a
-script can check as written: it says *where a decision is stored*, not *which
-file imports which package*. A Durable Object holding a pending wait looks
-exactly like a Durable Object holding a cache. That is why `INVENTORY.md` lists
-rows L5–L10 and L12–L14 by reading the code, and why the `no-other-door` suite
-in step 7 is the real test of this rule.
+Rule 3 ("everything that governs lives outside the runtime") is only partly
+checkable: it says *where a decision is stored*, not *which file imports which
+package*. Section D of the check now reports every `ctx.storage.put/get/delete/
+setAlarm` in the worker, so the 12 places that keep state in the runtime are
+listed by a script, not by eye. What the script cannot do is tell a cache from a
+commitment - a pending wait and a cached page look the same to it - so a person
+still decides which row governs, and the `no-other-door` suite in step 7 is the
+real test of this rule.

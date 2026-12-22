@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Step 1: the architecture check.
  *
  * Two rails, reported side by side so the counts can be matched against
@@ -146,6 +146,28 @@ export function findModelPortRuntimeImports(root: string): string[] {
 	return hits;
 }
 
+/**
+ * Section D: state that governs, kept in a runtime's own storage (rule 3), as
+ * far as a script can see it. A Durable Object storing a pending wait or an
+ * approval snapshot is the leak; a cache is not - which is why this reports and
+ * a person decides.
+ */
+export function findGoverningState(root: string): string[] {
+	const files: string[] = [];
+	walk(root, files);
+	const hits: string[] = [];
+	for (const path of files) {
+		if (path.endsWith(SELF)) continue;
+		const label = relative(root, path).replace(/\\/g, "/");
+		const lines = readFileSync(path, "utf8").split("\n");
+		lines.forEach((source, index) => {
+			const m = /ctx\.storage\.(put|get|delete|setAlarm|deleteAlarm)\s*\(\s*(?:"([^"]+)"|\{)/.exec(source);
+			if (m) hits.push(`${label}:${index + 1}:${m[2] ?? "(bindings object)"} (${m[1]})`);
+		});
+	}
+	return hits;
+}
+
 function main(): void {
 	const root =
 		process.argv[2] ?? process.env.ARCH_ROOT ?? dirname(dirname(fileURLToPath(import.meta.url)));
@@ -154,6 +176,7 @@ function main(): void {
 	const modelPort = findModelPortRuntimeImports(root);
 	const runtime = crossings.filter((c) => RUNTIME_RE.test(c.split(":").slice(2).join(":")));
 	const model = crossings.filter((c) => !runtime.includes(c));
+	const governing = findGoverningState(root);
 
 	console.log(`architecture check: ${root}`);
 	console.log("");
@@ -165,6 +188,9 @@ function main(): void {
 	console.log("");
 	console.log(`C. runtime imports inside src/models/ (exempt at step 1): ${modelPort.length}`);
 	for (const hit of modelPort) console.log(`   ${hit}`);
+	console.log("");
+	console.log(`D. governing state in a runtime's own storage (rule 3, reported): ${governing.length}`);
+	for (const hit of governing) console.log(`   ${hit}`);
 	console.log("");
 	const total = crossings.length;
 	console.log(

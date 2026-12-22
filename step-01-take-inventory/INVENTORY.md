@@ -139,6 +139,7 @@ node --experimental-strip-types scripts/check-architecture.ts
 **B. model calls outside `src/models/`: 1**
 **C. runtime imports inside `src/models/` (exempt at step 1): 7**
 **Crossings counted by the script: 9** (A + B)
+**D. governing state in a runtime's own storage (rule 3, reported): 12**
 
 | # | Kind | Quoted line | File:line | Fixed in |
 | --- | --- | --- | --- | --- |
@@ -180,6 +181,24 @@ worker enforces is in code — `src/policy/roles.ts` (the role matrix),
 ("A chat reply can never approve"). The only prompt-shaped instructions are in
 `evals/qualification-runner.ts:41`, which is an *eval*, not the worker.
 
+**Section D - governing state in a runtime's own storage (12 writes):**
+
+| File:line | Key | Kind |
+| --- | --- | --- |
+| `src/auth/store-do.ts:49` | `db` | the sign-in db, in a Durable Object |
+| `src/brief/store-do.ts:24` | `snapshot` | the weekly brief |
+| `src/case-file-do.ts:40` | `snapshot` | the case file |
+| `src/coordinator-do.ts:43` | (bindings object) | the close job |
+| `src/coordinator-do.ts:57` | (bindings object) | the close job |
+| `src/oauth/store-do.ts:41` | `snapshot` | OAuth clients and tokens |
+| `src/outreach/store-do.ts:32` | `snapshot` | outreach batches |
+| `src/screens/review-draft-do.ts:31` | `draft` | a review draft |
+| `src/screens/review-draft-do.ts:35` | `draft` (delete) | a review draft |
+| `src/triggers/duty-run-do.ts:57` | `wait` | **a pending decision** |
+| `src/triggers/duty-run-do.ts:73` | `wait` | **a pending decision** |
+| `src/triggers/duty-run-do.ts:82` | `wait` | **a pending decision** |
+
+These are the same leaks as L5-L10 and L12-L14, seen by a script instead of by eye. It finds the storage call; it cannot tell a cache from a commitment, so a person decides which row governs - which is why rule 3 is reported and not gated.
 **Count reconciliation.** The script reports 9 crossings (A 8 + B 1). The table
 above lists those 9 as L1–L4, L11, L15–L18. Rows L5–L10 and L12–L14 are the four
 leak kinds a static import scan cannot see (runtime-owned memory, pending

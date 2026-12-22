@@ -105,3 +105,12 @@ Missed: -
 - What I learned: that a worker which looks "shared" can still hide the runtime in a dozen small places - an alarm holding a pending approval, a snapshot in a Durable Object, an embedding call outside the model port - and that a script only catches the ones you can express as an import rule.
 - What was hard, and how I got past it: the pinned test toolchain refused today's compatibility date. I tried bumping `workerd` and `miniflare`, which broke in different ways, then removed the overrides and gave the test config its own date. Also, my first architecture check counted one line twice and matched its own comment; the existing test caught it.
 - What I will learn next on my own: how the runtime port in step 12 declares sleep-and-wake, so the pending-decision row stops living in the runtime.
+
+## The challenge, after the fact
+
+The brief's sharp questions were: *which rule could a script not check as you wrote it*, and *which row of your wake table would be lost if the runtime were swapped tomorrow?*
+
+- **The rule:** rule 3, "everything that governs lives outside the runtime". It says where a decision is stored, not which file imports what, so the import check could not see it. The fix: section D of `scripts/check-architecture.ts` now reports every `ctx.storage.put/get/delete/setAlarm` - **12 writes** - and `INVENTORY.md` lists each one. A script still cannot tell a cache from a commitment, so it reports and a person decides; that limit is written down rather than hidden.
+- **The wake-table row:** the pending decision in `DutyRunDO` (`wait`, three writes). If the runtime changed tomorrow, that is the state that would be lost mid-approval - which is why it is the first row step 8 moves into the business record.
+
+The import check's 7 tests still pass, and the counts in the inventory match the script (A 8, B 1, C 7, D 12).
