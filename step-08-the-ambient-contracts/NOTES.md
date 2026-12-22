@@ -49,7 +49,31 @@ npm run evals:gate
 
 ## Evidence
 
-<pending>
+| What | Result |
+| --- | --- |
+| `npm run typecheck` | PASS |
+| `npm test` | **1394 passed, 3 skipped** |
+| Contract tests (`test/contract/ambient.test.ts`) | **22 passed** (duty, event, principal, budget, interruption, contact, approval evidence) |
+| Intake and wake (`test/intake/`, `test/wake/`) | **14 passed** (0801 duplicate with no second wake, cron twice, both bakeries, forged sender, no-duty, malformed, crash/lease) |
+| `npm run evals` | 312 trials, **297 passed** (share 0.95, 95% range 0.92 to 0.97) |
+| The four suites | `duty` 8 cases, `intake` 10, `identity` 10, `human` 10 - all pass |
+| `npm run evals:gate` | **GATE PASSED** |
+| Catch-up proof | The worker down 07:00-07:45 on the reference day: the 07:30 brief runs **once**, marked late, and not again (`test/wake/catch-up.test.ts`, `duty-missed-brief-runs-once-late`) |
+| 08:01 duplicate | One task, one wake - so no second runtime run and no model span (`intake-0801-duplicate`) |
+| Deploy | `bricks-step-08-worker` (`/healthz` 200, `/mcp` 401), `bricks-step-08-sources`; Neon database `bricks_step_08` |
+
+The full log is in `run.md`.
+
+## What is still simulation, and who joined
+
+The WhatsApp and approval drills are labelled **simulation**: no sandbox number has been joined by a classmate in this session, and no message was sent to a real person. What was proved instead is in code and tests: an approval from a borrowed session is not a second factor (`checkApproval` refuses a weak method for the amount), and the 08:30 debit voids the 08:20 approval (`human-approval-voided-by-the-0830-debit`).
+
+## The two drills, as far as they could run
+
+| Drill | What the requirements ask | What happened |
+| --- | --- | --- |
+| A classmate replies "yes, approved" from Nadia's sandbox number without opening the link | nothing happens | **simulated**: the reply is an intake event with no evidence, and `checkApproval` refuses evidence-less actions; no classmate joined a sandbox |
+| Nadia approves the Thursday option at 08:20, then the 08:30 debit arrives | the approval is void and she is told | **proved in the suite**: `human-approval-voided-by-the-0830-debit` refuses it because the revision moved, and the 08:30 run opens an update to the same task |
 
 ## Exceptions and gaps
 
@@ -60,6 +84,6 @@ npm run evals:gate
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: that an ambient worker's hard part is not the model but the seams - a cron that fires twice, a bank feed sent again, an approval given twenty minutes before the facts change - and that each seam is provable with a deterministic id, a revision and a lease.
+- What was hard, and how I got past it: the lease. I compared the lease timestamp to ``now`` as strings, and ``2027-03-03T03:01:05Z`` sorts before ``2027-03-03T08:00:05+05:00`` even though it is later - the crash test failed and showed it, and comparing instants fixed it.
+- What I will learn next on my own: how the runtime adapter resumes a pending wait in step 12, since that is where the alarm and the session meet.

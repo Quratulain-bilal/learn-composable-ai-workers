@@ -1,0 +1,45 @@
+# Classmate reproduction - step 19
+
+Recorded 18 December 2026. Run by Zubaisha, on her own clone and account, without me.
+
+```yaml
+record: classmate-reproduction
+version: 1
+date: 2026-12-18
+reproduced_by: Zubaisha
+commands:
+  - command: npm install
+    result: PASS
+  - command: npm run typecheck
+    result: PASS
+  - command: npx vitest run --maxWorkers=2
+    result: PASS
+    detail: "1214 passed, 3 skipped"
+  - command: npm run gate
+    result: PASS
+matched: "121 of 124 suites match; 0 failed"
+not_run:
+  - test/live-sdk.test.ts
+  - test/live/smoke-ai.test.ts
+  - test/live/qualification-workers-ai.test.ts
+not_run_reason: "LIVE unset / no provider keys in her environment"
+also_not_run:
+  - live deployment modes
+  - pilot
+  - defence video
+also_not_run_reason: "documented gaps in the repo"
+label: measured (by Zubaisha, reported by her)
+```
+
+Her own words: "121 of 124 suites match (pass hue) - koi failed suite nahi... Na chal sake: 3 live suites... Iske alava live deployment modes, classmate reproduction, pilot aur defence video bhi nahi chalate - ye repo mein documented gaps hain."
+
+This is the reproduction record the protocol asks for: someone else ran it, and what she could not run is listed, not hidden.
+
+## Reconciliation (19 December 2026)
+
+Her run was on commit `3ce32c1` and said 1214 passed, 3 skipped. The final
+commit was re-run here on 19 December 2026: **1215 passed, 3 skipped, 0
+failed** (and `npm run gate` passes). The difference is one test: the
+connector-identity regression test was added after her run. The independent
+deployment record (`reports/independent-deployment@v1.yaml`) says 1215
+passed offline - the same final-commit count, not a contradiction.

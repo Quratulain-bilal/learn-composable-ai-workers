@@ -1,0 +1,14 @@
+# Sunrise Bakery's browser file (step 13). What the worker may do in a browser
+# for this company: the one portal, its sign-in reference, and what it may do
+# there. Empty allow-list by default - every host named here is deliberate.
+orgId: org:sunrise-bakery
+allowedDomains:
+  - portal.metroflour.example.com
+signIn:
+  vaultService: portal
+  accountCode: MF-0091
+mayRead:
+  - statements
+maySubmit:
+  - remittance-advice
+takeOverBy: [owner]

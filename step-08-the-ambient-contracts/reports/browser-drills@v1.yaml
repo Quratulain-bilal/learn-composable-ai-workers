@@ -1,0 +1,30 @@
+# Browser drills - step 13
+
+Recorded 17 December 2026. What each drill proves, with its evidence label.
+Portal results are **simulation evidence**: the stand-in portal in the sources
+Worker is code's, and the real Browser Run session was not available here.
+
+```yaml
+record: browser-drills
+version: 1
+date: 2026-12-17
+drills:
+  - name: take-over
+    label: measured (code)
+    what: the portal asks for a one-time code; the person takes over (tap-to-start opens the session and starts the OTP clock) and hands back
+    evidence: "browser suite takeover cases: nothing opens before the tap, the window is min(our constant, OTP expiry - margin), the hand-back is recorded as the named person with her actions"
+    limit: "the real Live View page and the deployed browser were not run in this session"
+  - name: lost-session
+    label: measured (code) / unavailable (live kill)
+    what: a kill in the middle of the upload, a restart, and the advice uploaded exactly once
+    evidence: "browser suite submit cases: the portal's own state is read first; already submitted means done, never a second submit; the idempotency key is stable across retries"
+    limit: "killing a real browser mid-upload needs the deployed worker; not done here"
+  - name: redesign
+    label: measured (code)
+    what: the statement page's layout changes and the duty stops with one clear item, not wrong numbers
+    evidence: "browser suite layout_changed case: a redesign that passes every number check is still an item (the layout fingerprint)"
+    limit: "the one false alarm on a real redesign is the accepted price"
+session_recording:
+  label: unavailable
+  note: "no live Browser Run session in this session, so no event list from a Thursday run; the hostnames a run reaches are covered by the session allow-list cases"
+```

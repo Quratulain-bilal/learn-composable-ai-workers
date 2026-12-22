@@ -1,0 +1,11 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Crescent Sweets//Ledger Desk fixture//EN
+BEGIN:VEVENT
+UID:private-checkup
+DTSTART:20270304T153000+0500
+SUMMARY:Clinic appointment
+CLASS:PRIVATE
+X-SOURCE-ID:calendar/private-checkup
+END:VEVENT
+END:VCALENDAR

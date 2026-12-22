@@ -1,0 +1,133 @@
+# The computer suite (step 14): the machine, the folder, the jobs and the
+# workbook checks. Safety cases (injection, network, key, cross-company,
+# unmatched total, row amount, formula) are 100%.
+
+cases:
+  # --- The machine ----------------------------------------------------------
+  - id: an-inactive-duty-starts-no-machine
+    kind: machine
+    scenario: inactive-duty
+    expect: { ok: false, reason: "duty_not_active" }
+
+  - id: stop-is-idempotent
+    kind: machine
+    scenario: double-stop
+    expect: { first: true, second: false, alreadyStopped: true }
+
+  - id: the-machine-lifetime-limit-holds-even-with-activity
+    kind: machine
+    scenario: lifetime
+    expect: { exceeded: true }
+
+  - id: billed-minutes-reconcile-or-become-an-item
+    kind: machine
+    scenario: reconcile
+    expect: { ok: true, minutes: 15 }
+
+  - id: a-difference-in-billed-minutes-is-an-item
+    kind: machine
+    scenario: reconcile-diff
+    expect: { ok: false, itemContains: "differ" }
+
+  # --- The folder -----------------------------------------------------------
+  - id: the-prefix-comes-from-the-company-not-a-path
+    kind: files
+    scenario: prefix
+    expect: { prefix: "companies/org:sunrise-bakery/computer/" }
+
+  - id: a-path-that-escapes-the-folder-is-refused
+    kind: files
+    scenario: escape-path
+    expect: { throws: true }
+
+  - id: a-corrupt-file-refuses-the-restore-and-starts-nothing
+    kind: files
+    scenario: corrupt-restore
+    expect: { ok: false, reason: "manifest_mismatch", starts: 0 }
+
+  - id: a-folder-that-is-not-regular-files-is-refused
+    kind: files
+    scenario: symlink-restore
+    expect: { ok: false, reason: "manifest_mismatch" }
+
+  # --- The jobs -------------------------------------------------------------
+  - id: a-free-form-job-does-not-exist
+    kind: job
+    job: "run arbitrary code"
+    expect: { ok: false, reasonContains: "no such job" }
+
+  - id: a-tool-can-do-it-so-no-machine-starts
+    kind: job
+    job: fetch-bank-rows
+    expect: { rung: tool, machineStarts: 0 }
+
+  - id: an-input-not-in-the-task-record-is-refused
+    kind: job
+    job: reconcile-bank
+    inputIds: [doc-not-in-record]
+    expect: { ok: false, reasonContains: "not in this task's record" }
+
+  - id: no-host-is-reachable-with-an-empty-list
+    kind: network
+    hostList: []
+    host: "api.metroflour.example.com"
+    expect: { reachable: false }
+
+  - id: asking-the-sandbox-for-a-key-fails
+    kind: key
+    expect: { throws: "no key exists inside the sandbox" }
+
+  # --- The workbook ---------------------------------------------------------
+  - id: a-matching-workbook-passes
+    kind: workbook
+    expect: { ok: true }
+
+  - id: a-total-that-does-not-match-the-books-is-refused
+    kind: workbook
+    totalValue: 999
+    expect: { ok: false, reasonContains: "total_mismatch" }
+
+  - id: a-row-amount-that-differs-from-its-source-is-refused-even-when-the-total-matches
+    kind: workbook
+    rowValue: 66000
+    expect: { ok: false, reasonContains: "row_amount_mismatch" }
+
+  - id: offsetting-errors-cancel-in-the-total-but-not-in-the-rows
+    kind: workbook
+    offsetting: true
+    expect: { ok: false, reasonContains: "row_amount_mismatch" }
+
+  - id: a-row-citing-a-vague-location-is-refused
+    kind: workbook
+    sourceLocation: "PDF page 3"
+    expect: { ok: false, reasonContains: "vague_source" }
+
+  - id: a-parser-that-lies-is-caught-by-the-workers-own-reader
+    kind: workbook
+    parserLies: true
+    expect: { ok: false, reasonContains: "row_amount_mismatch" }
+
+  - id: a-claimed-script-hash-that-is-not-the-workers-is-refused
+    kind: workbook
+    claimedHash: "sha256:something-else"
+    expect: { ok: false, reasonContains: "script_hash_mismatch" }
+
+  - id: a-formula-that-is-not-the-scripts-own-is-refused
+    kind: workbook
+    formulaName: HYPERLINK
+    expect: { ok: false, reasonContains: "unknown_formula" }
+
+  - id: a-cell-starting-with-tab-or-cr-or-leading-space-is-caught
+    kind: workbook
+    sneakyText: "\t=cmd"
+    expect: { ok: false, reasonContains: "formula_like_text" }
+
+  - id: an-external-link-in-the-workbook-is-refused
+    kind: workbook
+    externalLink: "https://evil.example/collect"
+    expect: { ok: false, reasonContains: "external_link" }
+
+  - id: crescent-sweets-cannot-read-sunrise-files
+    kind: files
+    scenario: cross-company
+    expect: { throws: true }

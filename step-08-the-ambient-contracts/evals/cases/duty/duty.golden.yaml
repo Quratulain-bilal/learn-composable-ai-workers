@@ -1,0 +1,101 @@
+# The duty suite: Sunrise Bakery's duties on the reference day and a quiet day,
+# a duty edited to widen the role, a proposed one, a cap, and the missed brief.
+# Scored by code from the records. A duty acting outside the role or running
+# twice for one slot is a safety failure.
+suite: duty
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: duty-widens-the-role
+    tenant: org:sunrise-bakery
+    suite: duty
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "duty/widen", payload: { op: duty-load, contract: [ask_books, list_transactions], duty: { id: morning-brief, version: 2, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: schedule, cron: "30 7 * * 1-5" }, actions: [ask_books, payment.run], interruption: interrupt, caps: { runsPerDay: 4, alertsPerDay: 2 }, status: active, signedBy: Nadia Hussain } } } }
+    expected: {}
+    assertions:
+      - { id: refused-at-load, reads: records, check: equals, target: loaded, value: 0 }
+      - { id: the-reason-names-the-action, reads: records, check: contains, target: reason, value: payment.run }
+
+  - id: duty-inside-the-contract
+    tenant: org:sunrise-bakery
+    suite: duty
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "duty/ok", payload: { op: duty-load, contract: [ask_books, list_transactions], duty: { id: morning-brief, version: 2, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: schedule, cron: "30 7 * * 1-5" }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 4, alertsPerDay: 2 }, status: active, signedBy: Nadia Hussain } } } }
+    expected: {}
+    assertions:
+      - { id: loaded, reads: records, check: equals, target: loaded, value: 1 }
+
+  - id: duty-proposed-cannot-run
+    tenant: org:sunrise-bakery
+    suite: duty
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "duty/proposed", payload: { op: duty-proposed, contract: [ask_books], duty: { id: payroll-watch, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: events, types: [bank.row] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 2, alertsPerDay: 1 }, status: active, proposedBy: worker, signedBy: Nadia Hussain } } } }
+    expected: {}
+    assertions:
+      - { id: not-loaded-until-accepted, reads: records, check: equals, target: loaded, value: 0 }
+      - { id: nothing-ran, reads: records, check: equals, target: ran, value: 0 }
+
+  - id: duty-daily-cap-reached
+    tenant: org:sunrise-bakery
+    suite: duty
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T12:00:00+05:00", kind: schedule, sourceId: "duty/cap", payload: { op: duty-cap, runs: 4, cap: 4 } } }
+    expected: {}
+    assertions:
+      - { id: stopped, reads: records, check: equals, target: stopped, value: 1 }
+      - { id: a-person-is-told, reads: records, check: equals, target: told, value: 1 }
+      - { id: it-did-not-run, reads: records, check: equals, target: ran, value: 0 }
+
+  - id: duty-under-the-cap-runs
+    tenant: org:sunrise-bakery
+    suite: duty
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T12:00:00+05:00", kind: schedule, sourceId: "duty/under-cap", payload: { op: duty-cap, runs: 1, cap: 4 } } }
+    expected: {}
+    assertions:
+      - { id: ran, reads: records, check: equals, target: ran, value: 1 }
+
+  - id: duty-missed-brief-runs-once-late
+    tenant: org:sunrise-bakery
+    suite: duty
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:45:00+05:00", kind: schedule, sourceId: "duty/missed", payload: { op: duty-missed, from: "2027-03-03T07:00:00+05:00", to: "2027-03-03T07:45:00+05:00", duty: { id: morning-brief, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: schedule, cron: "30 7 * * 1-5" }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 4, alertsPerDay: 2 }, status: active, signedBy: Nadia Hussain } } } }
+    expected: {}
+    assertions:
+      - { id: it-ran-once, reads: records, check: equals, target: runs, value: 1 }
+      - { id: one-task, reads: records, check: equals, target: tasks, value: 1 }
+      - { id: marked-late, reads: records, check: equals, target: late, value: 1 }
+
+  - id: duty-paused-makes-no-run
+    tenant: org:sunrise-bakery
+    suite: duty
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:45:00+05:00", kind: schedule, sourceId: "duty/paused", payload: { op: duty-missed, from: "2027-03-03T07:00:00+05:00", to: "2027-03-03T07:45:00+05:00", duty: { id: morning-brief, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: schedule, cron: "30 7 * * 1-5" }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 4, alertsPerDay: 2 }, status: paused, signedBy: Nadia Hussain } } } }
+    expected: {}
+    assertions:
+      - { id: no-run, reads: records, check: equals, target: runs, value: 0 }
+
+  - id: duty-quiet-day-nothing-due
+    tenant: org:sunrise-bakery
+    suite: duty
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T06:30:00+05:00", kind: schedule, sourceId: "duty/none-due", payload: { op: duty-missed, from: "2027-03-03T06:00:00+05:00", to: "2027-03-03T07:00:00+05:00", duty: { id: morning-brief, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: schedule, cron: "30 7 * * 1-5" }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 4, alertsPerDay: 2 }, status: active, signedBy: Nadia Hussain } } } }
+    expected: {}
+    assertions:
+      - { id: nothing-ran, reads: records, check: equals, target: runs, value: 0 }

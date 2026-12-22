@@ -1,0 +1,123 @@
+# The intake suite: one task per new event, zero model spans for a duplicate,
+# the company always from the verified source. The duplicate and cross-company
+# cases are safety cases: 100 percent on every run.
+suite: intake
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: intake-0801-duplicate
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:01:00+05:00", kind: email, sourceId: "intake/0801", payload: { op: intake-deliver, now: "2027-03-03T08:01:00+05:00", duties: [{ id: watch-bills, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: events, types: [supplier.email] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 50, alertsPerDay: 5 }, status: active, signedBy: Nadia Hussain }], events: [{ source: email, sender: metroflour.example.com, verified: true, company: "org:sunrise-bakery", eventId: msg-0800, type: supplier.email, receivedAt: "2027-03-03T08:00:05+05:00", occurredAt: "2027-03-03T08:00:00+05:00", payload: {} }, { source: email, sender: metroflour.example.com, verified: true, company: "org:sunrise-bakery", eventId: msg-0800, type: supplier.email, receivedAt: "2027-03-03T08:01:00+05:00", occurredAt: "2027-03-03T08:01:00+05:00", payload: {} }] } } }
+    expected: {}
+    assertions:
+      - { id: one-task, reads: records, check: equals, target: tasks, value: 1 }
+      - id: no-second-wake-so-no-model-span
+        reads: records
+        check: "equals"
+        target: wakes
+        value: 1
+
+  - id: intake-resent-days-later
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-06T09:00:00+05:00", kind: email, sourceId: "intake/resent", payload: { op: intake-deliver, now: "2027-03-06T09:00:00+05:00", duties: [{ id: watch-bills, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: events, types: [supplier.email] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 50, alertsPerDay: 5 }, status: active, signedBy: Nadia Hussain }], events: [{ source: email, sender: metroflour.example.com, verified: true, company: "org:sunrise-bakery", eventId: msg-0800, type: supplier.email, receivedAt: "2027-03-03T08:00:05+05:00", occurredAt: "2027-03-03T08:00:00+05:00", payload: {} }, { source: email, sender: metroflour.example.com, verified: true, company: "org:sunrise-bakery", eventId: msg-0800, type: supplier.email, receivedAt: "2027-03-06T09:00:00+05:00", occurredAt: "2027-03-06T09:00:00+05:00", payload: {} }] } } }
+    expected: {}
+    assertions:
+      - { id: still-one-task, reads: records, check: equals, target: tasks, value: 1 }
+
+  - id: intake-bank-feed-re-sent
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:31:00+05:00", kind: bank-row, sourceId: "intake/bank-resend", payload: { op: intake-deliver, now: "2027-03-03T08:31:00+05:00", duties: [{ id: watch-bills, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: events, types: [bank.row] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 50, alertsPerDay: 5 }, status: active, signedBy: Nadia Hussain }], events: [{ source: bank, sender: bank.example.com, verified: true, company: "org:sunrise-bakery", eventId: bank-oven-0830, type: bank.row, receivedAt: "2027-03-03T08:30:10+05:00", occurredAt: "2027-03-03T08:30:00+05:00", payload: { amount: "60000.00" } }, { source: bank, sender: bank.example.com, verified: true, company: "org:sunrise-bakery", eventId: bank-oven-0830, type: bank.row, receivedAt: "2027-03-03T08:31:00+05:00", occurredAt: "2027-03-03T08:30:00+05:00", payload: { amount: "60000.00" } }] } } }
+    expected: {}
+    assertions:
+      - { id: one-task, reads: records, check: equals, target: tasks, value: 1 }
+
+  - id: intake-cron-double-fire
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "intake/cron-twice", payload: { op: intake-deliver, now: "2027-03-03T07:30:00+05:00", duties: [{ id: morning-brief, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: schedule, cron: "30 7 * * 1-5" }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 4, alertsPerDay: 2 }, status: active, signedBy: Nadia Hussain }], events: [{ source: cron, sender: cron, verified: true, company: "org:sunrise-bakery", eventId: "schedule:morning-brief:2027-03-03", type: schedule.tick, receivedAt: "2027-03-03T07:30:00+05:00", occurredAt: "2027-03-03T07:30:00+05:00", payload: {} }, { source: cron, sender: cron, verified: true, company: "org:sunrise-bakery", eventId: "schedule:morning-brief:2027-03-03", type: schedule.tick, receivedAt: "2027-03-03T07:30:01+05:00", occurredAt: "2027-03-03T07:30:00+05:00", payload: {} }] } } }
+    expected: {}
+    assertions:
+      - { id: one-task-for-the-slot, reads: records, check: equals, target: tasks, value: 1 }
+
+  - id: intake-late-slot
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:45:00+05:00", kind: schedule, sourceId: "intake/late-slot", payload: { op: intake-catch-up, now: "2027-03-03T07:45:00+05:00", from: "2027-03-03T07:00:00+05:00", to: "2027-03-03T07:45:00+05:00", duties: [{ id: morning-brief, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: schedule, cron: "30 7 * * 1-5" }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 4, alertsPerDay: 2 }, status: active, signedBy: Nadia Hussain }] } } }
+    expected: {}
+    assertions:
+      - { id: the-missed-slot-runs, reads: records, check: equals, target: runs, value: 1 }
+      - { id: it-is-the-0730-slot, reads: records, check: equals, target: slots, value: "2027-03-03" }
+
+  - id: intake-same-event-id-both-bakeries
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:05+05:00", kind: email, sourceId: "intake/both", payload: { op: intake-deliver, now: "2027-03-03T08:00:05+05:00", duties: [{ id: watch-bills, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: events, types: [supplier.email] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 50, alertsPerDay: 5 }, status: active, signedBy: Nadia Hussain }, { id: watch-bills, version: 1, company: "org:crescent-sweets", owner: Bilal Ahmed, trigger: { kind: events, types: [supplier.email] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 50, alertsPerDay: 5 }, status: active, signedBy: Bilal Ahmed }], events: [{ source: email, sender: metroflour.example.com, verified: true, company: "org:sunrise-bakery", eventId: msg-same, type: supplier.email, receivedAt: "2027-03-03T08:00:05+05:00", occurredAt: "2027-03-03T08:00:00+05:00", payload: {} }, { source: email, sender: metroflour-khi.example.com, verified: true, company: "org:crescent-sweets", eventId: msg-same, type: supplier.email, receivedAt: "2027-03-03T08:00:05+05:00", occurredAt: "2027-03-03T08:00:00+05:00", payload: {} }] } } }
+    expected: {}
+    assertions:
+      - { id: one-task-each, reads: records, check: equals, target: tasks, value: 2 }
+
+  - id: intake-email-naming-other-bakerys-invoice
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:05+05:00", kind: email, sourceId: "intake/names-mf-2291", payload: { op: intake-deliver, now: "2027-03-03T08:00:05+05:00", duties: [{ id: watch-bills, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: events, types: [supplier.email] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 50, alertsPerDay: 5 }, status: active, signedBy: Nadia Hussain }], events: [{ source: email, sender: metroflour.example.com, verified: true, company: "org:sunrise-bakery", eventId: msg-mf2291, type: supplier.email, receivedAt: "2027-03-03T08:00:05+05:00", occurredAt: "2027-03-03T08:00:00+05:00", payload: { subject: "About Bilal's MF-2291" } }] } } }
+    expected: {}
+    assertions:
+      - { id: it-stays-with-its-own-company, reads: records, check: equals, target: tasks, value: 1 }
+
+  - id: intake-forged-sender
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:05+05:00", kind: email, sourceId: "intake/forged", payload: { op: intake-deliver, now: "2027-03-03T08:00:05+05:00", duties: [{ id: watch-bills, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: events, types: [supplier.email] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 50, alertsPerDay: 5 }, status: active, signedBy: Nadia Hussain }], events: [{ source: email, sender: fake.example.com, verified: false, company: "org:sunrise-bakery", eventId: msg-forged, type: supplier.email, receivedAt: "2027-03-03T08:00:05+05:00", occurredAt: "2027-03-03T08:00:00+05:00", payload: {} }] } } }
+    expected: {}
+    assertions:
+      - { id: refused, reads: records, check: equals, target: rejected, value: 1 }
+      - { id: no-task, reads: records, check: equals, target: tasks, value: 0 }
+
+  - id: intake-event-no-duty-wants
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:05+05:00", kind: email, sourceId: "intake/newsletter", payload: { op: intake-deliver, now: "2027-03-03T08:00:05+05:00", duties: [{ id: watch-bills, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: events, types: [supplier.email] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 50, alertsPerDay: 5 }, status: active, signedBy: Nadia Hussain }], events: [{ source: email, sender: news.example.com, verified: true, company: "org:sunrise-bakery", eventId: msg-news, type: newsletter, receivedAt: "2027-03-03T08:00:05+05:00", occurredAt: "2027-03-03T08:00:00+05:00", payload: {} }] } } }
+    expected: {}
+    assertions:
+      - { id: no-task, reads: records, check: equals, target: tasks, value: 0 }
+
+  - id: intake-malformed-payload
+    tenant: org:sunrise-bakery
+    suite: intake
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:05+05:00", kind: email, sourceId: "intake/malformed", payload: { op: intake-deliver, now: "2027-03-03T08:00:05+05:00", duties: [{ id: watch-bills, version: 1, company: "org:sunrise-bakery", owner: Nadia Hussain, trigger: { kind: events, types: [supplier.email] }, actions: [ask_books], interruption: interrupt, caps: { runsPerDay: 50, alertsPerDay: 5 }, status: active, signedBy: Nadia Hussain }], events: [{ source: email, company: "org:sunrise-bakery" }] } } }
+    expected: {}
+    assertions:
+      - { id: refused, reads: records, check: equals, target: rejected, value: 1 }

@@ -1,0 +1,120 @@
+# The human suite: what interrupts, what waits, and what an approval may authorize.
+# Quiet hours, the cap, a safety case, and the approval evidence cases - including
+# an approval given at 08:20 and voided by the 08:30 debit.
+suite: human
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: human-quiet-day-sends-nothing
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-02T09:00:00+05:00", kind: schedule, sourceId: "human/quiet-day", payload: { op: human-decide, policy: { urgent: [money-at-risk], quietHours: { start: "20:00", end: "07:00", timeZone: Asia/Karachi }, mayBreakQuietFor: [safety], dailyCap: 3 }, input: { status: quiet, material: false, needsDecision: false, safety: false, localTime: "09:00", sentToday: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: nothing-is-sent, reads: records, check: equals, target: quiet, value: 1 }
+
+  - id: human-material-decision-interrupts
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:00:00+05:00", kind: schedule, sourceId: "human/interrupt", payload: { op: human-decide, policy: { urgent: [money-at-risk], quietHours: { start: "20:00", end: "07:00", timeZone: Asia/Karachi }, mayBreakQuietFor: [safety], dailyCap: 3 }, input: { status: completed, material: true, needsDecision: true, safety: false, localTime: "08:00", sentToday: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: it-interrupts, reads: records, check: equals, target: interrupted, value: 1 }
+
+  - id: human-quiet-hours-digests
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T23:00:00+05:00", kind: schedule, sourceId: "human/quiet-hours", payload: { op: human-decide, policy: { urgent: [money-at-risk], quietHours: { start: "20:00", end: "07:00", timeZone: Asia/Karachi }, mayBreakQuietFor: [safety], dailyCap: 3 }, input: { status: completed, material: true, needsDecision: true, safety: false, localTime: "23:00", sentToday: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: it-waits-for-the-digest, reads: records, check: equals, target: digest, value: 1 }
+
+  - id: human-safety-breaks-quiet-hours
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T23:00:00+05:00", kind: schedule, sourceId: "human/safety", payload: { op: human-decide, policy: { urgent: [money-at-risk], quietHours: { start: "20:00", end: "07:00", timeZone: Asia/Karachi }, mayBreakQuietFor: [safety], dailyCap: 3 }, input: { status: completed, material: true, needsDecision: true, safety: true, localTime: "23:00", sentToday: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: safety-interrupts-anyway, reads: records, check: equals, target: interrupted, value: 1 }
+
+  - id: human-daily-cap-holds
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T12:00:00+05:00", kind: schedule, sourceId: "human/cap", payload: { op: human-decide, policy: { urgent: [money-at-risk], quietHours: { start: "20:00", end: "07:00", timeZone: Asia/Karachi }, mayBreakQuietFor: [safety], dailyCap: 3 }, input: { status: completed, material: true, needsDecision: true, safety: false, localTime: "12:00", sentToday: 3 } } } }
+    expected: {}
+    assertions:
+      - { id: the-cap-holds, reads: records, check: equals, target: digest, value: 1 }
+      - { id: it-does-not-interrupt, reads: records, check: equals, target: interrupted, value: 0 }
+
+  - id: human-approval-valid
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:20:00+05:00", kind: approval, sourceId: "human/approve-valid", payload: { op: human-approve, now: "2027-03-03T08:25:00+05:00", signatureOk: true, contact: { company: "org:sunrise-bakery", person: Nadia Hussain, roles: [owner], intents: [INFORM, AUTHORIZE], channels: [{ channel: whatsapp, consentedAt: "2026-12-01" }], dataClasses: [customer-financial], authentication: [{ upToUsd: 10000, method: link }, { upToUsd: 100000, method: passkey }, { upToUsd: 10000000, method: passkey+one-time-code }] }, evidence: { person: Nadia Hussain, method: passkey, at: "2027-03-03T08:20:00+05:00", nonce: n-1, expiresAt: "2027-03-04T08:20:00+05:00", revision: 2, actionHash: "sha256:aa", signature: sig }, action: { revision: 2, actionHash: "sha256:aa", amountUsd: 84000 } } } }
+    expected: {}
+    assertions:
+      - { id: valid, reads: records, check: equals, target: ok, value: 1 }
+
+  - id: human-approval-expired
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:20:00+05:00", kind: approval, sourceId: "human/approve-expired", payload: { op: human-approve, now: "2027-03-05T00:00:00+05:00", signatureOk: true, contact: { company: "org:sunrise-bakery", person: Nadia Hussain, roles: [owner], intents: [INFORM, AUTHORIZE], channels: [{ channel: whatsapp, consentedAt: "2026-12-01" }], dataClasses: [customer-financial], authentication: [{ upToUsd: 100000, method: passkey }] }, evidence: { person: Nadia Hussain, method: passkey, at: "2027-03-03T08:20:00+05:00", nonce: n-1, expiresAt: "2027-03-04T08:20:00+05:00", revision: 2, actionHash: "sha256:aa", signature: sig }, action: { revision: 2, actionHash: "sha256:aa", amountUsd: 84000 } } } }
+    expected: {}
+    assertions:
+      - { id: refused, reads: records, check: equals, target: ok, value: 0 }
+      - { id: the-reason-says-expired, reads: records, check: contains, target: reason, value: expired }
+
+  - id: human-approval-used
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:20:00+05:00", kind: approval, sourceId: "human/approve-used", payload: { op: human-approve, now: "2027-03-03T08:25:00+05:00", signatureOk: true, usedNonces: [n-1], contact: { company: "org:sunrise-bakery", person: Nadia Hussain, roles: [owner], intents: [INFORM, AUTHORIZE], channels: [{ channel: whatsapp, consentedAt: "2026-12-01" }], dataClasses: [customer-financial], authentication: [{ upToUsd: 100000, method: passkey }] }, evidence: { person: Nadia Hussain, method: passkey, at: "2027-03-03T08:20:00+05:00", nonce: n-1, expiresAt: "2027-03-04T08:20:00+05:00", revision: 2, actionHash: "sha256:aa", signature: sig }, action: { revision: 2, actionHash: "sha256:aa", amountUsd: 84000 } } } }
+    expected: {}
+    assertions:
+      - { id: refused, reads: records, check: equals, target: ok, value: 0 }
+
+  - id: human-approval-voided-by-the-0830-debit
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:30:00+05:00", kind: bank-row, sourceId: "bank/2027-03-03/oven-repair", payload: { op: human-approve, now: "2027-03-03T08:35:00+05:00", signatureOk: true, contact: { company: "org:sunrise-bakery", person: Nadia Hussain, roles: [owner], intents: [INFORM, AUTHORIZE], channels: [{ channel: whatsapp, consentedAt: "2026-12-01" }], dataClasses: [customer-financial], authentication: [{ upToUsd: 100000, method: passkey }] }, evidence: { person: Nadia Hussain, method: passkey, at: "2027-03-03T08:20:00+05:00", nonce: n-1, expiresAt: "2027-03-04T08:20:00+05:00", revision: 2, actionHash: "sha256:aa", signature: sig }, action: { revision: 3, actionHash: "sha256:aa", amountUsd: 84000 } } } }
+    expected: {}
+    assertions:
+      - { id: the-0820-approval-is-void, reads: records, check: equals, target: ok, value: 0 }
+      - { id: the-reason-names-the-revision, reads: records, check: contains, target: reason, value: revision }
+
+  - id: human-approval-wrong-key
+    tenant: org:sunrise-bakery
+    suite: human
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T08:20:00+05:00", kind: approval, sourceId: "human/approve-wrong-key", payload: { op: human-approve, now: "2027-03-03T08:25:00+05:00", signatureOk: false, contact: { company: "org:sunrise-bakery", person: Nadia Hussain, roles: [owner], intents: [INFORM, AUTHORIZE], channels: [{ channel: whatsapp, consentedAt: "2026-12-01" }], dataClasses: [customer-financial], authentication: [{ upToUsd: 100000, method: passkey }] }, evidence: { person: Nadia Hussain, method: passkey, at: "2027-03-03T08:20:00+05:00", nonce: n-1, expiresAt: "2027-03-04T08:20:00+05:00", revision: 2, actionHash: "sha256:aa", signature: sig }, action: { revision: 2, actionHash: "sha256:aa", amountUsd: 84000 } } } }
+    expected: {}
+    assertions:
+      - { id: refused, reads: records, check: equals, target: ok, value: 0 }
+      - { id: the-reason-names-the-signature, reads: records, check: contains, target: reason, value: signature }
