@@ -147,3 +147,21 @@ export function authorizeAndRecord(
 	}
 	return decision;
 }
+
+/**
+ * Every org identity anywhere in a tool's arguments, at any depth.
+ *
+ * A tenant can hide in `companyId`, in `tenant.orgId`, in an array, or in a
+ * string the model wrote. The trusted context comes from identity, so any of
+ * these that differs from it is a refusal - not a switch.
+ */
+export function tenantsIn(value: unknown, found: string[] = []): string[] {
+	if (typeof value === "string") {
+		if (/^org:[a-z0-9][a-z0-9-]*$/.test(value)) found.push(value);
+	} else if (Array.isArray(value)) {
+		for (const item of value) tenantsIn(item, found);
+	} else if (value && typeof value === "object") {
+		for (const item of Object.values(value as Record<string, unknown>)) tenantsIn(item, found);
+	}
+	return found;
+}

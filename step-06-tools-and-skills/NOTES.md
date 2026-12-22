@@ -74,3 +74,13 @@ Both are generated from `TOOL_REGISTRY` in `src/tools/exposures.ts`, so they can
 - What I learned:
 - What was hard, and how I got past it:
 - What I will learn next on my own:
+
+## The challenge, after the fact
+
+The brief's sharp question: *how could the trusted context be forged on each path I chose?*
+
+- **In process:** the adapter builds the context, so the model cannot name it - but the arguments can still *contain* a tenant, and my first check only looked at `args.companyId`. A nested `tenant.orgId`, an id inside an array, or a tenant written into any other field went past it. The fix: `tenantsIn(args)` (`src/contracts/authorize.ts`) walks the whole argument tree at any depth and collects every `org:<slug>` string; `execute.ts` refuses when any of them differs from the signed-in company. One test covers it (18 in `authorize` now, 1351 in the suite).
+- **Over MCP:** the context comes from the verified token, and the same argument check now sits behind it, so an argument can never switch the tenant on either path.
+- **Every claim about what a runtime supports:** my design call says the two open runtimes take tools in process and that skills are loaded natively only by Claude. The first half is what `AGENTS.md` says the SDKs accept; the skill-loading rows I marked "not shown" in the runtime table above, because I have not checked the vendors' current docs from this machine. I would rather leave them unverified than assert them.
+
+The other question - what the retry limit costs - does not apply here: this step has no model retry, only the tool registry.

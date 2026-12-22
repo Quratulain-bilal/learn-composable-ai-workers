@@ -11,7 +11,7 @@ import {
   type Currency,
 } from "../receipt";
 import { assertRole, RoleDenied } from "../tenant";
-import { authorizeAndRecord, type RefusalRow } from "../contracts/authorize";
+import { authorizeAndRecord, tenantsIn, type RefusalRow } from "../contracts/authorize";
 import { ROLE_CONTRACT, ROLE_MANIFEST } from "../policy/contract";
 import { parseBooksQuestion, runAskBooks } from "./ask-books";
 import { importBankCsv } from "../dsor/import";
@@ -172,7 +172,8 @@ async function runToolCall(
   // The trusted context comes from the verified session - never from the args.
   const refusals: RefusalRow[] = [];
   const check = authorizeAndRecord(
-    { name, tenantInArgs: typeof args.companyId === "string" ? args.companyId : undefined },
+    // Any tenant anywhere in the arguments, not just companyId at the top level.
+    { name, tenantInArgs: tenantsIn(args).find((t) => t !== ctx.companyId) },
     {
       envelope: { orgId: ctx.companyId, userId: ctx.userId, requestId: `execute-${name}` },
       role: ctx.role === "reviewer" ? "accountant" : ctx.role,

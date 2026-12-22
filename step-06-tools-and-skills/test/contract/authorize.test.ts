@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authorize, authorizeAndRecord, type AuthorizeContext, type RefusalRow } from "../../src/contracts/authorize";
+import { authorize, authorizeAndRecord, tenantsIn, type AuthorizeContext, type RefusalRow } from "../../src/contracts/authorize";
 import { RoleContract } from "../../src/contracts/role-contract";
 import { RoleManifest } from "../../src/contracts/role-manifest";
 import { TenantEnvelope } from "../../src/contracts/tenant-envelope";
@@ -142,5 +142,15 @@ describe("the output schema", () => {
 
 	it("allows the registered one", () => {
 		expect(authorize({ name: "propose" }, context()).decision).toBe("allow");
+	});
+});
+describe("tenantsIn", () => {
+	it("finds an org identity at any depth, and only real ones", () => {
+		expect(tenantsIn({ companyId: "org:sunrise-bakery" })).toEqual(["org:sunrise-bakery"]);
+		expect(tenantsIn({ tenant: { orgId: "org:crescent-sweets" } })).toEqual(["org:crescent-sweets"]);
+		expect(tenantsIn({ ids: ["x", "org:other-bakery"] })).toEqual(["org:other-bakery"]);
+		expect(tenantsIn({ note: "pay org:sunrise-bakery now" })).toEqual([]);
+		expect(tenantsIn({ month: "2026-11", amount: "84000.00" })).toEqual([]);
+		expect(tenantsIn(null)).toEqual([]);
 	});
 });
