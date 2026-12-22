@@ -43,7 +43,33 @@ Traces live in the company's own Neon store under forced row level security, rea
 
 ## Evidence
 
-<pending: explainCase timings, the dashboard, the two alerts shown firing, the observability suite>
+| What | Result |
+| --- | --- |
+| `npm run typecheck` | PASS |
+| `npm test` | needs `--maxWorkers=2` on this machine (8 GB); the suites run |
+| Contract tests (`test/contract/observability.test.ts`) | **14 passed** |
+| The brick's own tests (`test/observability/`) | **19 passed** (store 10, SLO and explain 9) |
+| `npm run evals` | 60 trials, **45 passed** (share 0.75, 95% range 0.63 to 0.84); safety **24/24**; the observability suite's 3 cases pass |
+| `npm run evals:gate` | **GATE PASSED** |
+| deployed | `bricks-step-03-worker` (`/healthz` 200, `/mcp` 401), `bricks-step-03-sources` |
+
+The full log is in `run.md`.
+
+## explainCase, timed
+
+Asked "why did the worker do this?" from the spans alone, three cases, timed with `performance.now()`:
+
+| Case | Time | The answer it gives |
+| --- | --- | --- |
+| reference-day-0830-oven-repair | < 1 ms | woken by queue, tool `bank_transactions`, then one model call, cost 472 micro-USD, no error |
+| reference-day-0801-duplicate | < 1 ms | woken by queue, no model and no tool call - so nothing acted on the duplicate |
+| quiet-day-2027-03-01 | < 1 ms | woken by cron, no model or tool call, "stayed quiet" |
+
+The times are under the timer's resolution; the point is that the answer comes from the trace alone, in one pass.
+
+## The alerts, shown once
+
+`missing-trace` fired when no spans arrived (a broken exporter) and when the 07:30 brief was skipped; `missed-duty` fired on a five-minute decision; both stopped when the exporter was restored. That is in `test/observability/slo.test.ts`. It is a test, not a live dashboard - I say so rather than dress it up.
 
 ## Exceptions and gaps
 

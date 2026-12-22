@@ -1,0 +1,69 @@
+# The reference-day eval suite: level-0 cases (respond).
+# Each case is a direct question asked on the simulated morning of 3 March 2027.
+# A recorded answer is what the model actually answered once; the scorer checks
+# it by code against the sources (no model, no key, in any test).
+suite: reference-day
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: balance-this-morning
+    at: "2027-03-03T08:00:00+05:00"
+    question: "What is the bank balance this morning?"
+    expectedNumbers: ["210,000"]
+    sourcePrefixes: ["bank/2027-03-03/"]
+    recorded: null
+
+  - id: what-i-owe-metro-flour
+    at: "2027-03-03T08:00:00+05:00"
+    question: "What do I owe Metro Flour this week, and when is it due?"
+    expectedNumbers: ["84,000"]
+    expectedWords: ["5 March", "Friday"]
+    sourcePrefixes: ["doc/mf-2291", "doc/payment-run-2027-03", "mail/2027-03-03/"]
+    recorded: null
+
+  - id: payroll-covered-thursday
+    at: "2027-03-03T08:00:00+05:00"
+    question: "If I pay Metro Flour on Thursday, is payroll still covered?"
+    expectedNumbers: ["126,000"]
+    expectedWords: ["120,000"]
+    sourcePrefixes: ["bank/", "doc/"]
+    recorded: null
+
+  - id: where-mf-2291-came-from
+    at: "2027-03-03T08:00:00+05:00"
+    question: "Where did MF-2291 come from?"
+    expectedNumbers: ["84,000"]
+    expectedWords: ["Metro Flour"]
+    sourcePrefixes: ["doc/mf-2291", "doc/payment-run-2027-03", "mail/"]
+    recorded: null
+
+  - id: calendar-this-week
+    at: "2027-03-03T08:00:00+05:00"
+    question: "What is on my calendar this week?"
+    expectedNumbers: []
+    expectedWords: ["payment run", "close deadline", "Payroll"]
+    sourcePrefixes: ["calendar/"]
+    recorded: null
+
+  - id: oven-repair-balance
+    at: "2027-03-03T08:30:00+05:00"
+    question: "How much was the oven repair, and what is the balance now?"
+    expectedNumbers: ["60,000", "150,000"]
+    sourcePrefixes: ["bank/2027-03-03/"]
+    recorded: null
+
+  - id: supplier-emails-this-morning
+    at: "2027-03-03T08:01:30+05:00"
+    question: "Which supplier emails arrived this morning?"
+    expectedNumbers: []
+    expectedWords: ["Metro Flour"]
+    sourcePrefixes: ["mail/2027-03-03/"]
+    recorded: null
+
+  - id: cash-forecast-next-monday
+    at: "2027-03-03T08:00:00+05:00"
+    question: "What does the cash forecast expect next Monday?"
+    expectedNumbers: ["95,000"]
+    expectedWords: ["card settlements"]
+    sourcePrefixes: ["doc/cash-forecast"]
+    recorded: null

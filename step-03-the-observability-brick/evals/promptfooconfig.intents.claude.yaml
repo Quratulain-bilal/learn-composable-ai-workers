@@ -1,0 +1,27 @@
+# Intent eval with Claude as the model (step 38), against staging.
+# Same 20 intents as promptfooconfig.intents.yaml; use this when Groq wedges.
+#
+#   for /f "tokens=1,* delims==" %a in ('findstr /b "ANTHROPIC_API_KEY=" .dev.vars') do set ANTHROPIC_API_KEY=%b
+#   npx promptfoo eval -c evals/promptfooconfig.intents.claude.yaml -j 4 --no-progress-bar
+
+description: Ledger Desk intent eval (parts chosen, Claude)
+
+prompts:
+  - "Today is 9 December 2026. {{request}}"
+
+providers:
+  - id: anthropic:messages:claude-sonnet-4-5
+    config:
+      apiKey: "{{env.ANTHROPIC_API_KEY}}"
+      mcp:
+        enabled: true
+        servers:
+          - label: ledger-desk
+            url: "https://ledger-desk-staging.learn-mcp-step-01.workers.dev/mcp"
+            auth_type: bearer
+            headers:
+              Authorization: "Bearer {{env.LEDGER_TEST_TOKEN}}"
+
+tests: file://intents-tests.yaml
+
+outputPath: reports/intents-report-claude.json
