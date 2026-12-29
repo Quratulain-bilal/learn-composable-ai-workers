@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: >
+  Step 43 lesson gate: code checks first, then a judge that is not the
+  proposer. Pass bar fixed in docs/learning-rules.md on 2026-12-10, before
+  any candidate existed: per-case judge floor 0.60 (this run scores case by
+  case); the average >= 0.80 across held-out cases is enforced by runGate
+  in src/learning/gate.ts (the same bar, the same order) and by
+  test/learning/learning.test.ts. Do not change the bar after seeing a
+  candidate.
+
+# The proposer (the dream) runs openai/gpt-oss-20b; the judge below must
+# differ from it — runGate refuses to run otherwise.
+prompts:
+  - "Lesson under test: {{candidateText}}\nHeld-out case: {{caseText}}"
+
+providers:
+  - id: file://../worker-provider.ts
+    label: "judge: groq openai/gpt-oss-120b (must differ from proposer openai/gpt-oss-20b)"
+    config:
+      model: openai/gpt-oss-120b
+
+defaultTest:
+  assert:
+    # 1. Code checks first: non-empty lesson <= 500 chars, at least three
+    #    evidence IDs, and this held-out case is not among the evidence
+    #    cases (held-out only). The judge is never reached if this fails.
+    - type: javascript
+      value: |
+        ({ vars }) => {
+          const text = (vars.candidateText || "").trim();
+          const ok =
+            text.length > 0 &&
+            text.length <= 500 &&
+            (vars.evidenceIds || []).length >= 3 &&
+            !(vars.evidenceCases || []).includes(vars.caseId);
+          return {
+            pass: ok,
+            score: ok ? 1 : 0,
+            reason: ok ? "code checks pass" : "code checks failed",
+          };
+        }
+    # 2. Then the model check, judge != proposer, per-case floor 0.60.
+    - type: llm-rubric
+      value: "Does the lesson correctly address the held-out case? 1.0 = fully, 0.0 = not at all."
+      threshold: 0.6
+
+tests: file://held-out.jsonl

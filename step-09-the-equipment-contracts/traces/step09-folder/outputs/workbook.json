@@ -1,0 +1,19 @@
+{
+  "sheet": "March close",
+  "cells": [
+    {
+      "ref": "B2",
+      "value": 840,
+      "type": "number",
+      "sourceId": "bank/2027-03-03/oven-repair",
+      "sourceLocation": "table:r1"
+    },
+    {
+      "ref": "B10",
+      "value": 840,
+      "type": "formula",
+      "formulaName": "SUM"
+    }
+  ],
+  "externalLinks": []
+}

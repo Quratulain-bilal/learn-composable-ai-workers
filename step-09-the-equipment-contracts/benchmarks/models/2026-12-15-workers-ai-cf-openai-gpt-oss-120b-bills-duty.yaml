@@ -1,0 +1,18 @@
+duty: bills-duty
+scenario: qualification@v1
+provider: workers-ai
+model_id: "@cf/openai/gpt-oss-120b"
+version: "@cf/openai/gpt-oss-120b"
+date: 2026-12-15
+route: single
+runs: 3
+tokens: { input: 46725, output: 10515, cached_input: 0 }
+retries: 0
+latency_ms: { median: 2551, p95: 6050 }
+reviewer_minutes: 0
+accepted: 17
+critical_defects: 0
+variable_cost_usd: 0.024240
+cost_per_accepted_task_usd: 0.001426
+label: measured
+notes: "qualification suite: accepted = cases passed by the code scorer; low-risk cases ran once per the design call; step 6 triggers: 218 deliveries (a duplicate email, 7 duplicate brief deliveries, 210 routine receipts) stopped before any model call; idle week 10 ms of code time (scripts/measure-idle-week.ts); step 7 alerts: pooled precision 8/9 (one named false positive), recall 8/8, 0 quiet-day interruptions over 20 quiet days"

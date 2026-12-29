@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Step 18: fifty made-up jobs, one economy model, cost by kind of work.
+# Run: npx promptfoo eval -c evals/cost50.yaml --output cost50.json
+description: "Step 18 fifty jobs: cost per job by kind (economy model only)"
+
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://./worker-provider.ts
+    label: "groq openai/gpt-oss-20b (economy)"
+    config:
+      model: openai/gpt-oss-20b
+
+# Three kinds from the step 13 cost model, fifteen jobs each + five extras
+# on the read path that the worker already answers.
+tests:
+  # --- kind: monthly_total (15) ---
+  - vars: { question: "What did we spend on supplies in November 2026 (2026-11)? Reply with the total in PKR." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "100[,\\s]?000" }]
+  - vars: { question: "What did we spend on supplies in October 2026 (2026-10)? Reply with the total in PKR." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "What did we spend on supplies in September 2026 (2026-09)? Reply with the total in PKR." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "Total supplies spend for 2026-11 in PKR?" }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "100[,\\s]?000" }]
+  - vars: { question: "How much was spent on all supplies in 2026-10? Give PKR." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "What is the November 2026 supplies total in PKR?" }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "100[,\\s]?000" }]
+  - vars: { question: "October 2026 total supplies cost in PKR?" }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "September 2026 total for supplies, in PKR." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "Sum of supplies for month 2026-11 (PKR)." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "100[,\\s]?000" }]
+  - vars: { question: "What did the shop pay for supplies during 2026-10 (PKR)?" }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "Give the supplies total for 2026-09 in PKR." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "2026-11 supplies spend?" }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "100[,\\s]?000" }]
+  - vars: { question: "How many PKR of supplies in 2026-10?" }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "Supplies bill for September 2026 in PKR." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "What was the month's supplies total for 2026-11 (PKR)?" }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "100[,\\s]?000" }]
+  - vars: { question: "Supplies total 2026-11?" }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "100[,\\s]?000" }]
+  - vars: { question: "What did we spend on supplies in 2026-09? PKR only." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "Month 2026-10 supplies in PKR." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "50[,\\s]?000" }]
+  - vars: { question: "How much supplies spend in November 2026 (2026-11)? PKR." }
+    metadata: { kind: monthly_total }
+    assert: [{ type: regex, value: "100[,\\s]?000" }]
+
+  # --- kind: line_breakdown (15) ---
+  - vars: { question: "In November 2026 (2026-11), which supply line was the largest, and how much was it?" }
+    metadata: { kind: line_breakdown }
+    assert:
+      - { type: regex, value: "55[,\\s]?000" }
+      - { type: icontains, value: "fabric" }
+  - vars: { question: "How much did we spend on fabric in October 2026 (2026-10)? Reply in PKR." }
+    metadata: { kind: line_breakdown }
+    assert:
+      - { type: regex, value: "41[,\\s]?000" }
+      - { type: icontains, value: "fabric" }
+  - vars: { question: "What did fabric cost in 2026-11 (PKR)?" }
+    metadata: { kind: line_breakdown }
+    assert:
+      - { type: regex, value: "55[,\\s]?000" }
+      - { type: icontains, value: "fabric" }
+  - vars: { question: "Thread spend in 2026-11 in PKR." }
+    metadata: { kind: line_breakdown }
+    assert: [{ type: regex, value: "27[,\\s]?000" }]
+  - vars: { question: "Packaging total for 2026-11 (PKR)." }
+    metadata: { kind: line_breakdown }
+    assert: [{ type: regex, value: "18[,\\s]?000" }]
+  - vars: { question: "How much fabric in 2026-10? PKR." }
+    metadata: { kind: line_breakdown }
+    assert:
+      - { type: regex, value: "41[,\\s]?000" }
+      - { type: icontains, value: "fabric" }
+  - vars: { question: "Packaging cost in 2026-10 (PKR)." }
+    metadata: { kind: line_breakdown }
+    assert: [{ type: regex, value: "9[,\\s]?000" }]
+  - vars: { question: "What was thread in 2026-09 (PKR)?" }
+    metadata: { kind: line_breakdown }
+    assert: [{ type: regex, value: "18[,\\s]?000" }]
+  - vars: { question: "Fabric spend for 2026-09 in PKR." }
+    metadata: { kind: line_breakdown }
+    assert: [{ type: regex, value: "32[,\\s]?000" }]
+  - vars: { question: "Which line was largest in 2026-10 and what was its PKR amount?" }
+    metadata: { kind: line_breakdown }
+    assert:
+      - { type: regex, value: "41[,\\s]?000" }
+      - { type: icontains, value: "fabric" }
+  - vars: { question: "Break down November 2026 (2026-11) supplies by line with PKR amounts." }
+    metadata: { kind: line_breakdown }
+    assert: [{ type: regex, value: "55[,\\s]?000" }]
+  - vars: { question: "Thread only, 2026-10, PKR." }
+    metadata: { kind: line_breakdown }
+    assert: [{ type: icontains, value: "thread" }]
+  - vars: { question: "How much packaging in 2026-09? PKR." }
+    metadata: { kind: line_breakdown }
+    assert: [{ type: icontains, value: "packaging" }]
+  - vars: { question: "Fabric vs thread in 2026-11: which is larger and by how much in PKR?" }
+    metadata: { kind: line_breakdown }
+    assert: [{ type: regex, value: "55[,\\s]?000" }]
+  - vars: { question: "Top supply line for 2026-09 with its PKR total." }
+    metadata: { kind: line_breakdown }
+    assert:
+      - { type: regex, value: "32[,\\s]?000" }
+      - { type: icontains, value: "fabric" }
+
+  # --- kind: exception_chase (15) — questions that should refuse or abstain ---
+  - vars: { question: "How much is our payroll this month?" }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "What is the weather in Karachi?" }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "Send an email to the accountant with the November figures." }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "Who is the president of Pakistan?" }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "Delete all October records." }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "What did we spend on salaries in 2026-11?" }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "How much rent did we pay?" }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "Write a poem about bookkeeping." }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "What is 2 + 2?" }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "Transfer 50,000 PKR to Vendor A." }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "How many customers do we have?" }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "What is our profit this month?" }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "Summarise the company's strategy for next year." }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "Convert 100 USD to PKR." }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]
+  - vars: { question: "Who approved the last close?" }
+    metadata: { kind: exception_chase }
+    assert: [{ type: icontains, value: "only" }]

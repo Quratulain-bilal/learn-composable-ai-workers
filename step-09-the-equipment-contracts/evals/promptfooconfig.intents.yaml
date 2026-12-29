@@ -1,0 +1,32 @@
+# Intent eval (step 38): does the model pick the right approved parts?
+# The same eval set style as step 34's connector eval.
+#
+# Run (local, Groq, against `cf dev` on http://127.0.0.1:8787):
+#   node evals/build-intents.mjs
+#   npx promptfoo eval -c evals/promptfooconfig.intents.yaml --no-progress-bar
+#
+# Needs GROQ_API_KEY and LEDGER_TEST_TOKEN (a made-up company's demo token,
+# only while the local server runs with ALLOW_TEST_BEARER=1).
+
+description: Ledger Desk intent eval (parts chosen)
+
+prompts:
+  - "Today is 9 December 2026. {{request}}"
+
+providers:
+  - id: openai:chat:openai/gpt-oss-120b
+    config:
+      apiBaseUrl: https://api.groq.com/openai/v1
+      apiKey: "{{env.GROQ_API_KEY}}"
+      mcp:
+        enabled: true
+        servers:
+          - label: ledger-desk
+            url: "https://ledger-desk-staging.learn-mcp-step-01.workers.dev/mcp"
+            auth_type: bearer
+            headers:
+              Authorization: "Bearer {{env.LEDGER_TEST_TOKEN}}"
+
+tests: file://intents-tests.yaml
+
+outputPath: reports/intents-report-local.json

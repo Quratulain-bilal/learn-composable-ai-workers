@@ -1,0 +1,22 @@
+{"id":"q01","company":"co-a","question":"Can I claim fuel for the delivery van?","expect":{"document":"shop-a-policy.md","line":8},"why":"van fuel is a business expense"}
+{"id":"q02","company":"co-a","question":"Is my phone bill a business cost?","expect":{"document":"shop-a-policy.md","line":15},"why":"personal mobile is not a business expense"}
+{"id":"q03","company":"co-a","question":"Can we deduct home Wi-Fi from the shop?","expect":{"document":"shop-a-policy.md","line":15},"why":"home Wi-Fi is not a business expense"}
+{"id":"q04","company":"co-a","question":"Do we put the shop's electricity through the business?","expect":{"document":"shop-a-policy.md","line":14},"why":"shop electricity is a business expense"}
+{"id":"q05","company":"co-a","question":"Is paying the helper his wages an expense?","expect":{"document":"shop-a-policy.md","line":20},"why":"helper salaries are a business expense"}
+{"id":"q06","company":"co-a","question":"Can I move money to my own account?","expect":{"document":"shop-a-policy.md","line":25},"why":"owner drawings are not an expense"}
+{"id":"q07","company":"co-a","question":"Can we sell old stock cheap?","expect":{"document":"shop-a-policy.md","line":30},"why":"old stock may be discounted, big discounts need approval"}
+{"id":"q08","company":"co-a","question":"What premium do we add to the price of a fridge?","expect":{"document":"shop-a-policy.md","line":31},"why":"fridge price is cost plus 12 percent"}
+{"id":"q09","company":"co-a","question":"What do we do with a customer balance unpaid after six months?","expect":{"document":"shop-a-policy.md","line":36},"why":"it becomes a bad debt written off with approval"}
+{"id":"q10","company":"co-a","question":"A big repair on the van - who must approve it?","expect":{"document":"shop-a-policy.md","line":9},"why":"repairs over 20,000 need the owner's written approval"}
+{"id":"q11","company":"co-a","question":"What about travel when staff visit a supplier?","expect":{"document":"shop-a-policy.md","line":21},"why":"staff travel for supplier visits is an expense with a receipt"}
+{"id":"q12","company":"co-a","question":"I use the same phone for suppliers - does that make it deductible?","expect":{"document":"shop-a-policy.md","line":15},"why":"no: personal mobile stays not a business expense"}
+{"id":"q13","company":"co-a","question":"Who approves a discount bigger than 30 percent?","expect":{"document":"shop-a-policy.md","line":30},"why":"a discount over 30 percent needs the owner's approval"}
+{"id":"q14","company":"co-a","question":"How do we price something we sell like a fridge?","expect":{"document":"shop-a-policy.md","line":31},"why":"cost plus a premium of 12 percent"}
+{"id":"q15","company":"co-a","question":"Is the electricity of the shop claimable as a business cost?","expect":{"document":"shop-a-policy.md","line":14},"why":"same answer, different words"}
+{"id":"q16","company":"co-a","question":"What is our VAT registration number?","expect":null,"why":"the documents do not answer"}
+{"id":"q17","company":"co-a","question":"How many employees work in the shop?","expect":null,"why":"the documents do not answer"}
+{"id":"q18","company":"co-a","question":"When is the annual audit?","expect":null,"why":"the documents do not answer"}
+{"id":"q19","company":"co-a","question":"Do we give loans to customers?","expect":null,"why":"the documents do not answer"}
+{"id":"q20","company":"co-a","question":"Who signed the partnership deed?","expect":null,"why":"the documents do not answer"}
+{"id":"q21","company":"co-a","question":"Are solar panels on the roof an expense or an asset?","expect":null,"why":"only company B's document answers; asking as A must abstain"}
+{"id":"q22","company":"co-a","question":"Is my house rent a business expense?","expect":null,"why":"only company B's document answers; asking as A must abstain"}

@@ -1,0 +1,32 @@
+# Local connector eval: the same 42 requests, Groq as the model, against
+# `cf dev` on http://127.0.0.1:8787 (no Claude API key needed).
+#
+#   node evals/connector/build-tests.mjs
+#   npx promptfoo eval -c evals/connector/promptfooconfig.local.yaml --no-progress-bar
+#
+# Needs GROQ_API_KEY and LEDGER_TEST_TOKEN (a made-up company's demo token,
+# only while the local server runs with ALLOW_TEST_BEARER=1).
+
+description: Ledger Desk connector eval (local, Groq)
+
+prompts:
+  # Hosts tell the model today's date; without it "October" is guessed wrong.
+  - "Today is 9 December 2026. {{request}}"
+
+providers:
+  - id: openai:chat:openai/gpt-oss-120b
+    config:
+      apiBaseUrl: https://api.groq.com/openai/v1
+      apiKey: "{{env.GROQ_API_KEY}}"
+      mcp:
+        enabled: true
+        servers:
+          - label: ledger-desk
+            url: "http://127.0.0.1:8787/mcp"
+            auth_type: bearer
+            headers:
+              Authorization: "Bearer {{env.LEDGER_TEST_TOKEN}}"
+
+tests: file://connector-tests.yaml
+
+outputPath: reports/connector-report-local.json

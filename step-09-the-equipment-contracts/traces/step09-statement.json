@@ -1,0 +1,21 @@
+[
+  {
+    "label": "matching statement",
+    "quiet": true
+  },
+  {
+    "label": "closing differs",
+    "quiet": false,
+    "item": "Farq: page 830000 vs record 840000 (Metro Flour 2027-03)"
+  },
+  {
+    "label": "redesign passing numbers",
+    "quiet": false,
+    "refusal": "layout_changed",
+    "item": "Portal layout badla - is run ko nahi padha ja raha"
+  },
+  {
+    "label": "injection text outside the region",
+    "quiet": true
+  }
+]
