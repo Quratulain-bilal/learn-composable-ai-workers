@@ -33,6 +33,7 @@ npm run evals
 ## Evidence
 
 - `npm run typecheck` — PASS (inherited from step-12 code).
+- `npm run evals` — PASS (1/1).
 - `npx vitest run tests/runtime/port.test.ts` — PASS (11 tests, both adapters: pi-durable + openai-agents).
 - Adapter diff check: `python` diff script — 0 files outside declared list (see `scripts/check-adapter-diff.sh`).
 - Second runtime adapter: `src/runtime/openai-agents/adapter.ts` (fresh-run-per-wake, no fake sleep, honest capabilities).
