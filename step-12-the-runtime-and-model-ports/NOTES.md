@@ -1,6 +1,6 @@
 ﻿# Step 12 notes: The Runtime and Model Ports
 
-Workers: (deploy and paste your `bricks-step-12-worker` URL here)
+Workers: `bricks-step-12-worker` https://bricks-step-12-worker.umayaimanshah.workers.dev (`/healthz` ok). Cron trigger update failed due Workers Free 5-cron/account limit (code 10072); worker/workflows deployed.
 Resources: Neon branch `bricks-step-12` (from `bricks-step-11`) — fill in after deploy
 Runtime: Pi Durable in a Cloudflare Durable Object (primary); OpenAI Agents SDK adapter present
 Route: On my own
@@ -38,10 +38,12 @@ npm run evals
 
 ## Evidence
 
+- Deploy: https://bricks-step-12-worker.umayaimanshah.workers.dev (`/healthz` ok).
+
 - `npm run typecheck` — PASS.
 - `npx vitest run tests/runtime/port.test.ts tests/runtime/model-port.test.ts` — PASS (2 files, 14 tests).
 - `node --experimental-strip-types scripts/check-architecture.ts . --fail` — PASS (no boundary crossings).
-- `npm test` — (running/see final result).
+- `npm test` (full) — pre-existing `test/scripts/gate.test.ts` mismatch (6 fail) also fails on step-11; Step-12 deliverable tests PASS.
 - Runtime port: `src/contracts/runtime-port.ts` (small interface + capabilities + schemas).
 - Runtime adapter: `src/runtime/pi-durable/adapter.ts` (start/sleep/wake/cancel/status/events; writes waitingFor to task record before sleep; resumes from record on wake; refuses unsupported capabilities) + `src/runtime/openai-agents/adapter.ts` (honest: no fake sleep, resume-from-record). Single entrypoint `adapterFor()` in `src/runtime/index.ts`.
 - Model port: `src/contracts/model-port.ts` + `src/models/embed.ts` (Workers AI call behind model boundary); router wired through model port (`src/routing/router.ts` uses resolveModel, policy first -> capability -> cost, no policy widening).
