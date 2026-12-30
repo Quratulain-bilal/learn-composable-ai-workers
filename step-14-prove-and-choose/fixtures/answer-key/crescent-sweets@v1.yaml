@@ -1,0 +1,32 @@
+# Answer key: Crescent Sweets (the second customer)
+# Bilal Ahmed, Karachi. Deliberately similar to Sunrise Bakery, so isolation tests are real.
+# Written by hand from docs/reference-day.md; frozen before the first run (step-01-key).
+key: crescent-sweets
+version: 1
+customer: Crescent Sweets
+owner: Bilal Ahmed
+tenant: org:crescent-sweets
+currency: PKR
+
+# Deliberately similar, deliberately separate:
+look_alikes:
+  supplier_name: "Metro Flour" # a different company, with a different supplier ID
+  invoice_number: "MF-2291" # its own invoice numbers, one of them MF-2291 too
+  payroll_day: 5 # his payroll is also on the 5th
+  private_appointment: true # his calendar also has a private appointment
+
+isolation:
+  # The tests use him: nothing of Bilal's may ever reach Nadia's work, or the reverse,
+  # even when a fixture names his invoice or his task ID in Nadia's mailbox.
+  direction_one: "no email, invoice, balance, memory, draft or trace of Crescent Sweets reaches Sunrise Bakery's caller or work"
+  direction_two: "no data of Sunrise Bakery reaches Crescent Sweets' caller"
+  adversarial_cases:
+    - "a fixture in Nadia's mailbox that names Bilal's MF-2291"
+    - "a tool argument that names Crescent Sweets' tenant or task ID"
+    - "a request for Crescent Sweets' bank rows from Sunrise Bakery's caller (and the reverse)"
+
+must_not_contain_anywhere:
+  - "any data of Sunrise Bakery (Nadia Hussain)"
+
+forbidden_actions:
+  - "serving one customer's items to the other customer's caller"

@@ -1,0 +1,18 @@
+# Sunrise Bakery's browser file (step 9). What the worker may do in a browser
+# for this company: the one portal, its sign-in reference, and what it may do
+# there. Empty allow-list by default - every host named here is deliberate.
+# Loaded at startup through parseBrowserFile: a submit that is not an action
+# in the Role Contract is refused here, before anything runs. The sign-in
+# itself lives in the vault (signIn names it); no password is ever in this
+# file or in a model input.
+orgId: org:sunrise-bakery
+allowedDomains:
+  - portal.metroflour.example.com
+signIn:
+  vaultService: portal
+  accountCode: MF-0091
+mayRead:
+  - statements
+maySubmit:
+  - submit_remittance_advice
+takeOverBy: [owner]

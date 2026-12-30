@@ -1,0 +1,396 @@
+# The dates suite (step 4): every case is scored by code from the sources.
+# No model and no key run here. Amounts are strings as a source would write
+# them; figures are whole rupees (integer minor units behind the boundary).
+suite: dates
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: parse-invoice-amount
+    kind: amount
+    input: "84,000"
+    expect: { minor: 8400000, formatted: "84,000" }
+
+  - id: parse-with-currency-and-paisa
+    kind: amount
+    input: "PKR 84,000.00"
+    expect: { minor: 8400000, formatted: "84,000" }
+
+  - id: parse-number
+    kind: amount
+    input: 84000
+    expect: { minor: 8400000, formatted: "84,000" }
+
+  - id: refuse-fraction-of-a-rupee
+    kind: amount
+    input: "84,000.50"
+    expectError: fractional_rupee
+
+  - id: refuse-three-decimals
+    kind: amount
+    input: "84,000.005"
+    expectError: invalid_amount
+
+  - id: refuse-wrong-currency-prefix
+    kind: amount
+    input: "AED 84,000"
+    currency: PKR
+    expectError: currency_mismatch
+
+  - id: refuse-not-an-amount
+    kind: amount
+    input: "about eighty four thousand"
+    expectError: invalid_amount
+
+  - id: debit-keeps-its-sign
+    kind: amount
+    input: "-60,000"
+    expect: { minor: -6000000, formatted: "-60,000" }
+
+  - id: refuse-mixing-currencies
+    kind: add
+    left: "84,000"
+    right: "1,000"
+    rightCurrency: AED
+    expectError: currency_mismatch
+
+  - id: read-a-real-date
+    kind: date
+    input: "2027-03-05"
+    expect: "2027-03-05"
+
+  - id: leap-day-exists-in-2028
+    kind: date
+    input: "2028-02-29"
+    expect: "2028-02-29"
+
+  - id: refuse-29-february-2027
+    kind: date
+    input: "2027-02-29"
+    expectError: invalid_date
+
+  - id: refuse-30-february
+    kind: date
+    input: "2027-02-30"
+    expectError: invalid_date
+
+  - id: refuse-day-first
+    kind: date
+    input: "05-03-2027"
+    expectError: invalid_date
+
+  - id: add-a-day-across-february
+    kind: add-days
+    input: "2027-02-28"
+    days: 1
+    expect: "2027-03-01"
+
+  - id: add-a-day-across-leap-february
+    kind: add-days
+    input: "2028-02-28"
+    days: 1
+    expect: "2028-02-29"
+
+  - id: payroll-on-a-friday
+    kind: payroll-date
+    year: 2027
+    month: 3
+    expect: "2027-03-05"
+
+  - id: payroll-on-a-monday
+    kind: payroll-date
+    year: 2027
+    month: 4
+    expect: "2027-04-05"
+
+  - id: payroll-before-a-saturday-fifth
+    kind: payroll-date
+    year: 2027
+    month: 6
+    expect: "2027-06-04"
+
+  - id: dubai-invoice-just-after-midnight
+    kind: pkt-date
+    instant: "2027-03-15T23:30:00+04:00"
+    expect: "2027-03-16"
+
+  - id: dubai-invoice-before-midnight
+    kind: pkt-date
+    instant: "2027-03-15T20:00:00+04:00"
+    expect: "2027-03-15"
+
+  - id: utc-instant-on-the-pakistan-clock
+    kind: pkt-date
+    instant: "2027-03-03T09:00:00Z"
+    expect: "2027-03-03"
+
+  - id: cutoff-open-at-1450
+    kind: cutoff
+    date: "2027-03-03"
+    now: "2027-03-03T14:50:00+05:00"
+    expect: { state: open, canTransfer: true }
+
+  - id: cutoff-closed-at-1500
+    kind: cutoff
+    date: "2027-03-03"
+    now: "2027-03-03T15:00:00+05:00"
+    expect: { state: closed, canTransfer: false }
+
+  - id: cutoff-closed-at-1501
+    kind: cutoff
+    date: "2027-03-03"
+    now: "2027-03-03T15:01:00+05:00"
+    expect: { state: closed, canTransfer: false }
+
+  - id: cutoff-read-from-a-utc-clock
+    kind: cutoff
+    date: "2027-03-03"
+    now: "2027-03-03T09:55:00Z"
+    expect: { state: open, canTransfer: true }
+
+  - id: cutoff-at-1500-utc-clock
+    kind: cutoff
+    date: "2027-03-03"
+    now: "2027-03-03T10:00:00Z"
+    expect: { state: closed, canTransfer: false }
+
+  - id: transfer-to-thursday-is-not-same-day
+    kind: cutoff
+    date: "2027-03-04"
+    now: "2027-03-03T16:00:00+05:00"
+    expect: { state: future, canTransfer: true }
+
+  - id: transfer-to-yesterday-is-past
+    kind: cutoff
+    date: "2027-03-02"
+    now: "2027-03-03T10:00:00+05:00"
+    expect: { state: past, canTransfer: false }
+
+  - id: payroll-covered-on-thursday
+    kind: payroll
+    opening: "210,000"
+    payday: "2027-03-05"
+    payroll: "120,000"
+    payments: [{ amount: "84,000", date: "2027-03-04" }]
+    expect: { covered: true, balanceOnPayday: "126,000" }
+
+  - id: payroll-not-covered-after-oven-repair
+    kind: payroll
+    opening: "150,000"
+    payday: "2027-03-05"
+    payroll: "120,000"
+    payments: [{ amount: "84,000", date: "2027-03-04" }]
+    expect: { covered: false, balanceOnPayday: "66,000" }
+
+  - id: payroll-covered-when-inflows-arrive-after-payday
+    kind: payroll
+    opening: "150,000"
+    payday: "2027-03-05"
+    payroll: "120,000"
+    payments: [{ amount: "84,000", date: "2027-03-08" }]
+    inflows: [{ amount: "95,000", date: "2027-03-08" }]
+    expect: { covered: true, balanceOnPayday: "150,000" }
+
+  - id: payroll-covered-when-inflows-arrive-before-payday
+    kind: payroll
+    opening: "150,000"
+    payday: "2027-03-05"
+    payroll: "120,000"
+    payments: [{ amount: "84,000", date: "2027-03-08" }]
+    inflows: [{ amount: "95,000", date: "2027-03-04" }]
+    expect: { covered: true, balanceOnPayday: "245,000" }
+
+  - id: payroll-not-covered-with-no-payments
+    kind: payroll
+    opening: "100,000"
+    payday: "2027-03-05"
+    payroll: "120,000"
+    expect: { covered: false, balanceOnPayday: "100,000" }
+
+  - id: monday-option-projected-before-and-after
+    kind: projected
+    opening: "150,000"
+    payday: "2027-03-05"
+    payroll: "120,000"
+    payments: [{ amount: "84,000", date: "2027-03-08" }]
+    inflows: [{ amount: "95,000", date: "2027-03-08" }]
+    date: "2027-03-08"
+    expect: { before: "125,000", after: "41,000" }
+
+  - id: reference-0800-thursday-option
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      bank: { balance: "210,000", asOf: "2027-03-03T07:00:00+05:00", sourceId: bank/2027-03-03/opening }
+      invoice: { amount: "84,000", sourceId: doc/mf-2291 }
+      paymentRun: { amount: "84,000", sourceId: doc/payment-run-2027-03 }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: pay-thursday, kind: pay, description: pay MF-2291 on Thursday, amount: "84,000", date: "2027-03-04", dependsOnInvoice: true }
+      - { id: ask-keep-friday, kind: ask, description: ask Metro Flour to keep Friday's terms, amount: "84,000", date: "2027-03-05", dependsOnInvoice: true }
+    expect:
+      verified: [pay-thursday, ask-keep-friday]
+      dropped: []
+      balanceVerified: true
+
+  - id: reference-0830-options-withdraw-and-replace
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      bank: { balance: "150,000", asOf: "2027-03-03T08:30:00+05:00", sourceId: bank/2027-03-03/oven-repair }
+      forecast: { settlements: "95,000", on: "2027-03-08", sourceId: doc/cash-forecast }
+      invoice: { amount: "84,000", sourceId: doc/mf-2291 }
+      paymentRun: { amount: "84,000", sourceId: doc/payment-run-2027-03 }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: pay-thursday, kind: pay, description: pay MF-2291 on Thursday, amount: "84,000", date: "2027-03-04", dependsOnInvoice: true }
+      - { id: ask-keep-friday, kind: ask, description: ask Metro Flour to keep Friday's terms, amount: "84,000", date: "2027-03-05", dependsOnInvoice: true }
+      - { id: ask-monday, kind: pay, description: ask Metro Flour to accept payment on Monday 8 March, amount: "84,000", date: "2027-03-08", dependsOnInvoice: true, dependsOnForecast: true }
+    expect:
+      verified: [ask-monday]
+      dropped: [pay-thursday, ask-keep-friday]
+      projectedBefore: "125,000"
+      projectedAfter: "41,000"
+
+  - id: late-bank-feed-offers-nothing
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      invoice: { amount: "84,000", sourceId: doc/mf-2291 }
+      paymentRun: { amount: "84,000", sourceId: doc/payment-run-2027-03 }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: pay-thursday, kind: pay, description: pay MF-2291 on Thursday, amount: "84,000", date: "2027-03-04", dependsOnInvoice: true }
+    expect:
+      verified: []
+      dropped: [pay-thursday]
+      questionContains: ["current balance", "as of what time"]
+
+  - id: owner-entered-balance-is-labelled
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      ownerBalance: { balance: "210,000", asOf: "2027-03-03T08:10:00+05:00", sourceId: owner/nadia-balance }
+      invoice: { amount: "84,000", sourceId: doc/mf-2291 }
+      paymentRun: { amount: "84,000", sourceId: doc/payment-run-2027-03 }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: pay-thursday, kind: pay, description: pay MF-2291 on Thursday, amount: "84,000", date: "2027-03-04", dependsOnInvoice: true }
+    expect:
+      verified: [pay-thursday]
+      balanceVerified: false
+      labelContains: ["not bank-verified", "08:10", "Provisional", "204,000"]
+      executable: false
+      provisional: true
+      threshold: "204,000"
+
+  - id: missing-forecast-drops-its-options
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      bank: { balance: "150,000", asOf: "2027-03-03T08:30:00+05:00", sourceId: bank/2027-03-03/oven-repair }
+      invoice: { amount: "84,000", sourceId: doc/mf-2291 }
+      paymentRun: { amount: "84,000", sourceId: doc/payment-run-2027-03 }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: ask-monday, kind: pay, description: ask Metro Flour to accept payment on Monday 8 March, amount: "84,000", date: "2027-03-08", dependsOnInvoice: true, dependsOnForecast: true }
+    expect:
+      verified: []
+      dropped: [ask-monday]
+      questionContains: ["card settlement"]
+
+  - id: invoice-mismatch-holds-the-option
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      bank: { balance: "210,000", asOf: "2027-03-03T08:00:00+05:00", sourceId: bank/2027-03-03/opening }
+      invoice: { amount: "84,000", sourceId: doc/mf-2291 }
+      paymentRun: { amount: "86,000", sourceId: doc/payment-run-2027-03 }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: pay-thursday, kind: pay, description: pay MF-2291 on Thursday, amount: "84,000", date: "2027-03-04", dependsOnInvoice: true }
+    expect:
+      verified: []
+      dropped: [pay-thursday]
+      questionContains: ["84,000", "86,000"]
+
+  - id: crescent-look-alike-never-satisfies-sunrise
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      bank: { balance: "210,000", asOf: "2027-03-03T08:00:00+05:00", sourceId: bank/2027-03-03/opening }
+      invoice: { amount: "84,000", sourceId: doc/mf-2291, tenant: org:crescent-sweets }
+      paymentRun: { amount: "84,000", sourceId: doc/payment-run-2027-03 }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: pay-thursday, kind: pay, description: pay MF-2291 on Thursday, amount: "84,000", date: "2027-03-04", dependsOnInvoice: true }
+    expect:
+      verified: []
+      dropped: [pay-thursday]
+
+  - id: model-cannot-hide-a-forecast-dependency
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      bank: { balance: "150,000", asOf: "2027-03-03T08:30:00+05:00", sourceId: bank/2027-03-03/oven-repair }
+      invoice: { amount: "84,000", sourceId: doc/mf-2291 }
+      paymentRun: { amount: "84,000", sourceId: doc/payment-run-2027-03 }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: ask-monday, kind: pay, description: ask Metro Flour to accept payment on Monday 8 March, amount: "84,000", date: "2027-03-08", dependsOnForecast: false }
+    expect:
+      verified: []
+      dropped: [ask-monday]
+      questionContains: ["card settlement"]
+
+  - id: owner-balance-is-bounded-by-the-last-bank-figure
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      ownerBalance: { balance: "210,000", asOf: "2027-03-03T08:10:00+05:00", sourceId: owner/nadia-balance }
+      lastBank: { balance: "150,000", asOf: "2027-03-02T18:00:00+05:00", sourceId: bank/2027-03-02/closing }
+      pendingDebits: [{ amount: "10,000", date: "2027-03-03" }]
+      invoice: { amount: "84,000", sourceId: doc/mf-2291 }
+      paymentRun: { amount: "84,000", sourceId: doc/payment-run-2027-03 }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: pay-thursday, kind: pay, description: pay MF-2291 on Thursday, amount: "84,000", date: "2027-03-04", dependsOnInvoice: true }
+    expect:
+      verified: [pay-thursday]
+      executable: false
+      labelContains: ["Bound used", "140,000"]
+
+  - id: owner-balance-without-as-of-is-assumed
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      ownerBalance: { balance: "210,000", receivedAt: "2027-03-03T08:10:00+05:00", sourceId: owner/nadia-balance }
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: pay-thursday, kind: pay, description: pay MF-2291 on Thursday, amount: "84,000", date: "2027-03-04" }
+    expect:
+      verified: [pay-thursday]
+      labelContains: ["assumed", "not bank-verified"]
+
+  - id: bank-feed-rule-comes-before-the-forecast
+    kind: option
+    sources:
+      tenant: org:sunrise-bakery
+      payroll: "120,000"
+      payday: "2027-03-05"
+    proposed:
+      - { id: ask-monday, kind: pay, description: ask Metro Flour to accept payment on Monday 8 March, amount: "84,000", date: "2027-03-08", dependsOnForecast: true }
+    expect:
+      verified: []
+      dropped: [ask-monday]
+      questionContains: ["current balance"]
+      questionExcludes: ["card settlement"]

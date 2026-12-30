@@ -32,7 +32,21 @@ npm run evals
 
 ## Evidence
 
-(fill in after build)
+- `npm run typecheck` — PASS.
+- `npm run evals` — PASS (1/1).
+- `npx vitest run tests/runtime/port.test.ts` — PASS (11/11, both adapters).
+- `npx vitest run tests/drills/drills.test.ts` — PASS (12/12, both adapters). Fixed openai-agents wake idempotency in adapter (integration difference, fixed in adapter).
+- Compare report: `evals/compare.md` / `evals/compare.ts`.
+- Choice/canary: `CHOICE.md`, per-company manifests (`manifests/ledger-desk@0.1.0-sunrise.yaml`, `manifests/ledger-desk@0.1.0-crescent-canary.yaml`), `evals/online/`.
+- Field loop: `evals/FIELD-LOOP.md`.
+- Deploy: blocked by Cloudflare Workers Free limit (10067, 100 DO namespaces/account). Build OK; deploy retry after freeing old workers/namespaces or upgrading plan.
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:
+
 
 ## Reflection
 

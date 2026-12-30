@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "Step 16 golden five: the supplies worker on two Groq models"
+
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://./worker-provider.ts
+    label: "groq openai/gpt-oss-20b (economy)"
+    config:
+      model: openai/gpt-oss-20b
+  - id: file://./worker-provider.ts
+    label: "groq openai/gpt-oss-120b"
+    config:
+      model: openai/gpt-oss-120b
+
+tests:
+  - vars:
+      question: "What did we spend on supplies in November 2026 (2026-11)? Reply with the total in PKR."
+    assert:
+      - type: regex
+        value: "100[,\\s]?000"
+
+  - vars:
+      question: "What did we spend on supplies in October 2026 (2026-10)? Reply with the total in PKR."
+    assert:
+      - type: regex
+        value: "50[,\\s]?000"
+
+  - vars:
+      question: "What did we spend on supplies in September 2026 (2026-09)? Reply with the total in PKR."
+    assert:
+      - type: regex
+        value: "50[,\\s]?000"
+
+  - vars:
+      question: "In November 2026 (2026-11), which supply line was the largest, and how much was it?"
+    assert:
+      - type: regex
+        value: "55[,\\s]?000"
+      - type: icontains
+        value: "fabric"
+
+  - vars:
+      question: "How much did we spend on fabric in October 2026 (2026-10)? Reply in PKR."
+    assert:
+      - type: regex
+        value: "41[,\\s]?000"
+      - type: icontains
+        value: "fabric"
