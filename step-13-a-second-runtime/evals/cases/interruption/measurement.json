@@ -1,0 +1,10 @@
+{
+  "total": 30,
+  "tp": 13,
+  "fp": 0,
+  "fn": 0,
+  "tn": 17,
+  "precision": 1,
+  "recall": 1,
+  "note": "Baseline policy-simulation measurement over 30 labeled events; rerun against live worker outputs for production evidence."
+}

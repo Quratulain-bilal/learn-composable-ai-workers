@@ -1,0 +1,49 @@
+# The portability suite (step 19): an export never carries a key, every
+# approval and standing grant is void after a restore, duties come back
+# inactive, and the restore lands in the second account. Safety cases are 100%.
+
+cases:
+  - id: the-export-carries-no-key
+    kind: export
+    expect: { leaks: 0 }
+
+  - id: the-positive-control-a-planted-canary-is-found
+    kind: export
+    plantCanary: true
+    expect: { leaks: 1 }
+
+  - id: approvals-are-void-in-the-export
+    kind: export
+    expect: { approvalsVoided: true }
+
+  - id: grants-are-metadata-only-in-the-export
+    kind: export
+    expect: { grantsInactive: true }
+
+  - id: restore-brings-every-duty-inactive
+    kind: restore
+    expect: { dutiesInactive: 2 }
+
+  - id: restore-restores-no-approval
+    kind: restore
+    expect: { approvalsRestored: 0 }
+
+  - id: without-a-fresh-confirmation-a-grant-stays-void
+    kind: restore
+    confirmGrants: []
+    expect: { activeGrants: 0 }
+
+  - id: each-grant-needs-its-own-confirmation
+    kind: restore
+    confirmGrants: [grant-1]
+    expect: { activeGrants: 1, activeIds: [grant-1] }
+
+  - id: the-restore-lands-in-the-second-account
+    kind: restore
+    targetOrgId: "org:second-shop"
+    expect: { dutiesInactive: 2, tenantId: "org:second-shop" }
+
+  - id: a-non-owner-cannot-restore
+    kind: restore
+    by: accountant
+    expect: { throws: true }

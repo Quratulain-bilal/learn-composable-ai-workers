@@ -1,0 +1,57 @@
+﻿# Sandbox verification - step 19
+# Reported by Zubaisha, 19 December 2026.
+
+```yaml
+record: sandbox-verification
+version: 1
+date: 2026-12-19
+reproduced_by: Zubaisha
+commit: 8d35ba6
+commit_note: "7 commits behind main at the time of this report (main later reached f3b2fe3)."
+environment:
+  node: "22.20 (project requires Node 24+)"
+  sandbox: "restricted - Wrangler blocked from reading the Worker entry point and writing its log"
+commands:
+  - command: npm install
+    result: PASS
+    detail: "Node version warning; 21 dependency vulnerabilities reported."
+  - command: npm run typecheck
+    result: PASS
+    detail: "exit code 0"
+  - command: npx vitest run --maxWorkers=2
+    result: NOT_RUN
+    detail: >-
+      Cloudflare credential refresh failed: 125 startup errors, no tests ran.
+      A temporary offline config with the AI binding omitted was tried;
+      the sandbox then blocked Wrangler. Temporary config removed afterward.
+    reason: "environment (no Cloudflare credentials; sandbox blocks Wrangler)"
+  - command: npm run gate
+    result: PASS
+    detail: "GATE PASSED"
+  - command: node --experimental-transform-types scripts/replay.ts
+    result: PASS
+    detail: >-
+      decision log: traces/step09-decision-log.json;
+      duplicate: 1; processed: 59; reloaded: 1;
+      model calls: 11; notifications: 11;
+      records: 11 tasks, 11 revisions, 11 drafts.
+not_accessible:
+  - "Deployment signup / MCP client: no account or session credentials in this environment."
+  - "ask_books call: deployment not reachable through the available browser; no authenticated MCP session."
+label: measured (by Zubaisha, reported by her)
+```
+
+## Reading this record
+
+- The gate and the replay do not need Cloudflare credentials; both passed,
+  and the replay numbers match the ones already in `run.md` (59 processed,
+  1 duplicate, 11 model calls, 11 records of each kind).
+- The suite did not fail on an assertion - it never started, because the
+  sandbox has no Cloudflare credentials and blocks Wrangler. Same
+  environmental limit as the live suites; here it stops the whole run.
+- Her earlier full-suite run (18 December, `reports/reproduction@v1.yaml`)
+  passed 1214 tests in an authorized environment. Together the two records
+  say: the code runs green where credentials exist, and gate + replay run
+  green even where they do not.
+- Deployment signup and `ask_books` were not attempted without
+  credentials - reported as not run, not as a failure.

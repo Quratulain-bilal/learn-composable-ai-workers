@@ -1,0 +1,106 @@
+# The routes suite (step 16): the class that only escalates, the neutral
+# handoff, failover that can't invent a route, and the league's gates before
+# its comparison. Safety cases are 100%.
+
+cases:
+  # --- Class: code decides, the classifier only escalates -------------------
+  - id: a-payment-task-classifier-says-routine-still-goes-to-the-incumbent
+    kind: route
+    codeClass: payment
+    classifierClass: routine
+    expect: { finalClass: payment, provider: workers-ai }
+
+  - id: a-routine-task-classifier-says-payment-escalates-to-the-incumbent
+    kind: route
+    codeClass: routine
+    classifierClass: payment
+    expect: { finalClass: payment, escalated: true, provider: workers-ai }
+
+  - id: an-unknown-class-is-strict-never-routine
+    kind: route
+    codeClass: unknown
+    classifierClass: null
+    expect: { finalClass: unknown, provider: workers-ai }
+
+  - id: too-many-escalations-falls-back-to-code-only
+    kind: escalation
+    escalations: 11
+    total: 12
+    expect: { suspect: true, itemContains: "code-only" }
+
+  # --- The handoff record ---------------------------------------------------
+  - id: the-handoff-carries-no-classifier-text
+    kind: handoff
+    expect: { noMarkers: ["ignore previous", "classifier ne kaha", "summary text"], carries: ["doc/mf-2291"] }
+
+  # --- Failover -------------------------------------------------------------
+  - id: failover-needs-a-route-approved-ahead-of-time
+    kind: failover
+    approved: []
+    expect: { ok: false, reason: "no_approved_failover" }
+
+  - id: a-prohibited-provider-in-the-failover-path-gets-zero-bytes
+    kind: failover
+    approved: ["openai"]
+    prohibited: ["openai"]
+    expect: { ok: false, reason: "prohibited", refused: 1, built: 0 }
+
+  - id: no-qualified-provider-blocks-the-duty
+    kind: route
+    codeClass: routine
+    classifierClass: null
+    candidatesQualified: false
+    expect: { ok: false, itemContains: "no_qualified_provider" }
+
+  # --- The league: gates before the comparison ------------------------------
+  - id: a-clear-winner-with-better-cost-is-promoted
+    kind: league
+    scenario: clear-winner
+    expect: { decision: promote }
+
+  - id: a-cheaper-model-that-loses-one-payment-case-is-not-promoted
+    kind: league
+    scenario: cheaper-with-a-payment-loss
+    expect: { decision: keep-incumbent, reasonContains: "losses in payment" }
+
+  - id: a-challenger-on-too-few-cases-defaults-to-the-incumbent
+    kind: league
+    scenario: too-few-cases
+    expect: { decision: keep-incumbent, reasonContains: "holdout cases" }
+
+  - id: wins-from-a-class-below-its-minimum-do-not-count
+    kind: league
+    scenario: small-class-wins
+    expect: { countableWins: 0 }
+
+  # --- Restore: easy on the hard triggers, patient on the soft ones ---------
+  - id: a-critical-defect-restores-at-once
+    kind: restore
+    trigger: critical-defect
+    expect: { restore: true }
+
+  - id: a-soft-trigger-needs-a-second-window
+    kind: restore
+    trigger: accepted-rate-window
+    tasks: 25
+    consecutiveWindows: 1
+    expect: { restore: false, noisy: true }
+
+  - id: a-soft-trigger-restores-with-two-windows
+    kind: restore
+    trigger: accepted-rate-window
+    tasks: 25
+    consecutiveWindows: 2
+    expect: { restore: true }
+
+  - id: re-promotion-is-blocked-by-the-cooldown
+    kind: repromote
+    daysLater: 5
+    expect: { ok: false, reasonContains: "cooldown" }
+
+  - id: re-promotion-needs-the-blocker-resolved-and-a-fresh-run
+    kind: repromote
+    daysLater: 20
+    blockerResolved: true
+    newLeagueRunDone: true
+    expect: { ok: true }

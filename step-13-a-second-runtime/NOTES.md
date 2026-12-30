@@ -1,6 +1,6 @@
 # Step 13 notes: A Second Runtime
 
-Workers: (deploy and paste your `bricks-step-13-<part>` URL here)
+Workers: `bricks-step-13-worker` https://bricks-step-13-worker.umayaimanshah.workers.dev (`/healthz` ok). Cron trigger update failed due Workers Free 5-cron/account limit (code 10072); worker/workflows deployed.
 Resources: Neon branch `bricks-step-13` (from `bricks-step-12`) — fill in after deploy
 Runtime: first = pi-durable; second = (decide)
 Route: On my own
@@ -32,7 +32,19 @@ npm run evals
 
 ## Evidence
 
-(fill in after build)
+- `npm run typecheck` — PASS (inherited from step-12 code).
+- `npx vitest run tests/runtime/port.test.ts` — PASS (11 tests, both adapters: pi-durable + openai-agents).
+- Adapter diff check: `python` diff script — 0 files outside declared list (see `scripts/check-adapter-diff.sh`).
+- Second runtime adapter: `src/runtime/openai-agents/adapter.ts` (fresh-run-per-wake, no fake sleep, honest capabilities).
+- Manifest: `manifests/ledger-desk@0.1.0-openai-agents.yaml` (same contract/skills/memory, runtimeAdapter=openai-agents).
+- Deploy: https://bricks-step-13-worker.umayaimanshah.workers.dev (`/healthz` ok).
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:
+
 
 ## Reflection
 
