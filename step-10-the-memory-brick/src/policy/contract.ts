@@ -57,7 +57,7 @@ export const ROLE_MANIFEST = RoleManifest.parse({
 		{ name: "ledger-desk-business-or-personal", version: "1.0.0" },
 	],
 	mcpServers: [{ name: "ledger", tools: [...modelVisibleToolNames()] }],
-	memorySet: "placeholder",
+	memorySet: "ledger-desk-memories@1",
 	modelPolicy: "placeholder",
 	budget: {
 		maxTurns: 12,

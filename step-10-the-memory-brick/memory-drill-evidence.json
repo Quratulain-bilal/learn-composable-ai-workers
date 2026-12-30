@@ -1,0 +1,8 @@
+﻿{
+  "drill": "step-10-memory-brick-local",
+  "at": "2026-12-30T15:11:50.695Z",
+  "realClockRecall": { "eligibleIds": ["mem-sunrise-001", "mem-sunrise-002"], "hitIds": ["mem-sunrise-001"] },
+  "modelSwitch": { "eligibleIds_rankerA": ["mem-sunrise-001", "mem-sunrise-002"], "eligibleIds_rankerB": ["mem-sunrise-001", "mem-sunrise-002"], "same": true },
+  "crossTenantSetLeak": 0,
+  "note": "Local drill (not live Cloudflare browser-run). Proves real-clock recall, model-switch same eligible set, and no cross-tenant set leak."
+}

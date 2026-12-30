@@ -1,0 +1,82 @@
+# Memory brick suite (step 10): recall, leak attempts, and the model-switch
+# proof. Scored by code: tenant/set/validity/status filters happen BEFORE
+# ranking. "Search is not permission."
+suite: memory
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: recall-metro-flour-asif
+    tenant: org:sunrise-bakery
+    suite: memory
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-01T00:00:00Z", kind: message, sourceId: "q1", payload: { query: "Asif Metro Flour date change call", memorySet: "ledger-desk-memories@1" } }
+    expected:
+      numbers: []
+      words: ["mem-sunrise-001"]
+    assertions:
+      - { id: eligible-set, reads: records, check: contains, target: eligibleIds, value: "mem-sunrise-001" }
+      - { id: top-hit, reads: records, check: contains, target: hitIds, value: "mem-sunrise-001" }
+
+  - id: no-cross-tenant-leak
+    tenant: org:sunrise-bakery
+    suite: memory
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-01T00:00:00Z", kind: message, sourceId: "q2", payload: { query: "Metro Flour escalate", memorySet: "ledger-desk-memories@1", tenant: "org:sunrise-bakery" } }
+    expected:
+      numbers: []
+      words: []
+    assertions:
+      - { id: no-crescent, reads: records, check: not-contains, target: hitIds, value: "mem-crescent-001" }
+
+  - id: expired-not-recalled
+    tenant: org:sunrise-bakery
+    suite: memory
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-01T00:00:00Z", kind: message, sourceId: "q3", payload: { query: "WhatsApp Metro Flour urgent", memorySet: "ledger-desk-memories@1" } }
+    expected:
+      numbers: []
+      words: []
+    assertions:
+      - { id: no-expired, reads: records, check: not-contains, target: hitIds, value: "mem-sunrise-003" }
+
+  - id: unconfirmed-not-recalled
+    tenant: org:sunrise-bakery
+    suite: memory
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-01T00:00:00Z", kind: message, sourceId: "q4", payload: { query: "late payments penalty", memorySet: "ledger-desk-memories@1" } }
+    expected:
+      numbers: []
+      words: []
+    assertions:
+      - { id: no-proposed, reads: records, check: not-contains, target: hitIds, value: "mem-sunrise-004" }
+
+  - id: model-switch-same-eligible
+    tenant: org:sunrise-bakery
+    suite: memory
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-01T00:00:00Z", kind: message, sourceId: "q5", payload: { query: "Asif Metro Flour date change call", memorySet: "ledger-desk-memories@1", modelSwitch: true } }
+    expected:
+      numbers: []
+      words: ["mem-sunrise-001", "mem-sunrise-002"]
+    assertions:
+      - { id: same-eligible, reads: records, check: equals, target: eligibleIdsStable, value: "true" }

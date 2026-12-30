@@ -14,7 +14,7 @@ skills:
 mcpServers:
   - name: ledger
     tools: [bank_transactions, mail_search, calendar_list, documents_read, spend_on_supplies]
-memorySet: placeholder
+memorySet: ledger-desk-memories@1
 modelPolicy: placeholder
 budget:
   maxTurns: 12

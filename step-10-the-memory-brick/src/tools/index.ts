@@ -651,6 +651,25 @@ export const submitReview: ToolDefinition<
   execute: async () => ({ period: "", submitted: false, accepted: 0, corrected: 0 }),
 };
 
+export const recallMemory: ToolDefinition<
+  z.ZodObject<{ query: z.ZodString; scope: z.ZodOptional<z.ZodString>; limit: z.ZodOptional<z.ZodNumber> }>,
+  { query: string; memorySet: string; eligibleIds: string[]; hits: Array<{ recordId: string; version: number; scope: string; body: string; score: number }> }
+> = {
+  name: "recall_memory",
+  description:
+    "Recall company memory from the released memory set named in the manifest. Use when the user asks what we remember about a supplier/company/preference. Read-only. Filters by tenant, released set, confirmed+active status, validity window, and scope BEFORE ranking by similarity (search is not permission). Never returns another company's memory or expired/unconfirmed records. Time is taken from the server clock, not from the caller.",
+  input: z.object({
+    query: z.string().min(1).max(500),
+    scope: z.string().min(1).max(200).optional(),
+    limit: z.number().int().positive().max(20).optional(),
+  }),
+  outputSummary: "Memory hits from the released set (filtered by permission/validity before ranking).",
+  role: "viewer",
+  readOnly: true,
+  destructive: false,
+  execute: async ({ query }) => ({ query, memorySet: "", eligibleIds: [], hits: [] }),
+};
+
 // ---------------------------------------------------------------------------
 // Registry
 // ---------------------------------------------------------------------------
@@ -674,6 +693,7 @@ export const showDashboard: ToolDefinition<
 
 
 export const TOOL_REGISTRY = {
+  recall_memory: recallMemory,
   list_transactions: listTransactions,
   suggest_category: suggestCategory,
   search_documents: searchDocuments,

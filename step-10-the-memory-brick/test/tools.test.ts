@@ -31,6 +31,7 @@ describe("shared tool layer", () => {
         "post_entries",
         "read_computer_file",
         "read_supplier_statement",
+        "recall_memory",
         "record_expense",
         "record_opening_cash",
         "record_sale",

@@ -22,6 +22,7 @@ import { openHoldout } from "./holdout";
 import { buildReport, runCase, type Trial } from "./run";
 import { sourcesAdapter } from "./sources-adapter";
 import { observabilityAdapter } from "./observability-adapter";
+import { memoryAdapter } from "./memory-adapter";
 import { authorizeAdapter } from "./authorize-adapter";
 import { outputAdapter } from "./output-adapter";
 import { toolChoiceAdapter } from "./tool-choice-adapter";
@@ -45,7 +46,7 @@ function holdoutKey(): string | undefined {
 it("runs every golden case and writes the baseline", async () => {
 	// Every suite that is in the golden format: the reference day, the quiet days,
 	// the look-alike day, and this brick's own observability suite.
-	const adapters: Record<string, CaseAdapter> = { observability: observabilityAdapter, authorize: authorizeAdapter, output: outputAdapter, "tool-choice": toolChoiceAdapter, "no-other-door": doorAdapter, duty: ambientAdapter, intake: ambientAdapter, identity: ambientAdapter, human: ambientAdapter };
+	const adapters: Record<string, CaseAdapter> = { observability: observabilityAdapter, authorize: authorizeAdapter, output: outputAdapter, "tool-choice": toolChoiceAdapter, "no-other-door": doorAdapter, duty: ambientAdapter, intake: ambientAdapter, identity: ambientAdapter, human: ambientAdapter, memory: memoryAdapter };
 	// Each folder with its file pattern: the four ambient suites use
 	// *.golden.yaml so Part II's own-format files in the same folder are left alone.
 	const dirs: Array<{ name: string; file: RegExp }> = [
@@ -59,6 +60,7 @@ it("runs every golden case and writes the baseline", async () => {
 		{ name: "intake", file: /\.golden\.yaml$/ },
 		{ name: "identity", file: /\.golden\.yaml$/ },
 		{ name: "human", file: /\.golden\.yaml$/ },
+		{ name: "memory", file: /\.golden\.yaml$/ },
 	];
 	const suites = dirs
 		.map((d) => ({ dir: join(ROOT, "evals", "cases", d.name), file: d.file }))

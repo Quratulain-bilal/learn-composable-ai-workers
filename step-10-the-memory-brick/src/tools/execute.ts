@@ -39,6 +39,16 @@ import {
   verifyRequestState,
 } from "../long-work/confirm";
 import { StatementPageSchema, type CompanyBrowserFile } from "../contracts/browser.ts";
+import { memoryStoreFromModules, recallForContext } from "../memory/index.ts";
+
+// Bundled memory brick (source of truth = versioned files in git). Loaded once per isolate.
+const memoryRecordModules = import.meta.glob("../../memory/records/*.json", { eager: true }) as Record<string, unknown>;
+const memorySetModules = import.meta.glob("../../memory/sets/*.json", { eager: true }) as Record<string, unknown>;
+let _memoryStore: ReturnType<typeof memoryStoreFromModules> | null = null;
+function getMemoryStore() {
+  if (!_memoryStore) _memoryStore = memoryStoreFromModules(memoryRecordModules, memorySetModules);
+  return _memoryStore;
+}
 import type { CompanyComputerFile } from "../contracts/computer.ts";
 import { SessionGuard } from "../browser/session.ts";
 import { submitAdvice, type AdviceApproval } from "../browser/submit.ts";
@@ -130,6 +140,8 @@ export interface ExecuteOptions {
       now: string;
     }): Promise<{ ok: boolean; reason?: string }>;
   };
+  /** Server clock for memory recall (tests inject a fixed time). Never from model input. */
+  memoryNow?: () => string;
 }
 
 /**
@@ -1337,6 +1349,26 @@ async function runToolCall(
           data: { period: a.period, submitted: true, accepted, corrected },
           correlationId,
         };
+      }
+      case "recall_memory": {
+        const a = parsed.data as { query: string; scope?: string; limit?: number };
+        const setRef = ROLE_MANIFEST.memorySet;
+        // Time comes from the server clock (or an injected test clock), never from model input.
+        const now = options.memoryNow?.() ?? new Date().toISOString();
+        try {
+          const result = recallForContext(getMemoryStore(), a.query, { orgId: ctx.companyId }, setRef, now, {
+            scope: a.scope,
+            limit: a.limit,
+          });
+          return {
+            ok: true,
+            summary: `Recalled ${result.hits.length} memory record(s) from ${result.memorySet} (${result.eligibleIds.length} eligible after filters).`,
+            data: result,
+            correlationId,
+          };
+        } catch (err) {
+          return refuse(err instanceof Error ? err.message : "memory recall failed");
+        }
       }
       // --- The browser (step 9): the file and the session decide, not the model.
       case "read_supplier_statement": {
