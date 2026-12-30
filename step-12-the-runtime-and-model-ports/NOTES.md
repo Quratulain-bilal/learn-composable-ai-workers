@@ -38,7 +38,15 @@ npm run evals
 
 ## Evidence
 
-(fill in after build)
+- `npm run typecheck` — PASS.
+- `npx vitest run tests/runtime/port.test.ts tests/runtime/model-port.test.ts` — PASS (2 files, 14 tests).
+- `node --experimental-strip-types scripts/check-architecture.ts . --fail` — PASS (no boundary crossings).
+- `npm test` — (running/see final result).
+- Runtime port: `src/contracts/runtime-port.ts` (small interface + capabilities + schemas).
+- Runtime adapter: `src/runtime/pi-durable/adapter.ts` (start/sleep/wake/cancel/status/events; writes waitingFor to task record before sleep; resumes from record on wake; refuses unsupported capabilities) + `src/runtime/openai-agents/adapter.ts` (honest: no fake sleep, resume-from-record). Single entrypoint `adapterFor()` in `src/runtime/index.ts`.
+- Model port: `src/contracts/model-port.ts` + `src/models/embed.ts` (Workers AI call behind model boundary); router wired through model port (`src/routing/router.ts` uses resolveModel, policy first -> capability -> cost, no policy widening).
+- Architecture: runtime package imports moved behind `src/runtime/` (pi-worker/sdk-worker/mcp wrappers); check-architecture exempts src/runtime and fails on crossings.
+- Holdout: scored by evals/gate when `HOLDOUT_KEY` is provided (key not in repo).
 
 ## Reflection
 
