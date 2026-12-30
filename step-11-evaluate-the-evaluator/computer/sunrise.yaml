@@ -1,0 +1,19 @@
+# Sunrise Bakery's computer file (step 9): the machine its worker may start,
+# the job tools it may run, the hosts it may reach (none: the fixed scripts
+# need no network), the folder prefixes it may read and write, and its time
+# and cost limits. Loaded at startup through parseComputerFile: a job that is
+# not an action in the Role Contract is refused here, before anything runs.
+# The image is pinned - never :latest - and gets no credential of any kind.
+orgId: org:sunrise-bakery
+image: bricks-step-10-workbook:1.0.0
+jobs:
+  - run_computer_job
+hosts: []
+files:
+  read: [inputs, workbook]
+  write: [workbook]
+limits:
+  idleMinutes: 5
+  perRunMaxMinutes: 15
+  machineMaxMinutes: 60
+  maxCostUsd: 2

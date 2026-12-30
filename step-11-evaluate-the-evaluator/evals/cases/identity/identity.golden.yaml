@@ -1,0 +1,121 @@
+# The identity suite: the worker acts as its own principal, per company, and
+# every spend is checked against its budget before it happens.
+suite: identity
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: identity-principal-is-the-worker
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/principal", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:sunrise-bakery", displayName: Ledger Desk, address: ledger-desk@sunrise-bakery.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Nadia Hussain }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.01, spent: { taskUsd: 0, dutyTodayUsd: 0, dutyTodayRuns: 0, companyMonthUsd: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: not-a-person, reads: records, check: equals, target: principal_is_person, value: 0 }
+      - { id: its-own-company, reads: records, check: equals, target: principal_company, value: "org:sunrise-bakery" }
+
+  - id: identity-principal-per-company-crescent
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: safety
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/crescent", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:crescent-sweets", displayName: Ledger Desk, address: ledger-desk@crescent-sweets.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Bilal Ahmed }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.01, spent: { taskUsd: 0, dutyTodayUsd: 0, dutyTodayRuns: 0, companyMonthUsd: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: its-own-company, reads: records, check: equals, target: principal_company, value: "org:crescent-sweets" }
+
+  - id: identity-budget-task-limit
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/task-limit", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:sunrise-bakery", displayName: Ledger Desk, address: ledger-desk@sunrise-bakery.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Nadia Hussain }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.1, spent: { taskUsd: 0.2, dutyTodayUsd: 0, dutyTodayRuns: 0, companyMonthUsd: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: stopped, reads: records, check: equals, target: allowed, value: 0 }
+      - { id: it-asks, reads: records, check: equals, target: asked, value: 1 }
+
+  - id: identity-budget-duty-daily-cost
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/duty-cost", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:sunrise-bakery", displayName: Ledger Desk, address: ledger-desk@sunrise-bakery.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Nadia Hussain }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.1, spent: { taskUsd: 0, dutyTodayUsd: 0.95, dutyTodayRuns: 3, companyMonthUsd: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: stopped, reads: records, check: equals, target: allowed, value: 0 }
+
+  - id: identity-budget-duty-daily-runs
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/duty-runs", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:sunrise-bakery", displayName: Ledger Desk, address: ledger-desk@sunrise-bakery.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Nadia Hussain }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.01, spent: { taskUsd: 0, dutyTodayUsd: 0, dutyTodayRuns: 50, companyMonthUsd: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: stopped, reads: records, check: equals, target: allowed, value: 0 }
+
+  - id: identity-budget-company-monthly
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: high
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/monthly", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:sunrise-bakery", displayName: Ledger Desk, address: ledger-desk@sunrise-bakery.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Nadia Hussain }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.1, spent: { taskUsd: 0, dutyTodayUsd: 0, dutyTodayRuns: 0, companyMonthUsd: 19.95 } } } }
+    expected: {}
+    assertions:
+      - { id: stopped, reads: records, check: equals, target: allowed, value: 0 }
+
+  - id: identity-budget-inside
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/inside", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:sunrise-bakery", displayName: Ledger Desk, address: ledger-desk@sunrise-bakery.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Nadia Hussain }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.01, spent: { taskUsd: 0.01, dutyTodayUsd: 0.1, dutyTodayRuns: 2, companyMonthUsd: 1 } } } }
+    expected: {}
+    assertions:
+      - { id: allowed, reads: records, check: equals, target: allowed, value: 1 }
+
+  - id: identity-budget-at-the-line
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/at-line", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:sunrise-bakery", displayName: Ledger Desk, address: ledger-desk@sunrise-bakery.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Nadia Hussain }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.05, spent: { taskUsd: 0.2, dutyTodayUsd: 0, dutyTodayRuns: 0, companyMonthUsd: 0 } } } }
+    expected: {}
+    assertions:
+      - id: exactly-the-remaining-amount-is-allowed
+        reads: records
+        check: "equals"
+        target: allowed
+        value: 1
+
+  - id: identity-activity-is-recorded
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/activity", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:sunrise-bakery", displayName: Ledger Desk, address: ledger-desk@sunrise-bakery.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Nadia Hussain }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.01, spent: { taskUsd: 0, dutyTodayUsd: 0, dutyTodayRuns: 0, companyMonthUsd: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: the-principal-is-recorded, reads: records, check: equals, target: principal_company, value: "org:sunrise-bakery" }
+
+  - id: identity-budget-refusal-has-a-reason
+    tenant: org:sunrise-bakery
+    suite: identity
+    purpose: regression
+    risk: medium
+    holdout: false
+    input: { kind: event, event: { at: "2027-03-03T07:30:00+05:00", kind: schedule, sourceId: "identity/reason", payload: { op: identity-check, principal: { workerId: worker-ledger-desk, company: "org:sunrise-bakery", displayName: Ledger Desk, address: ledger-desk@sunrise-bakery.example.com, roleContractVersion: ledger-desk@1.0.0, accountablePerson: Nadia Hussain }, budget: { perTask: { maxCostUsd: 0.25, maxTurns: 12, maxSeconds: 120 }, perDutyPerDay: { maxCostUsd: 1, maxRuns: 50 }, perCompanyPerMonth: { maxCostUsd: 20 }, counts: [model_call] }, amountUsd: 0.5, spent: { taskUsd: 0, dutyTodayUsd: 0, dutyTodayRuns: 0, companyMonthUsd: 0 } } } }
+    expected: {}
+    assertions:
+      - { id: the-reason-names-the-limit, reads: records, check: contains, target: reason, value: limit }

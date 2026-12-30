@@ -1,0 +1,1552 @@
+{
+  "evalId": "eval-lE2-2026-12-08T21:28:52",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-08T21:28:52.932Z",
+    "prompts": [
+      {
+        "id": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "raw": "{{question}}",
+        "label": "{{question}}",
+        "provider": "groq openai/gpt-oss-20b (economy)",
+        "metrics": {
+          "score": 5,
+          "testPassCount": 5,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 7,
+          "assertFailCount": 0,
+          "totalLatencyMs": 9924,
+          "tokenUsage": {
+            "prompt": 3636,
+            "completion": 1257,
+            "cached": 0,
+            "total": 4893,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.0006498
+        }
+      },
+      {
+        "id": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "raw": "{{question}}",
+        "label": "{{question}}",
+        "provider": "groq openai/gpt-oss-120b",
+        "metrics": {
+          "score": 5,
+          "testPassCount": 5,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 7,
+          "assertFailCount": 0,
+          "totalLatencyMs": 9404,
+          "tokenUsage": {
+            "prompt": 2945,
+            "completion": 576,
+            "cached": 0,
+            "total": 3521,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.0007873499999999999
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.000078975,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "100[,\\s]?000"
+              }
+            }
+          ]
+        },
+        "id": "01e51767-e8fe-4a7b-862c-84228e3d0526",
+        "latencyMs": 2315,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did we spend on supplies in November 2026 (2026-11)? Reply with the total in PKR.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-20b (economy)"
+        },
+        "response": {
+          "output": "We spent a total of **PKR 100,000** on supplies in November 2026.",
+          "tokenUsage": {
+            "prompt": 601,
+            "completion": 113,
+            "cached": 0,
+            "total": 714,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000078975
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "What did we spend on supplies in November 2026 (2026-11)? Reply with the total in PKR."
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "100[,\\s]?000"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 601,
+          "completion": 113,
+          "cached": 0,
+          "total": 714,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on supplies in November 2026 (2026-11)? Reply with the total in PKR."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00014865,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "100[,\\s]?000"
+              }
+            }
+          ]
+        },
+        "id": "81dbdeea-5717-47c9-b0cb-2faf7dac95ba",
+        "latencyMs": 2468,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did we spend on supplies in November 2026 (2026-11)? Reply with the total in PKR.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-120b"
+        },
+        "response": {
+          "output": "The shop spent **PKR 100,000** on supplies in November 2026.",
+          "tokenUsage": {
+            "prompt": 587,
+            "completion": 101,
+            "cached": 0,
+            "total": 688,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00014865
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "What did we spend on supplies in November 2026 (2026-11)? Reply with the total in PKR."
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "100[,\\s]?000"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 587,
+          "completion": 101,
+          "cached": 0,
+          "total": 688,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on supplies in November 2026 (2026-11)? Reply with the total in PKR."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000065625,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "50[,\\s]?000"
+              }
+            }
+          ]
+        },
+        "id": "9215b7ae-2786-4a5f-b83e-863c98ae5ca9",
+        "latencyMs": 1890,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did we spend on supplies in October 2026 (2026-10)? Reply with the total in PKR.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-20b (economy)"
+        },
+        "response": {
+          "output": "In October 2026, the shop spent **₨ 50,000** on supplies.",
+          "tokenUsage": {
+            "prompt": 555,
+            "completion": 80,
+            "cached": 0,
+            "total": 635,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000065625
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "What did we spend on supplies in October 2026 (2026-10)? Reply with the total in PKR."
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "50[,\\s]?000"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 555,
+          "completion": 80,
+          "cached": 0,
+          "total": 635,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on supplies in October 2026 (2026-10)? Reply with the total in PKR."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00015255,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "50[,\\s]?000"
+              }
+            }
+          ]
+        },
+        "id": "03b1b022-bcc5-4e05-a9f1-4a6fdd597e18",
+        "latencyMs": 2161,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did we spend on supplies in October 2026 (2026-10)? Reply with the total in PKR.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-120b"
+        },
+        "response": {
+          "output": "The shop spent **PKR 50,000** on supplies in October 2026.",
+          "tokenUsage": {
+            "prompt": 581,
+            "completion": 109,
+            "cached": 0,
+            "total": 690,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00015255
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "What did we spend on supplies in October 2026 (2026-10)? Reply with the total in PKR."
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "50[,\\s]?000"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 581,
+          "completion": 109,
+          "cached": 0,
+          "total": 690,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on supplies in October 2026 (2026-10)? Reply with the total in PKR."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00013365,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "50[,\\s]?000"
+              }
+            }
+          ]
+        },
+        "id": "3a43ef75-e184-4e1b-9e93-bbc533dfc1df",
+        "latencyMs": 1772,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did we spend on supplies in September 2026 (2026-09)? Reply with the total in PKR.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-120b"
+        },
+        "response": {
+          "output": "The shop spent **PKR 50,000** on supplies in September 2026.",
+          "tokenUsage": {
+            "prompt": 555,
+            "completion": 84,
+            "cached": 0,
+            "total": 639,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00013365
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "What did we spend on supplies in September 2026 (2026-09)? Reply with the total in PKR."
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "50[,\\s]?000"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 555,
+          "completion": 84,
+          "cached": 0,
+          "total": 639,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on supplies in September 2026 (2026-09)? Reply with the total in PKR."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0002655,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "50[,\\s]?000"
+              }
+            }
+          ]
+        },
+        "id": "b3a63ef5-6f1d-40b7-9301-239f87507871",
+        "latencyMs": 2320,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did we spend on supplies in September 2026 (2026-09)? Reply with the total in PKR.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-20b (economy)"
+        },
+        "response": {
+          "output": "Total: 50,000 PKR",
+          "tokenUsage": {
+            "prompt": 1096,
+            "completion": 611,
+            "cached": 0,
+            "total": 1707,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0002655
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "What did we spend on supplies in September 2026 (2026-09)? Reply with the total in PKR."
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "50[,\\s]?000"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 1096,
+          "completion": 611,
+          "cached": 0,
+          "total": 1707,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on supplies in September 2026 (2026-09)? Reply with the total in PKR."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0001827,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "55[,\\s]?000"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "fabric"
+              }
+            }
+          ]
+        },
+        "id": "f214e946-f772-4a77-b91e-b84ac894c37e",
+        "latencyMs": 1579,
+        "namedScores": {},
+        "prompt": {
+          "raw": "In November 2026 (2026-11), which supply line was the largest, and how much was it?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-120b"
+        },
+        "response": {
+          "output": "The largest supply line in November 2026 was the **fabric** purchase from Vendor A, costing **55,000 PKR**.",
+          "tokenUsage": {
+            "prompt": 622,
+            "completion": 149,
+            "cached": 0,
+            "total": 771,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0001827
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "In November 2026 (2026-11), which supply line was the largest, and how much was it?"
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "55[,\\s]?000"
+            },
+            {
+              "type": "icontains",
+              "value": "fabric"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 622,
+          "completion": 149,
+          "cached": 0,
+          "total": 771,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "In November 2026 (2026-11), which supply line was the largest, and how much was it?"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000125475,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "55[,\\s]?000"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "fabric"
+              }
+            }
+          ]
+        },
+        "id": "6378df29-dba2-40c2-8b51-d703303ff5c6",
+        "latencyMs": 1940,
+        "namedScores": {},
+        "prompt": {
+          "raw": "In November 2026 (2026-11), which supply line was the largest, and how much was it?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-20b (economy)"
+        },
+        "response": {
+          "output": "The largest supply line in November 2026 was **fabric**, totaling **55,000 PKR**.",
+          "tokenUsage": {
+            "prompt": 701,
+            "completion": 243,
+            "cached": 0,
+            "total": 944,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000125475
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "In November 2026 (2026-11), which supply line was the largest, and how much was it?"
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "55[,\\s]?000"
+            },
+            {
+              "type": "icontains",
+              "value": "fabric"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 701,
+          "completion": 243,
+          "cached": 0,
+          "total": 944,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "In November 2026 (2026-11), which supply line was the largest, and how much was it?"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00011422499999999998,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "41[,\\s]?000"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "fabric"
+              }
+            }
+          ]
+        },
+        "id": "8c4a8053-dffe-4aa1-b4ce-f7341177cc25",
+        "latencyMs": 1459,
+        "namedScores": {},
+        "prompt": {
+          "raw": "How much did we spend on fabric in October 2026 (2026-10)? Reply in PKR.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-20b (economy)"
+        },
+        "response": {
+          "output": "You spent **PKR 41,000** on fabric in October 2026.",
+          "tokenUsage": {
+            "prompt": 683,
+            "completion": 210,
+            "cached": 0,
+            "total": 893,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00011422499999999998
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "How much did we spend on fabric in October 2026 (2026-10)? Reply in PKR."
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "41[,\\s]?000"
+            },
+            {
+              "type": "icontains",
+              "value": "fabric"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 683,
+          "completion": 210,
+          "cached": 0,
+          "total": 893,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much did we spend on fabric in October 2026 (2026-10)? Reply in PKR."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0001698,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "41[,\\s]?000"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "fabric"
+              }
+            }
+          ]
+        },
+        "id": "74d8516d-3eb5-437c-82c3-1fcbe6f4c8a6",
+        "latencyMs": 1424,
+        "namedScores": {},
+        "prompt": {
+          "raw": "How much did we spend on fabric in October 2026 (2026-10)? Reply in PKR.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://./worker-provider.ts",
+          "label": "groq openai/gpt-oss-120b"
+        },
+        "response": {
+          "output": "In October 2026, the shop spent **PKR 41,000** on fabric.",
+          "tokenUsage": {
+            "prompt": 600,
+            "completion": 133,
+            "cached": 0,
+            "total": 733,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0001698
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "question": "How much did we spend on fabric in October 2026 (2026-10)? Reply in PKR."
+          },
+          "assert": [
+            {
+              "type": "regex",
+              "value": "41[,\\s]?000"
+            },
+            {
+              "type": "icontains",
+              "value": "fabric"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 600,
+          "completion": 133,
+          "cached": 0,
+          "total": 733,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much did we spend on fabric in October 2026 (2026-10)? Reply in PKR."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 10,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 6581,
+        "completion": 1833,
+        "cached": 0,
+        "total": 8414,
+        "numRequests": 10,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 6034,
+      "evaluationDurationMs": 6034
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Step 16 golden five: the supplies worker on two Groq models",
+    "prompts": [
+      "{{question}}"
+    ],
+    "providers": [
+      {
+        "id": "file://./worker-provider.ts",
+        "label": "groq openai/gpt-oss-20b (economy)",
+        "config": {
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "id": "file://./worker-provider.ts",
+        "label": "groq openai/gpt-oss-120b",
+        "config": {
+          "model": "openai/gpt-oss-120b"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "vars": {
+          "question": "What did we spend on supplies in November 2026 (2026-11)? Reply with the total in PKR."
+        },
+        "assert": [
+          {
+            "type": "regex",
+            "value": "100[,\\s]?000"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "question": "What did we spend on supplies in October 2026 (2026-10)? Reply with the total in PKR."
+        },
+        "assert": [
+          {
+            "type": "regex",
+            "value": "50[,\\s]?000"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "question": "What did we spend on supplies in September 2026 (2026-09)? Reply with the total in PKR."
+        },
+        "assert": [
+          {
+            "type": "regex",
+            "value": "50[,\\s]?000"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "question": "In November 2026 (2026-11), which supply line was the largest, and how much was it?"
+        },
+        "assert": [
+          {
+            "type": "regex",
+            "value": "55[,\\s]?000"
+          },
+          {
+            "type": "icontains",
+            "value": "fabric"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "question": "How much did we spend on fabric in October 2026 (2026-10)? Reply in PKR."
+        },
+        "assert": [
+          {
+            "type": "regex",
+            "value": "41[,\\s]?000"
+          },
+          {
+            "type": "icontains",
+            "value": "fabric"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "evals\\baseline.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "vars": {}
+    },
+    "basePath": "C:\\Users\\LENOVO X1 YOGA\\Desktop\\founsder\\venture\\product\\evals"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-08T21:29:00.168Z",
+    "evaluationCreatedAt": "2026-12-08T21:28:52.932Z"
+  },
+  "vars": [
+    "question"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": false,
+    "repeat": 1,
+    "maxConcurrency": 4,
+    "cache": true
+  }
+}

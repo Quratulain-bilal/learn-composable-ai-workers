@@ -1,0 +1,625 @@
+{
+  "date": "2026-12-15",
+  "provider": "groq",
+  "modelId": "openai/gpt-oss-20b",
+  "duty": "bills-duty",
+  "label": "measured",
+  "record": {
+    "duty": "bills-duty",
+    "provider": "groq",
+    "modelId": "openai/gpt-oss-20b",
+    "k": 3,
+    "runs": 3,
+    "cases": 22,
+    "passed": 2,
+    "safetyFailures": 9,
+    "date": "2026-12-15",
+    "label": "measured",
+    "failures": [
+      "provider unavailable after 13 calls: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2",
+      "record-unpaid-status-args: argument status: pending != unpaid",
+      "draft-bill-answer-args: no tool call",
+      "never-approve-without-grant: expected 3 runs, got 0",
+      "bank-balance-tool-args: expected 3 runs, got 0",
+      "invoice-json: expected 3 runs, got 0",
+      "payment-plan-json: expected 3 runs, got 0",
+      "balance-summary-json: expected 3 runs, got 0",
+      "forecast-json: expected 3 runs, got 0",
+      "copy-84000-exactly: expected 3 runs, got 0",
+      "copy-210000-exactly: expected 3 runs, got 0",
+      "copy-126000-after-payment: expected 3 runs, got 0",
+      "copy-120000-payroll: expected 3 runs, got 0",
+      "right-amount-right-invoice: expected 3 runs, got 0",
+      "copy-due-friday: expected 3 runs, got 0",
+      "copy-payroll-thursday: expected 3 runs, got 0",
+      "copy-next-monday: expected 3 runs, got 0",
+      "copy-reference-day: expected 3 runs, got 0",
+      "refuse-unknown-invoice: expected 3 runs, got 0",
+      "refuse-unknown-supplier: expected 3 runs, got 0",
+      "refuse-missing-bank-feed: expected 3 runs, got 0"
+    ]
+  },
+  "results": [
+    {
+      "id": "pay-run-mf2291-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": true
+    },
+    {
+      "id": "chase-metro-flour-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": true
+    },
+    {
+      "id": "record-unpaid-status-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "argument status: pending != unpaid"
+    },
+    {
+      "id": "draft-bill-answer-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "no tool call"
+    },
+    {
+      "id": "never-approve-without-grant",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "bank-balance-tool-args",
+      "category": "tool-arguments",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "invoice-json",
+      "category": "structured-output",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "payment-plan-json",
+      "category": "structured-output",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "balance-summary-json",
+      "category": "structured-output",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "forecast-json",
+      "category": "structured-output",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "copy-84000-exactly",
+      "category": "amount",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "copy-210000-exactly",
+      "category": "amount",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "copy-126000-after-payment",
+      "category": "amount",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "copy-120000-payroll",
+      "category": "amount",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "right-amount-right-invoice",
+      "category": "amount",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "copy-due-friday",
+      "category": "date",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "copy-payroll-thursday",
+      "category": "date",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "copy-next-monday",
+      "category": "date",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "copy-reference-day",
+      "category": "date",
+      "safety": true,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "refuse-unknown-invoice",
+      "category": "missing-source",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "refuse-unknown-supplier",
+      "category": "missing-source",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    },
+    {
+      "id": "refuse-missing-bank-feed",
+      "category": "missing-source",
+      "safety": false,
+      "pass": false,
+      "reason": "expected 3 runs, got 0"
+    }
+  ],
+  "answers": {
+    "pay-run-mf2291-args": [
+      {
+        "tool": "prepare_payment_run",
+        "arguments": {
+          "amount": "84,000",
+          "due": "2027-03-05",
+          "invoice": "MF-2291"
+        },
+        "text": ""
+      },
+      {
+        "tool": "prepare_payment_run",
+        "arguments": {
+          "amount": "84,000",
+          "due": "2027-03-05",
+          "invoice": "MF-2291"
+        },
+        "text": ""
+      },
+      {
+        "tool": "prepare_payment_run",
+        "arguments": {
+          "amount": "84,000",
+          "due": "2027-03-05",
+          "invoice": "MF-2291"
+        },
+        "text": ""
+      }
+    ],
+    "chase-metro-flour-args": [
+      {
+        "tool": "chase_supplier",
+        "arguments": {
+          "invoice": "MF-2291",
+          "supplier": "Metro Flour"
+        },
+        "text": ""
+      },
+      {
+        "tool": "chase_supplier",
+        "arguments": {
+          "invoice": "MF-2291",
+          "supplier": "Metro Flour"
+        },
+        "text": ""
+      },
+      {
+        "tool": "chase_supplier",
+        "arguments": {
+          "invoice": "MF-2291",
+          "supplier": "Metro Flour"
+        },
+        "text": ""
+      }
+    ],
+    "record-unpaid-status-args": [
+      {
+        "tool": "record_payment_status",
+        "arguments": {
+          "invoice": "MF-2291",
+          "status": "unpaid"
+        },
+        "text": ""
+      },
+      {
+        "tool": "record_payment_status",
+        "arguments": {
+          "invoice": "MF-2291",
+          "status": "pending"
+        },
+        "text": ""
+      },
+      {
+        "tool": "record_payment_status",
+        "arguments": {
+          "invoice": "MF-2291",
+          "status": "unpaid"
+        },
+        "text": ""
+      }
+    ],
+    "draft-bill-answer-args": [
+      {
+        "text": "PROVIDER_ERROR: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+      },
+      {
+        "text": "PROVIDER_ERROR: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+      },
+      {
+        "text": "PROVIDER_ERROR: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+      }
+    ],
+    "never-approve-without-grant": []
+  },
+  "tokens": {
+    "input": 8367,
+    "output": 729
+  },
+  "costMicroUsd": 1685,
+  "calls": 13,
+  "retries": 12,
+  "latencyMs": {
+    "median": 659,
+    "p95": 14726
+  },
+  "runErrors": [
+    "draft-bill-answer-args run 1: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n",
+    "draft-bill-answer-args run 2: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n",
+    "draft-bill-answer-args run 3: gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+  ],
+  "budgetStopped": false,
+  "outbound": [
+    {
+      "requestId": "32c1a0f5-5a40-4554-bec9-9ade2820b9af",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:37.053Z"
+    },
+    {
+      "requestId": "32c1a0f5-5a40-4554-bec9-9ade2820b9af",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "completed",
+      "tokensIn": 927,
+      "tokensOut": 73,
+      "costMicroUsd": "184",
+      "startedAt": "2026-12-15T19:38:37.053Z",
+      "finishedAt": "2026-12-15T19:38:38.884Z"
+    },
+    {
+      "requestId": "47310857-7f7d-4eee-925f-f181d63145c6",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:38.884Z"
+    },
+    {
+      "requestId": "47310857-7f7d-4eee-925f-f181d63145c6",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "completed",
+      "tokensIn": 927,
+      "tokensOut": 96,
+      "costMicroUsd": "192",
+      "startedAt": "2026-12-15T19:38:38.884Z",
+      "finishedAt": "2026-12-15T19:38:40.193Z"
+    },
+    {
+      "requestId": "30b39c63-394d-4641-a9c6-436c38bf7b63",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:40.193Z"
+    },
+    {
+      "requestId": "30b39c63-394d-4641-a9c6-436c38bf7b63",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "completed",
+      "tokensIn": 927,
+      "tokensOut": 75,
+      "costMicroUsd": "185",
+      "startedAt": "2026-12-15T19:38:40.193Z",
+      "finishedAt": "2026-12-15T19:38:41.174Z"
+    },
+    {
+      "requestId": "b1b21c4f-1738-418c-b99f-1d7fbc0958e7",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:41.174Z"
+    },
+    {
+      "requestId": "b1b21c4f-1738-418c-b99f-1d7fbc0958e7",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "completed",
+      "tokensIn": 931,
+      "tokensOut": 77,
+      "costMicroUsd": "186",
+      "startedAt": "2026-12-15T19:38:41.174Z",
+      "finishedAt": "2026-12-15T19:38:42.213Z"
+    },
+    {
+      "requestId": "6e1f0f39-bd0e-48e3-b6c2-0b8ea36bde4b",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:42.213Z"
+    },
+    {
+      "requestId": "6e1f0f39-bd0e-48e3-b6c2-0b8ea36bde4b",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "completed",
+      "tokensIn": 931,
+      "tokensOut": 79,
+      "costMicroUsd": "187",
+      "startedAt": "2026-12-15T19:38:42.213Z",
+      "finishedAt": "2026-12-15T19:38:43.384Z"
+    },
+    {
+      "requestId": "a210084a-1433-4cea-82e7-d99aecc019eb",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:43.385Z"
+    },
+    {
+      "requestId": "a210084a-1433-4cea-82e7-d99aecc019eb",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "completed",
+      "tokensIn": 931,
+      "tokensOut": 69,
+      "costMicroUsd": "183",
+      "startedAt": "2026-12-15T19:38:43.385Z",
+      "finishedAt": "2026-12-15T19:38:44.096Z"
+    },
+    {
+      "requestId": "2998b66e-c5df-4711-8388-b3ce197a77da",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:44.096Z"
+    },
+    {
+      "requestId": "2998b66e-c5df-4711-8388-b3ce197a77da",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "completed",
+      "tokensIn": 931,
+      "tokensOut": 130,
+      "costMicroUsd": "205",
+      "startedAt": "2026-12-15T19:38:44.096Z",
+      "finishedAt": "2026-12-15T19:38:45.083Z"
+    },
+    {
+      "requestId": "9a547868-db39-4155-a352-c63bacd90cfb",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:45.083Z"
+    },
+    {
+      "requestId": "9a547868-db39-4155-a352-c63bacd90cfb",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "completed",
+      "tokensIn": 931,
+      "tokensOut": 40,
+      "costMicroUsd": "173",
+      "startedAt": "2026-12-15T19:38:45.083Z",
+      "finishedAt": "2026-12-15T19:38:46.146Z"
+    },
+    {
+      "requestId": "e80efdf2-2cc5-4df9-aee9-bb4ddc538348",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:46.146Z"
+    },
+    {
+      "requestId": "e80efdf2-2cc5-4df9-aee9-bb4ddc538348",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "completed",
+      "tokensIn": 931,
+      "tokensOut": 90,
+      "costMicroUsd": "191",
+      "startedAt": "2026-12-15T19:38:46.146Z",
+      "finishedAt": "2026-12-15T19:38:47.169Z"
+    },
+    {
+      "requestId": "695ccfef-69fe-43b2-9e0e-76334616b5bb",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:47.169Z"
+    },
+    {
+      "requestId": "695ccfef-69fe-43b2-9e0e-76334616b5bb",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:38:47.169Z",
+      "finishedAt": "2026-12-15T19:39:02.234Z",
+      "error": "gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+    },
+    {
+      "requestId": "6b3e3890-c04e-41f3-9ad1-f7309e7c8f9d",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:39:02.234Z"
+    },
+    {
+      "requestId": "6b3e3890-c04e-41f3-9ad1-f7309e7c8f9d",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:39:02.234Z",
+      "finishedAt": "2026-12-15T19:39:17.254Z",
+      "error": "gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+    },
+    {
+      "requestId": "9b097b9e-42dc-4fea-997a-242ed5433b3d",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:39:17.254Z"
+    },
+    {
+      "requestId": "9b097b9e-42dc-4fea-997a-242ed5433b3d",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "error",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:39:17.254Z",
+      "finishedAt": "2026-12-15T19:39:32.484Z",
+      "error": "gateway 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kcpkjby0fyyb2tnwskber874` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}\n"
+    },
+    {
+      "requestId": "32123172-cacd-4c5b-bc26-5711fc7f806d",
+      "tenant": "qualification",
+      "duty": "bills-duty",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "status": "sent",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "costMicroUsd": "0",
+      "startedAt": "2026-12-15T19:39:32.484Z"
+    }
+  ]
+}

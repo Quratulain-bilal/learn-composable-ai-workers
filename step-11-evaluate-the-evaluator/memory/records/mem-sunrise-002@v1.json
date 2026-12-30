@@ -1,0 +1,14 @@
+{
+  "id": "mem-sunrise-002",
+  "tenant": "org:sunrise-bakery",
+  "kind": "correction",
+  "scope": "supplier:Gulf Pack",
+  "body": "Never escalate Gulf Pack invoices. Handle them quietly with Nadia only.",
+  "tags": ["gulf pack", "escalate", "invoices", "supplier", "quiet"],
+  "provenance": { "sourceId": "manual:owner-confirmed", "actorId": "user:nadia", "at": "2027-01-12T10:00:00Z", "note": "Nadia preference" },
+  "approval": { "approvedBy": "user:nadia", "approvedAt": "2027-01-12T10:02:00Z", "decision": "confirmed" },
+  "validity": { "from": "2026-01-01T00:00:00Z" },
+  "status": "active",
+  "version": 1,
+  "history": [ { "version": 1, "at": "2027-01-12T10:02:00Z", "by": "user:nadia", "change": "created and confirmed" } ]
+}
