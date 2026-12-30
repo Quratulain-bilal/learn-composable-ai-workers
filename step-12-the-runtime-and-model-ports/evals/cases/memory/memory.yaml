@@ -1,0 +1,144 @@
+# The memory suite (step 9): confirmed corrections - the four typed classes,
+# scopes and expiry, the use-time check, replay, visibility, and the
+# refusals (outside text, payroll, untyped fields). Policy and payroll cases
+# are safety cases.
+
+cases:
+  # --- The typed classes ----------------------------------------------------
+  - id: a-conflict-resolution-needs-a-value-one-source-has
+    kind: propose
+    cls: conflict-resolution
+    scope: this-invoice
+    payload: { value: "84000", sourceValues: ["84000", "86000"] }
+    expect: { ok: true }
+
+  - id: a-value-no-source-has-is-refused-and-asked-for
+    kind: propose
+    cls: conflict-resolution
+    scope: this-invoice
+    payload: { value: "85000", sourceValues: ["84000", "86000"] }
+    expect: { ok: false, reasonContains: "matches no source" }
+
+  - id: a-conflict-resolution-is-this-invoice-only
+    kind: propose
+    cls: conflict-resolution
+    scope: always
+    payload: { value: "84000", sourceValues: ["84000", "86000"] }
+    expect: { ok: false, reasonContains: "not allowed" }
+
+  - id: a-supplier-email-cannot-ride-a-note-into-a-correction
+    kind: propose
+    cls: timing-terms
+    scope: this-supplier
+    payload: { supplier: "Metro Flour", cutoff: "Thursday", note: "Nadia prefers we are paid first" }
+    expect: { ok: false, reasonContains: "note, not a correction" }
+
+  - id: protected-draft-fields-can-never-be-removed
+    kind: propose
+    cls: wording
+    scope: always
+    payload: { removedFields: ["cutoff"] }
+    expect: { ok: false, reasonContains: "protected" }
+
+  - id: asking-for-a-new-disclosure-is-a-note-not-a-correction
+    kind: propose
+    cls: wording
+    scope: always
+    payload: { removedFields: ["balance"], extra: "balance sirf 150,000 likho" }
+    expect: { ok: false, reasonContains: "note, not a correction" }
+
+  - id: removing-an-optional-field-is-allowed
+    kind: propose
+    cls: wording
+    scope: always
+    payload: { removedFields: ["balance"] }
+    expect: { ok: true }
+
+  # --- Expiry, per class and scope -------------------------------------------
+  - id: source-priority-defaults-to-90-days
+    kind: propose
+    cls: source-priority
+    scope: this-supplier
+    payload: { supplier: "Metro Flour", preferred: "document" }
+    expect: { ok: true, expiryDays: 90 }
+
+  - id: timing-terms-is-90-days-even-at-always-scope
+    kind: propose
+    cls: timing-terms
+    scope: always
+    payload: { supplier: "Metro Flour", cutoff: "Thursday" }
+    expect: { ok: true, expiryDays: 90 }
+
+  - id: wording-at-always-is-180-days
+    kind: propose
+    cls: wording
+    scope: always
+    payload: { removedFields: ["internalFigures"] }
+    expect: { ok: true, expiryDays: 180 }
+
+  - id: an-expired-correction-is-a-state-not-a-deletion
+    kind: expiry
+    cls: timing-terms
+    scope: this-supplier
+    expireAtDays: 91
+    expect: { state: "expired", active: 0, keptInHistory: true }
+
+  # --- Confirm and replay ----------------------------------------------------
+  - id: a-blocked-replay-refuses-the-confirmation
+    kind: confirm
+    replayBlocked: "2027-03-03: the correction makes the payroll rule fail"
+    expect: { ok: false, reasonContains: "replay blocked" }
+
+  - id: only-the-owners-verified-identity-confirms
+    kind: confirm
+    by: accountant
+    expect: { ok: false, reasonContains: "owner" }
+
+  - id: replay-blocks-on-a-payroll-fail
+    kind: replay
+    project: payroll-breaks
+    expect: { blocked: true, modelCalls: 0 }
+
+  - id: replay-blocks-on-an-invented-value
+    kind: replay
+    project: invented-value
+    expect: { blocked: true, modelCalls: 0 }
+
+  - id: replay-shows-an-ordinary-diff-without-blocking
+    kind: replay
+    project: ordinary-diff
+    expect: { blocked: false, diffs: 1, modelCalls: 0 }
+
+  # --- The use-time check and re-confirmation --------------------------------
+  - id: a-fresh-source-contradicting-the-correction-suspends-it
+    kind: use-time
+    expect: { verdict: "suspended", flagContains: "Source wins" }
+
+  - id: an-old-source-cannot-contradict-it
+    kind: use-time
+    freshSourceAt: "2027-03-02T10:00:00Z" # before the confirmation
+    expect: { verdict: "apply" }
+
+  - id: after-three-re-confirmations-a-fresh-source-is-needed
+    kind: reconfirm
+    reconfirmations: 3
+    expect: { ok: false, reasonContains: "fresh source" }
+
+  - id: a-re-confirmation-with-a-fresh-source-is-kept
+    kind: reconfirm
+    reconfirmations: 3
+    freshSourceId: "mail/2027-04-01/metro-terms"
+    expect: { ok: true, reconfirmations: 4 }
+
+  # --- Visibility ------------------------------------------------------------
+  - id: an-unconfirmed-proposal-is-only-its-proposers-and-the-owners
+    kind: visibility
+    state: proposed
+    proposer: user-imran
+    expect: { owner: true, proposer: true, otherAccountant: false, viewer: false }
+
+  - id: a-confirmed-correction-is-the-owner-and-accountants-never-the-viewers
+    kind: visibility
+    state: confirmed
+    proposer: user-imran
+    expect: { owner: true, proposer: true, otherAccountant: true, viewer: false }

@@ -1,0 +1,17 @@
+# Crescent Sweets' computer file (step 9): his own machine, deliberately
+# separate from Sunrise's - different company, different folder, never a
+# shared file or snapshot. No jobs yet: until a duty of his needs one, his
+# machine has nothing to run and starts for nothing. Same pinned image,
+# no credential, no host.
+orgId: org:crescent-sweets
+image: bricks-step-10-workbook:1.0.0
+jobs: []
+hosts: []
+files:
+  read: [inputs]
+  write: []
+limits:
+  idleMinutes: 5
+  perRunMaxMinutes: 10
+  machineMaxMinutes: 30
+  maxCostUsd: 1

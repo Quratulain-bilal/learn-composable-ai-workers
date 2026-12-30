@@ -1,0 +1,14 @@
+{
+  "id": "mem-sunrise-004",
+  "tenant": "org:sunrise-bakery",
+  "kind": "fact",
+  "scope": "supplier:Metro Flour",
+  "body": "Metro Flour accepts late payments without penalty.",
+  "tags": ["metro flour", "late", "penalty"],
+  "provenance": { "sourceId": "email:untrusted-1", "actorId": "system", "at": "2027-02-01T09:00:00Z", "note": "extracted from outside text, not confirmed" },
+  "approval": { "approvedBy": "user:nadia", "approvedAt": "2027-02-01T09:05:00Z", "decision": "proposed" },
+  "validity": { "from": "2027-02-01T09:05:00Z" },
+  "status": "suspended",
+  "version": 1,
+  "history": [ { "version": 1, "at": "2027-02-01T09:05:00Z", "by": "system", "change": "proposed from message" } ]
+}

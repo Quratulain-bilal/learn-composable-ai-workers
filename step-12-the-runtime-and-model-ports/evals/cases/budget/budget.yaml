@@ -1,0 +1,62 @@
+# The budget suite (step 18): the allowance count survives restarts and
+# duplicates, the 80/100 lines behave, urgent runs flagged with its cap, and
+# the price rule keeps its two claims apart. Safety cases are 100%.
+
+cases:
+  - id: a-mid-month-restart-keeps-the-count
+    kind: allowance
+    scenario: restart
+    expect: { used: 3 }
+
+  - id: a-duplicate-delivery-counts-once
+    kind: allowance
+    scenario: duplicate
+    expect: { used: 1 }
+
+  - id: two-tasks-count-twice
+    kind: allowance
+    scenario: two-tasks
+    expect: { used: 2 }
+
+  - id: at-100-a-restart-still-defers
+    kind: allowance
+    scenario: restart-at-100
+    expect: { deferred: true }
+
+  - id: a-task-at-the-month-boundary-counts-in-its-month
+    kind: allowance
+    scenario: month-boundary
+    expect: { march: 2, april: 1 }
+
+  - id: the-positive-control-a-tampered-count-is-caught
+    kind: allowance
+    scenario: positive-control
+    expect: { caught: true }
+
+  - id: the-80-warning-comes-once
+    kind: allowance
+    scenario: warning
+    expect: { warning: true, secondWarning: false }
+
+  - id: an-urgent-task-runs-at-100-flagged
+    kind: allowance
+    scenario: urgent-at-100
+    expect: { allowed: true, flagged: true }
+
+  - id: the-urgent-overage-cap-raises-an-item
+    kind: allowance
+    scenario: urgent-cap
+    expect: { item: true }
+
+  - id: a-task-due-within-L-is-never-deferred
+    kind: allowance
+    scenario: due-within-lead
+    expect: { deferred: false, counted: true }
+
+  - id: the-10x-row-shows-what-was-deferred
+    kind: contribution
+    expect: { deferred: 15, completed: 30 }
+
+  - id: the-price-rule-fails-a-negative-stress-cell
+    kind: price-rule
+    expect: { pass: false, reasonContains: "stress" }
