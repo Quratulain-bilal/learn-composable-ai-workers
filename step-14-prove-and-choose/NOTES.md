@@ -39,7 +39,7 @@ npm run evals
 - Compare report: `evals/compare.md` / `evals/compare.ts`.
 - Choice/canary: `CHOICE.md`, per-company manifests (`manifests/ledger-desk@0.1.0-sunrise.yaml`, `manifests/ledger-desk@0.1.0-crescent-canary.yaml`), `evals/online/`.
 - Field loop: `evals/FIELD-LOOP.md`.
-- Deploy: blocked by Cloudflare Workers Free limit (10067, 100 DO namespaces/account). Build OK; deploy retry after freeing old workers/namespaces or upgrading plan.
+- Deploy: `bricks-step-14-worker` https://bricks-step-14-worker.annashah.workers.dev (deployed on annashah account; DNS propagation may take a few minutes for /healthz).
 
 ## Reflection
 
