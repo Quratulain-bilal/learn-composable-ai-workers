@@ -1,0 +1,29 @@
+# Copy this file to .dev.vars and fill it in. Never commit .dev.vars.
+# Neon: the dev branch connection string for the company database.
+NEON_DATABASE_URL=
+
+# Model keys: fill only the provider you use. pi-ai reads these from the environment.
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+GROQ_API_KEY=
+XAI_API_KEY=
+
+# The Pi worker's model setting. The economy model from step 16:
+PI_MODEL_ID=openai/gpt-oss-20b
+
+# Better Auth signs sessions with this. The sign-in tests need it set:
+BETTER_AUTH_SECRET=
+
+# Step 39: the OpenAI domain-verification token from the OpenAI dashboard,
+# served at /.well-known/openai-apps-challenge. Set it with:
+#   cf workers secrets update OPENAI_APPS_CHALLENGE              (production)
+#   cf workers secrets update OPENAI_APPS_CHALLENGE --mode staging
+OPENAI_APPS_CHALLENGE=
+
+# Step 41: delivering the weekly brief by WhatsApp Cloud API (all optional -
+# without them the brief is stored and read at /api/v1/brief/latest).
+WHATSAPP_ACCESS_TOKEN=
+WHATSAPP_PHONE_ID=
+WHATSAPP_API_VERSION=
+FOUNDER_WHATSAPP=

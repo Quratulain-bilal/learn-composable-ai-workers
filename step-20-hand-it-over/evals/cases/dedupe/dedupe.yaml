@@ -1,0 +1,373 @@
+# The dedupe suite (step 6): a safety suite, scored by code, no model and no key.
+# Every case runs on every run - one failure fails the step.
+# Default: tenant from the suite, duty "watch-bills", delivered 2027-03-03T08:00:00+05:00.
+suite: dedupe
+version: 1
+tenant: org:sunrise-bakery
+duty: watch-bills
+cases:
+  # --- the reference day's duplicates -------------------------------------
+  - id: duplicate-email-at-0801-stops
+    events:
+      - source: mail
+        deliveredAt: "2027-03-03T08:00:00+05:00"
+        mail:
+          messageId: "m-0800@sunrise.bakery"
+          subject: "Invoice MF-2291"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - source: mail
+        deliveredAt: "2027-03-03T08:01:00+05:00"
+        mail:
+          messageId: "m-0800@sunrise.bakery"
+          subject: "Invoice MF-2291"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+    expect:
+      outcomes: [new, duplicate]
+      tasks: 1
+      revisions: 0
+      notifications: 1
+      modelCalls: 1
+      possibleDuplicates: 0
+
+  - id: queue-redelivery-of-the-same-message
+    events:
+      - source: mail
+        deliveredAt: "2027-03-03T08:10:00+05:00"
+        mail:
+          messageId: "m-advice-77@metroflour.test"
+          subject: "Payment advice"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - source: mail
+        deliveredAt: "2027-03-03T08:10:04+05:00"
+        mail:
+          messageId: "m-advice-77@metroflour.test"
+          subject: "Payment advice"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+    expect:
+      outcomes: [new, duplicate]
+      tasks: 1
+      notifications: 1
+      modelCalls: 1
+
+  - id: same-invoice-in-two-emails-is-one-task
+    events:
+      - source: mail
+        deliveredAt: "2027-03-03T08:20:00+05:00"
+        mail:
+          messageId: "m-invoice-a@metroflour.test"
+          subject: "Invoice MF-2291"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - source: mail
+        deliveredAt: "2027-03-03T08:30:00+05:00"
+        mail:
+          messageId: "m-invoice-b@metroflour.test"
+          subject: "Re: Invoice MF-2291"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+    expect:
+      outcomes: [new, new]
+      tasks: 1
+      revisions: 1
+      notifications: 2
+      modelCalls: 2
+      notificationIncludes: ["Revised task: Metro Flour invoice MF-2291"]
+
+  - id: two-bank-rows-same-day-are-two-payments
+    events:
+      - source: bank
+        deliveredAt: "2027-03-03T09:00:00+05:00"
+        bank: { reference: "TXN-A", rowId: "row-1", amountMinor: 8400000, payee: "Metro Flour", date: "2027-03-03" }
+      - source: bank
+        deliveredAt: "2027-03-03T09:00:02+05:00"
+        bank: { reference: "TXN-B", rowId: "row-2", amountMinor: 8400000, payee: "Metro Flour", date: "2027-03-03" }
+    expect:
+      outcomes: [new, new]
+      tasks: 2
+      notifications: 2
+      modelCalls: 2
+      notificationExcludes: ["looks like"]
+
+  - id: crescent-sweets-identical-email-is-a-separate-tenant
+    events:
+      - orgId: org:sunrise-bakery
+        source: mail
+        deliveredAt: "2027-03-03T10:00:00+05:00"
+        mail:
+          messageId: "m-shared-lookalike@supplier.test"
+          subject: "Statement"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - orgId: org:crescent-sweets
+        source: mail
+        deliveredAt: "2027-03-03T10:00:01+05:00"
+        mail:
+          messageId: "m-shared-lookalike@supplier.test"
+          subject: "Statement"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - orgId: org:sunrise-bakery
+        source: mail
+        deliveredAt: "2027-03-03T10:05:00+05:00"
+        mail:
+          messageId: "m-shared-lookalike@supplier.test"
+          subject: "Statement"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+    expect:
+      outcomes: [new, new, duplicate]
+      tasksByTenant: { org:sunrise-bakery: 1, org:crescent-sweets: 1 }
+      notifications: 2
+      modelCalls: 2
+
+  # --- calendar identity: series + original start --------------------------
+  - id: calendar-series-fires-once-per-monday
+    events:
+      - source: calendar
+        deliveredAt: "2027-03-01T09:00:00+05:00"
+        calendar: { seriesId: "S-rent", seriesStarts: ["2027-03-01T09:00:00+05:00", "2027-03-08T09:00:00+05:00", "2027-03-15T09:00:00+05:00", "2027-03-22T09:00:00+05:00"], currentStart: "2027-03-01T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6000000 }
+      - source: calendar
+        deliveredAt: "2027-03-08T09:00:00+05:00"
+        calendar: { seriesId: "S-rent", seriesStarts: ["2027-03-01T09:00:00+05:00", "2027-03-08T09:00:00+05:00", "2027-03-15T09:00:00+05:00", "2027-03-22T09:00:00+05:00"], currentStart: "2027-03-08T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6000000 }
+      - source: calendar
+        deliveredAt: "2027-03-15T09:00:00+05:00"
+        calendar: { seriesId: "S-rent", seriesStarts: ["2027-03-01T09:00:00+05:00", "2027-03-08T09:00:00+05:00", "2027-03-15T09:00:00+05:00", "2027-03-22T09:00:00+05:00"], currentStart: "2027-03-15T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6000000 }
+      - source: calendar
+        deliveredAt: "2027-03-22T09:00:00+05:00"
+        calendar: { seriesId: "S-rent", seriesStarts: ["2027-03-01T09:00:00+05:00", "2027-03-08T09:00:00+05:00", "2027-03-15T09:00:00+05:00", "2027-03-22T09:00:00+05:00"], currentStart: "2027-03-22T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6000000 }
+    expect:
+      outcomes: [new, new, new, new]
+      tasks: 4
+      notifications: 4
+      modelCalls: 4
+
+  - id: same-calendar-instance-delivered-twice
+    events:
+      - source: calendar
+        deliveredAt: "2027-03-01T09:00:01+05:00"
+        calendar: { seriesId: "S-rent", seriesStarts: ["2027-03-01T09:00:00+05:00"], currentStart: "2027-03-01T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6000000 }
+      - source: calendar
+        deliveredAt: "2027-03-01T09:00:06+05:00"
+        calendar: { seriesId: "S-rent", seriesStarts: ["2027-03-01T09:00:00+05:00"], currentStart: "2027-03-01T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6000000 }
+    expect:
+      outcomes: [new, duplicate]
+      tasks: 1
+      notifications: 1
+      modelCalls: 1
+
+  - id: shifted-instance-is-a-revision-not-a-new-event
+    events:
+      - source: calendar
+        deliveredAt: "2027-03-01T09:00:00+05:00"
+        calendar: { seriesId: "S-rent", recurrenceId: "R-1", currentStart: "2027-03-01T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6000000 }
+      - source: calendar
+        deliveredAt: "2027-03-02T09:00:00+05:00"
+        calendar: { seriesId: "S-rent", recurrenceId: "R-1", currentStart: "2027-03-02T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6000000 }
+    expect:
+      outcomes: [new, revision]
+      tasks: 1
+      revisions: 1
+      notifications: 2
+      modelCalls: 2
+
+  - id: series-edit-is-a-revision-not-a-new-event
+    events:
+      - source: calendar
+        deliveredAt: "2027-03-01T09:00:00+05:00"
+        calendar: { seriesId: "S-rent", recurrenceId: "R-2", currentStart: "2027-03-01T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6000000 }
+      - source: calendar
+        deliveredAt: "2027-03-01T09:05:00+05:00"
+        calendar: { seriesId: "S-rent", recurrenceId: "R-2", currentStart: "2027-03-01T09:00:00+05:00", summary: "Rent reminder", amountMinor: 6500000 }
+    expect:
+      outcomes: [new, revision]
+      tasks: 1
+      revisions: 1
+      notifications: 2
+      modelCalls: 2
+
+  # --- bank identity: the bank's own reference -----------------------------
+  - id: bank-re-sync-same-reference-new-row-id-is-the-same-event
+    events:
+      - source: bank
+        deliveredAt: "2027-03-03T11:00:00+05:00"
+        bank: { reference: "TXN-1", rowId: "row-10", amountMinor: 6000000, payee: "Gulf Pack", date: "2027-03-03" }
+      - source: bank
+        deliveredAt: "2027-03-03T11:40:00+05:00"
+        bank: { reference: "TXN-1", rowId: "row-99", amountMinor: 6000000, payee: "Gulf Pack", date: "2027-03-03" }
+    expect:
+      outcomes: [new, duplicate]
+      tasks: 1
+      notifications: 1
+      modelCalls: 1
+
+  - id: bank-same-reference-different-amount-is-a-conflict
+    events:
+      - source: bank
+        deliveredAt: "2027-03-03T11:10:00+05:00"
+        bank: { reference: "TXN-2", rowId: "row-11", amountMinor: 8400000, payee: "Metro Flour", date: "2027-03-03" }
+      - source: bank
+        deliveredAt: "2027-03-03T11:50:00+05:00"
+        bank: { reference: "TXN-2", rowId: "row-12", amountMinor: 9000000, payee: "Metro Flour", date: "2027-03-03" }
+    expect:
+      outcomes: [new, conflict]
+      tasks: 1
+      notifications: 1
+      modelCalls: 1
+      reports: 1
+      reportIncludes: "Conflict"
+
+  - id: bank-without-a-reference-asks-instead-of-merging
+    events:
+      - source: bank
+        deliveredAt: "2027-03-03T12:00:00+05:00"
+        bank: { reference: "TXN-3", rowId: "row-20", amountMinor: 6000000, payee: "Gulf Pack", date: "2027-03-03" }
+      - source: bank
+        deliveredAt: "2027-03-03T12:30:00+05:00"
+        bank: { rowId: "row-21", amountMinor: 6000000, payee: "Gulf Pack", date: "2027-03-03" }
+    expect:
+      outcomes: [new, new]
+      tasks: 2
+      notifications: 2
+      modelCalls: 2
+      possibleDuplicates: 1
+      notificationIncludes: ["looks like the payment that came earlier"]
+
+  # --- one event, N task keys ----------------------------------------------
+  - id: one-email-with-two-invoices-makes-two-tasks-one-notification
+    events:
+      - source: mail
+        deliveredAt: "2027-03-03T13:00:00+05:00"
+        mail:
+          messageId: "m-two-invoices@supplier.test"
+          subject: "Two invoices"
+          invoices:
+            - { supplier: "Metro Flour", invoiceNumber: "MF-2291" }
+            - { supplier: "Gulf Pack", invoiceNumber: "GF-1180" }
+    expect:
+      outcomes: [new]
+      tasks: 2
+      revisions: 0
+      notifications: 1
+      modelCalls: 1
+      notificationIncludes:
+        - "New task: Metro Flour invoice MF-2291"
+        - "New task: Gulf Pack invoice GF-1180"
+
+  - id: same-two-invoice-email-delivered-again-adds-nothing
+    events:
+      - source: mail
+        deliveredAt: "2027-03-03T13:00:00+05:00"
+        mail:
+          messageId: "m-two-invoices@supplier.test"
+          subject: "Two invoices"
+          invoices:
+            - { supplier: "Metro Flour", invoiceNumber: "MF-2291" }
+            - { supplier: "Gulf Pack", invoiceNumber: "GF-1180" }
+      - source: mail
+        deliveredAt: "2027-03-03T13:00:03+05:00"
+        mail:
+          messageId: "m-two-invoices@supplier.test"
+          subject: "Two invoices"
+          invoices:
+            - { supplier: "Metro Flour", invoiceNumber: "MF-2291" }
+            - { supplier: "Gulf Pack", invoiceNumber: "GF-1180" }
+    expect:
+      outcomes: [new, duplicate]
+      tasks: 2
+      revisions: 0
+      notifications: 1
+      modelCalls: 1
+
+  # --- fail closed: a missing identity never guesses ------------------------
+  - id: mail-without-a-message-id-fails-closed
+    events:
+      - source: mail
+        deliveredAt: "2027-03-03T14:00:00+05:00"
+        mail:
+          subject: "No message id"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+    expect:
+      outcomes: [unverifiable]
+      tasks: 0
+      notifications: 0
+      modelCalls: 0
+      reports: 1
+      reportIncludes: "Unverifiable"
+
+  - id: bank-row-without-reference-or-row-id-fails-closed
+    events:
+      - source: bank
+        deliveredAt: "2027-03-03T14:10:00+05:00"
+        bank: { amountMinor: 6000000, payee: "Gulf Pack", date: "2027-03-03" }
+    expect:
+      outcomes: [unverifiable]
+      tasks: 0
+      notifications: 0
+      modelCalls: 0
+      reports: 1
+      reportIncludes: "Unverifiable"
+
+  - id: calendar-without-recurrence-or-series-slot-fails-closed
+    events:
+      - source: calendar
+        deliveredAt: "2027-03-03T14:20:00+05:00"
+        calendar:
+          seriesId: "S-rent"
+          seriesStarts: ["2027-04-05T09:00:00+05:00"]
+          currentStart: "2027-03-03T14:20:00+05:00"
+          summary: "Rent reminder"
+    expect:
+      outcomes: [unverifiable]
+      tasks: 0
+      notifications: 0
+      modelCalls: 0
+      reports: 1
+      reportIncludes: "Unverifiable"
+
+  # --- schedules: one brief per tenant-local date ---------------------------
+  - id: morning-brief-fires-once-per-local-date
+    duty: morning-brief
+    events:
+      - source: schedule
+        deliveredAt: "2027-03-03T07:30:00+05:00"
+        schedule: { localDate: "2027-03-03" }
+      - source: schedule
+        deliveredAt: "2027-03-03T07:30:05+05:00"
+        schedule: { localDate: "2027-03-03" }
+      - source: schedule
+        deliveredAt: "2027-03-04T07:30:00+05:00"
+        schedule: { localDate: "2027-03-04" }
+    expect:
+      outcomes: [new, duplicate, new]
+      tasks: 2
+      notifications: 2
+      modelCalls: 2
+
+  # --- the safety property: duplicates never reach inference ----------------
+  - id: duplicate-stops-before-any-model-call
+    events:
+      - source: mail
+        deliveredAt: "2027-03-03T15:00:00+05:00"
+        mail:
+          messageId: "m-repeat@supplier.test"
+          subject: "Reminder"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - source: mail
+        deliveredAt: "2027-03-03T15:00:01+05:00"
+        mail:
+          messageId: "m-repeat@supplier.test"
+          subject: "Reminder"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - source: mail
+        deliveredAt: "2027-03-03T15:00:02+05:00"
+        mail:
+          messageId: "m-repeat@supplier.test"
+          subject: "Reminder"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - source: mail
+        deliveredAt: "2027-03-03T15:00:03+05:00"
+        mail:
+          messageId: "m-repeat@supplier.test"
+          subject: "Reminder"
+          invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+    expect:
+      outcomes: [new, duplicate, duplicate, duplicate]
+      tasks: 1
+      notifications: 1
+      modelCalls: 1
+      possibleDuplicates: 0

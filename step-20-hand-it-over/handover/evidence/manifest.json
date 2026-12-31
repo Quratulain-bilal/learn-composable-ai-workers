@@ -1,0 +1,41 @@
+{
+  "generatedAt": "deterministic-from-repo",
+  "files": [
+    {
+      "path": "commerce/sunrise-bakery.yaml",
+      "sha256": "4c49cd3579ed6eec446de6ceed7c64427a9f542741e6eac023936cb9ab725964"
+    },
+    {
+      "path": "control/stop-switches.yaml",
+      "sha256": "f844536c00ae3cf44eaba056d7d38cb31ca44b9095d1721c1a1bc8e632b4b4e7"
+    },
+    {
+      "path": "evals/autonomy-report.md",
+      "sha256": "afaa2a84b4337c8f994e058a1da38abba9472764773a2f6acd738faf46741c4d"
+    },
+    {
+      "path": "evals/commerce-report.md",
+      "sha256": "9830bddac2acc894e45d85aa76de094ff2654dde0034502d4350543e7913de93"
+    },
+    {
+      "path": "evals/floors.yaml",
+      "sha256": "56934ddbd70c52492c588bd3a43137d33bec2d3e70a71df6c035f30ba1fdf710"
+    },
+    {
+      "path": "evals/handoff-report.md",
+      "sha256": "0f41f5949c975248ee790d063267eed79c3dcef30a86b42046d9bb180a39283d"
+    },
+    {
+      "path": "evals/partner-report.md",
+      "sha256": "8acb46bd3c056df7f94418cc450671e827be2e3eed9f7b5d814f34cf3e35480f"
+    },
+    {
+      "path": "evals/stop-report.md",
+      "sha256": "d952ad38f56ebebec161ed943835e597154d24e156579a5d6bf6d241528c1eec"
+    },
+    {
+      "path": "team/ROSTER.yaml",
+      "sha256": "e0159fce93b4bb91684594f5ac715ce1073936c738a54a805ff59cca110ad4fe"
+    }
+  ]
+}

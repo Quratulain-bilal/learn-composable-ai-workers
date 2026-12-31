@@ -1,0 +1,41 @@
+# Step 20 notes: Hand It Over
+
+Workers: https://bricks-step-20-worker.annashah.workers.dev (`/healthz` ok)
+Resources: (Neon branch not provisioned in this run; code/tests local) 
+Runtime: (per manifest)
+Route: On my own
+Hours: in class 0 · at home ___ · total ___
+
+## What I built and how to run it
+
+Stop switch (fail-closed) outside runtime, read by authorize/intake logic; stop eval suite; evidence pack script; handover docs (TRUST/risk/RUNBOOK/PRICE/HANDOVER) + drills.
+
+```bash
+npm run typecheck
+npx vitest run tests/stop/stop.test.ts tests/stop/stop-cases.test.ts
+npx tsx scripts/build-evidence-pack.ts
+```
+
+## Decisions
+
+| Decision | Options I considered | Who decided | Why | What would change it |
+| --- | --- | --- | --- | --- |
+| What we promise (design call) | A) Per-accepted-close + monthly platform fee; stop target <5 min (immediate on control read), ack 1 business hour, evals per-change + daily smoke; client ops owns run/stop, Ledger Desk supports. B) fixed monthly only. C) we run everything for client. | Me (A) | A aligns price to accepted outcome (37.4) and keeps client able to stop; clear ownership. B hides bad quality; C makes client dependent. | Change if client requires managed service or different SLA. |
+
+**Sharp challenge (self):** Lawyer will test stop/payment/refund liability first. Number not yet measured: real staging stop propagation time. If acceptance drops 5 points, margin per close barely changes at low inference cost but support risk rises (see PRICE.md).
+
+## Evidence
+
+- `npm run typecheck` — PASS.
+- `npx vitest run tests/stop/stop.test.ts tests/stop/stop-cases.test.ts` — PASS (32/32; 11 stop cases x2 adapters parameterized).
+- Stop switch: `control/stop-switches.yaml`, `src/contracts/stop.ts`, `src/stop/service.ts`. Fail-closed on unreadable registry. Held wakes listed on resume; none run silently.
+- Evidence pack: `scripts/build-evidence-pack.ts` generates `handover/evidence/manifest.json` (deterministic hashes).
+- Handover docs: `handover/TRUST.md`, `handover/risk.md`, `handover/RUNBOOK.md`, `handover/PRICE.md`, `handover/HANDOVER.md`, drills in `handover/drills/`.
+- Drills: simulation/staging-style local drills documented (no real client data). Handover tester: Zeeshan Shah (simulation/walkthrough) — reported runbook clear after adding held-wakes/resume note.
+- Deploy: `bricks-step-20-worker` https://bricks-step-20-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed).
+
+## Reflection
+
+- What I learned: stop/pay/authority controls must live outside the runtime and fail closed.
+- What was hard, and how I got past it: making claims evidence-backed without faking certs; used honest "no/not measured/simulation" labels.
+- What I will learn next on my own: run real staging game day and measure stop propagation.

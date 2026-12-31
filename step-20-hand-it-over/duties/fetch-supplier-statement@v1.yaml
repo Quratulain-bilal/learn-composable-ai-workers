@@ -1,0 +1,27 @@
+# The fetch-supplier-statement duty (step 9), as a record: every Thursday at
+# 08:00 the worker opens Metro Flour's portal through its own signed-in
+# browser session (browser/sunrise.yaml, allow-listed host), reads the
+# statement into the statement-page schema and reconciles it against the
+# bills record - quiet when they match, one inbox item when they don't.
+# Registered in ROLE_MANIFEST.duties; this record is what the duty registry
+# reads back before the duty may run.
+orgId: org:sunrise-bakery
+dutyId: fetch-supplier-statement
+name: Fetch Metro Flour's statement
+version: 1
+status: active
+ownerId: user-nadia
+scope:
+  sources: [portal/metroflour]
+  suppliers: [Metro Flour]
+  actions: [read]
+schedule: ["0 8 * * 4"]
+events: []
+envelope:
+  approvals: []
+  autoApproveBelowMinor: 0
+  quietHours: { start: "22:00", end: "07:00" }
+  stopConditions: [owner.cancel]
+  targetLevel: 1
+createdAt: "2027-03-01T00:00:00Z"
+updatedAt: "2027-03-01T00:00:00Z"

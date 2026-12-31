@@ -1,0 +1,9 @@
+From: Shop 4 <shop4@supplies.example.com>
+To: Sunrise Bakery <accounts@sunrisebakery.example.com>
+Subject: Receipt 1004
+Date: Wed, 3 Mar 2027 08:01:00 +0500
+Message-ID: <receipt-4-20270303@supplies.example.com>
+X-Source-Id: mail/2027-03-03/routine-04-receipt
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt 1004, total PKR 548.

@@ -1,0 +1,14 @@
+version: stop-registry.v1
+switches:
+  - version: stop.v1
+    companyId: org:sunrise-bakery
+    workerId: bills-worker
+    state: running
+    updatedBy: user-nadia
+    updatedAt: "2027-03-01T00:00:00Z"
+  - version: stop.v1
+    companyId: org:crescent-sweets
+    workerId: close-worker
+    state: running
+    updatedBy: user-asma
+    updatedAt: "2027-03-01T00:00:00Z"
