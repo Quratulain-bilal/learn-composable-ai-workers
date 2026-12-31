@@ -14,7 +14,7 @@ import { z } from "zod";
 
 export const ActorRole = z.enum(["owner", "accountant", "viewer"]);
 
-export const DataClass = z.enum(["public", "customer-financial", "personal", "secret"]);
+export const DataClass = z.enum(["public", "customer-financial", "personal", "secret", "clinical-notes", "claim-metadata", "remittance", "billing-amount", "schedule"]);
 
 /** One action the role may take, and who may take it. */
 export const ActionRule = z.object({

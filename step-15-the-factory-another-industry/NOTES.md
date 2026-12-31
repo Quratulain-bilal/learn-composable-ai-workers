@@ -35,11 +35,12 @@ npm run evals
 ## Evidence
 
 - `npm run typecheck` — PASS.
+- `npx vitest run test/duties/registry.test.ts` — PASS (3/3) after B5 fix.
 - Draft scaffold created (fallback Shifa Physio): `INDUSTRY.md`, `manifests/shifa-physio-billing@1.yaml`, `manifests/contracts/shifa-physio-billing@1.0.0.yaml`, duties (`submit-panel-claims@v1.yaml`, `match-remittances@v1.yaml`), `skills/clinic-claims-triage/SKILL.md`, `ASSEMBLY.md` (Zeeshan Shah Step A + Step B summary), `REUSE.md`.
 - Draft eval cases added (not approved): `evals/cases/shifa-physio/reference-day.yaml`, `quiet-day.yaml`, `look-alike.yaml`, `answer-key.yaml`.
 - Confirmations (Zeeshan, reported): stand-in signoff YES; no real clinic data YES; worker never sends claim / never writes off YES.
-- Shared brick findings recorded (B1-B6) — no breaking shared-code changes applied.
-- Still missing for full README acceptance: domain/owner signed-off frozen key, Shifa eval suite wired+passing, B1-B6 code fixes/tests if needed, both workers deployed as `bricks-step-15-*`, defence.
+- B4 fixed (data classes added). B5 fixed (duty registry test generalized). B1/B2/B3/B6 remain open (need larger refactor/fixture wiring).
+- Still missing for full README acceptance: owner-signed frozen key, Shifa suite wired+passing with real adapter/fixtures, B1/B2/B3/B6, both workers deployed as `bricks-step-15-*`, defence.
 
 ## Reflection
 

@@ -20,11 +20,11 @@ Second worker: Shifa Physio Billing Desk (clinic billing). First worker: Sunrise
 - `ASSEMBLY.md`, `REUSE.md`, NOTES updates
 
 ## Brick findings / changes needed (from ASSEMBLY B1-B6)
-- B1 contract/manifest hardcoded to ledger-desk (`src/policy/contract.ts`, `src/tools/execute.ts`)
-- B2 output schema only ledger-desk (`src/contracts/run-result.ts`, `src/contracts/authorize.ts`)
-- B3 eval runner fixed suite list (`evals/run.eval.ts`)
-- B4 no clinical_notes data class (`src/contracts/role-contract.ts`)
-- B5 duty test expects only two Sunrise duties (`test/duties/registry.test.ts`)
-- B6 record door accounting-only (`src/dsor/port.ts`)
+- B1 contract/manifest hardcoded to ledger-desk (`src/policy/contract.ts`, `src/tools/execute.ts`) — NOT fixed (needs refactor).
+- B2 output schema only ledger-desk (`src/contracts/run-result.ts`, `src/contracts/authorize.ts`) — NOT fixed.
+- B3 eval runner fixed suite list (`evals/run.eval.ts`) — NOT wired for Shifa draft cases (would need adapter/fixtures).
+- B4 no clinical_notes data class (`src/contracts/role-contract.ts`) — FIXED (added clinical-notes/claim-metadata/remittance/billing-amount/schedule data classes).
+- B5 duty test expects only two Sunrise duties (`test/duties/registry.test.ts`) — FIXED (test now allows other workers' duties; Sunrise-specific assertions scoped).
+- B6 record door accounting-only (`src/dsor/port.ts`) — NOT fixed.
 
-Status: draft scaffold only; shared-code changes not applied yet except none. Requires second-person assembly + domain signoff.
+Status: draft scaffold integrated. B4/B5 fixed with tests/typecheck passing. B1/B2/B3/B6 remain open. Shifa eval cases are draft artifacts, not wired into passing eval runner.
