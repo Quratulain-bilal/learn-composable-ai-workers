@@ -1,0 +1,70 @@
+# Nadia's four standing duties, as records. They start as drafts: only her
+# verified yes activates them (src/duties/operations.ts).
+tenant: org:sunrise-bakery
+ownerId: user-nadia
+currency: PKR
+duties:
+  - dutyId: morning-brief
+    name: Morning brief
+    scope:
+      sources: [mail/sunrise, bank/sunrise, calendar/sunrise]
+      suppliers: []
+      actions: [read]
+    schedule: ["30 7 * * 1-5"]
+    events: [mail-arrived, bank-row]
+    deadline: null
+    envelope:
+      approvals: []
+      autoApproveBelowMinor: 0
+      quietHours: { start: "22:00", end: "07:00" }
+      stopConditions: [owner.cancel]
+      targetLevel: 1
+
+  - dutyId: watch-bills
+    name: Watch my bills and commitments
+    scope:
+      sources: [mail/sunrise, bank/sunrise, documents/sunrise]
+      suppliers: [Metro Flour, Gulf Pack]
+      maxAmountMinor: null
+      actions: [read, draft, prepare]
+    schedule: ["0 8 * * *"]
+    events: [supplier-email, bank-row]
+    deadline: "2027-03-05"
+    envelope:
+      approvals: [payment.run, message.send]
+      autoApproveBelowMinor: 0
+      quietHours: { start: "22:00", end: "07:00" }
+      stopConditions: [owner.cancel, bank.revoked]
+      targetLevel: 2
+
+  - dutyId: chase-missing
+    name: Chase what's missing
+    scope:
+      sources: [mail/sunrise, documents/sunrise]
+      suppliers: []
+      actions: [read, draft]
+    schedule: ["0 9 * * 1-5"]
+    events: [mail-arrived, close-question]
+    deadline: "2027-03-05"
+    envelope:
+      approvals: [message.send]
+      autoApproveBelowMinor: 0
+      quietHours: { start: "22:00", end: "07:00" }
+      stopConditions: [owner.cancel]
+      targetLevel: 1
+
+  - dutyId: keep-close-moving
+    name: Keep the close moving
+    scope:
+      sources: [mail/sunrise, calendar/sunrise, documents/sunrise]
+      suppliers: []
+      actions: [read, draft, prepare]
+    schedule: ["0 10 * * 1-5"]
+    events: [mail-arrived, close-question, approval-reply]
+    deadline: "2027-03-05"
+    envelope:
+      approvals: [close.signoff, message.send]
+      autoApproveBelowMinor: 0
+      quietHours: { start: "22:00", end: "07:00" }
+      stopConditions: [owner.cancel, close.complete]
+      targetLevel: 2

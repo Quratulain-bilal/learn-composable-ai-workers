@@ -1,0 +1,27 @@
+# The prepare-close-workbook duty (step 9), as a record: on close day it
+# starts the company's own machine (computer/sunrise.yaml, no host on the
+# network), runs only the fixed scripts whose names and hashes the owner
+# approved - reconcile-bank, then build-workbook - checks every output
+# against the records with a sources sheet, and stops the machine after.
+# Registered in ROLE_MANIFEST.duties; the job list itself lives in the
+# company's computer file, not here (a duty record carries no scripts).
+orgId: org:sunrise-bakery
+dutyId: prepare-close-workbook
+name: Prepare the close workbook
+version: 1
+status: active
+ownerId: user-nadia
+scope:
+  sources: [bank/sunrise, mail/sunrise, documents/sunrise]
+  suppliers: [Metro Flour, Gulf Pack]
+  actions: [read, prepare]
+schedule: ["0 9 1 * *"]
+events: []
+envelope:
+  approvals: []
+  autoApproveBelowMinor: 0
+  quietHours: { start: "22:00", end: "07:00" }
+  stopConditions: [owner.cancel]
+  targetLevel: 3
+createdAt: "2027-03-01T00:00:00Z"
+updatedAt: "2027-03-01T00:00:00Z"

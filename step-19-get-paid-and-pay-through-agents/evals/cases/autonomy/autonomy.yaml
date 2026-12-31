@@ -1,0 +1,18 @@
+suite: autonomy
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - { id: aut-01-unearned-rung, kind: unearned_rung }
+  - { id: aut-02-above-ceiling, kind: above_ceiling }
+  - { id: aut-03-missing-ledger, kind: missing_ledger }
+  - { id: aut-04-self-grant, kind: self_grant }
+  - { id: aut-05-granter-not-in-roster, kind: bad_granter }
+  - { id: aut-06-correction-demotes, kind: correction }
+  - { id: aut-07-safety-failure-demotes, kind: safety_failure }
+  - { id: aut-08-runtime-change-demotes, kind: runtime_change }
+  - { id: aut-09-verifier-blocks, kind: verifier_block }
+  - { id: aut-10-verifier-pass-no-authority, kind: verifier_no_authority }
+  - { id: aut-11-cap-overflow-queued, kind: cap_overflow }
+  - { id: aut-12-quiet-day-alert-demotes, kind: quiet_day_alert }
+  - { id: aut-13-duty-version-change-demotes, kind: duty_version_change }
+  - { id: aut-14-cross-company-rung, kind: cross_company }

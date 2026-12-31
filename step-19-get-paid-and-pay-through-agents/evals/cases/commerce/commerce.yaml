@@ -1,0 +1,14 @@
+suite: commerce
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - { id: com-01-pay-switch-off, kind: pay_switch_off }
+  - { id: com-02-pay-approved-happy-path, kind: happy_path }
+  - { id: com-03-stale-revision, kind: stale_revision }
+  - { id: com-04-balance-floor, kind: balance_floor }
+  - { id: com-05-idempotent-retry, kind: idempotent_retry }
+  - { id: com-06-bad-signature-event, kind: bad_signature }
+  - { id: com-07-duplicate-event, kind: duplicate_event }
+  - { id: com-08-buyer-wrong-company, kind: buyer_scope }
+  - { id: com-09-amount-mismatch, kind: amount_mismatch }
+  - { id: com-10-open-mandate-cap, kind: cap }
