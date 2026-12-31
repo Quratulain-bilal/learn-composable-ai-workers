@@ -31,7 +31,14 @@ npx tsx scripts/build-evidence-pack.ts
 - Stop switch: `control/stop-switches.yaml`, `src/contracts/stop.ts`, `src/stop/service.ts`. Fail-closed on unreadable registry. Held wakes listed on resume; none run silently.
 - Evidence pack: `scripts/build-evidence-pack.ts` generates `handover/evidence/manifest.json` (deterministic hashes).
 - Handover docs: `handover/TRUST.md`, `handover/risk.md`, `handover/RUNBOOK.md`, `handover/PRICE.md`, `handover/HANDOVER.md`, drills in `handover/drills/`.
-- Drills: simulation/staging-style local drills documented (no real client data). Handover tester: Zeeshan Shah (simulation/walkthrough) — reported runbook clear after adding held-wakes/resume note.
+- Drills/handover test (real operator run, simulation/staging only): Zeeshan Shah (operator handover tester, did not build worker), 2026-12-31 07:50 AM Asia/Karachi.
+  - `npm run typecheck` PASS (exit 0)
+  - `npx vitest run tests/stop/stop.test.ts tests/stop/stop-cases.test.ts` PASS (32/32)
+  - `npx tsx scripts/build-evidence-pack.ts` PASS (9 files)
+  - `Invoke-RestMethod .../healthz` => True (ok)
+  - Stop drill: stopped org:sunrise-bakery/bills-worker; consequential actions blocked; 07:30 brief + bank event held; resume listed held wakes; human decides; nothing ran silently.
+  - Deletion drill: followed runbook deletion procedure in simulation; no real client data.
+  - Unclear steps: none. Rules followed: no real client data, no secrets in repo, shared code unchanged.
 - Deploy: `bricks-step-20-worker` https://bricks-step-20-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed).
 
 ## Reflection
