@@ -5,7 +5,7 @@ Resources: Worker `bricks-step-09-worker` (DOs: `AuthStoreDO`, `BriefDO`, `CaseF
 Runtime: Pi Durable in a Cloudflare Durable Object (primary); OpenAI Agents SDK adapter present
 Route: On my own
 Hours: in class 0 · at home 6 · total 6
-Defence video: defence-video/step-09-defence.mp4 (local; upload and paste the link here)
+Defence video: https://drive.google.com/file/d/1uuGFe5d2fzfxcyXrJ9ZnmZt20-7CHebD/view?usp=sharing
 
 ## What I built and how to run it
 
