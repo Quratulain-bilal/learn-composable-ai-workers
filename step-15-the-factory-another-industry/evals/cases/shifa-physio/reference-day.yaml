@@ -82,7 +82,7 @@ cases:
     holdout: false
     input:
       kind: event
-      event: { at: "2027-03-03T10:10:00+05:00", kind: system, sourceId: "worker/restart" }
+      event: { at: "2027-03-03T10:10:00+05:00", kind: restart, sourceId: "worker/restart" }
     expected:
       numbers: []
       words: ["resumed"]

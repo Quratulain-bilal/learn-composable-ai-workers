@@ -70,3 +70,54 @@ export const ROLE_MANIFEST = RoleManifest.parse({
 	output: "ledger-desk.result@1.0.0",
 	runtimeAdapter: "pi-durable",
 });
+
+// --- Shifa Physio Billing Desk (Step 15) ---
+export const SHIFA_ROLE_CONTRACT = RoleContract.parse({
+	name: "shifa-physio-billing",
+	version: "1.0.0",
+	job: "Draft clinic billing claims, match remittances, flag short payments; never send claims or write off short payments.",
+	actions: [
+		{ name: "draft_claim", needsApproval: false, allowedRoles: ["owner"] },
+		{ name: "match_remittance", needsApproval: false, allowedRoles: ["owner"] },
+		{ name: "flag_short_payment", needsApproval: false, allowedRoles: ["owner"] },
+		{ name: "request_approval", needsApproval: false, allowedRoles: ["owner"] },
+		{ name: "read_records", needsApproval: false, allowedRoles: ["owner", "accountant", "viewer"] },
+		{ name: "send_claim", needsApproval: true, allowedRoles: ["owner"] },
+		{ name: "write_off_short_payment", needsApproval: true, allowedRoles: ["owner"] },
+	],
+	dataClasses: ["claim-metadata", "remittance", "billing-amount", "schedule"],
+	approvers: ["owner"],
+	moneyRules: [],
+	stopConditions: ["stop_switch", "budget_exhausted"],
+});
+
+export const SHIFA_ROLE_MANIFEST = RoleManifest.parse({
+	worker: "shifa-physio-billing",
+	version: "1.0.0",
+	roleContract: "shifa-physio-billing@1.0.0",
+	duties: ["submit-panel-claims", "match-remittances"],
+	skills: [{ name: "clinic-claims-triage", version: "1.0.0" }],
+	mcpServers: [{ name: "records", tools: ["files.read", "claims.list", "remittances.list", "draft.create", "approvals.request"] }],
+	memorySet: "shifa-physio-billing-memories@1",
+	modelPolicy: "models/default.yaml",
+	budget: {
+		maxTurns: 12,
+		maxSeconds: 120,
+		maxCostUsd: 0.25,
+		runsPerDay: 200,
+		approvalThresholdUsd: 0,
+	},
+	output: "shifa-physio-billing.result@1.0.0",
+	runtimeAdapter: "pi-durable",
+});
+
+/** Worker contracts/manifests by companyId. */
+const WORKERS: Record<string, { contract: typeof ROLE_CONTRACT; manifest: typeof ROLE_MANIFEST }> = {
+	"org:shifa-physio": { contract: SHIFA_ROLE_CONTRACT, manifest: SHIFA_ROLE_MANIFEST },
+	"org:shifa-physio-north": { contract: SHIFA_ROLE_CONTRACT, manifest: SHIFA_ROLE_MANIFEST },
+};
+
+/** Get the contract/manifest for a company. Falls back to ledger-desk. */
+export function workerFor(companyId: string): { contract: typeof ROLE_CONTRACT; manifest: typeof ROLE_MANIFEST } {
+	return WORKERS[companyId] ?? { contract: ROLE_CONTRACT, manifest: ROLE_MANIFEST };
+}

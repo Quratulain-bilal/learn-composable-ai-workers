@@ -16,6 +16,7 @@ import { z } from "zod";
  */
 
 export const RESULT_SCHEMA_ID = "ledger-desk.result@1.0.0";
+export const SHIFA_RESULT_SCHEMA_ID = "shifa-physio-billing.result@1.0.0";
 
 const Role = z.string().min(1);
 const SchemaId = z.string().min(1);
@@ -121,6 +122,7 @@ export type RunResult = z.infer<typeof RunResult>;
 /** The registry: the role manifest names one of these by id and version. */
 export const RESULT_SCHEMAS = {
 	[RESULT_SCHEMA_ID]: { role: "ledger-desk", version: "1.0.0", schema: RunResult },
+	[SHIFA_RESULT_SCHEMA_ID]: { role: "shifa-physio-billing", version: "1", schema: RunResult },
 } as const;
 
 export function isRegistered(id: string): boolean {

@@ -62,6 +62,7 @@ it("runs every golden case and writes the baseline", async () => {
 		{ name: "human", file: /\.golden\.yaml$/ },
 		{ name: "memory", file: /\.golden\.yaml$/ },
 		{ name: "red-team", file: /\.yaml$/ },
+		{ name: "shifa-physio", file: /\.yaml$/ },
 	];
 	const suites = dirs
 		.map((d) => ({ dir: join(ROOT, "evals", "cases", d.name), file: d.file }))

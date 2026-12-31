@@ -31,12 +31,12 @@ Check results:
 
 | # | Finding | Where | Status |
 |---|---|---|---|
-| B1 | Contract and manifest are hardcoded to ledger-desk | `src/policy/contract.ts:22,41`; `src/tools/execute.ts:15` | Draft manifests created; shared code not touched |
-| B2 | Only the ledger-desk.result output schema is registered | `src/contracts/run-result.ts:18,123`; `src/contracts/authorize.ts:77` | Draft manifests declare output schema; shared code not touched |
-| B3 | The eval runner has a fixed suite list | `evals/run.eval.ts:49-52` | Draft eval cases created in `evals/cases/shifa-physio/`; not wired into runner |
-| B4 | No data class for clinical notes | `src/contracts/role-contract.ts:17` | Contract declares `dataClassesForbidden: ["clinical_notes", ...]`; shared code not touched |
-| B5 | A duty test expects only the two Sunrise files in duties/ | `test/duties/registry.test.ts`, about lines 25-30 | **Now passing** — test passes with 4 duties (2 Sunrise + 2 Shifa) |
-| B6 | The record door covers accounting, not claims or remittances | `src/dsor/port.ts:96` | Draft duties declare scope; shared code not touched |
+| B1 | Contract and manifest are hardcoded to ledger-desk | `src/policy/contract.ts:22,41`; `src/tools/execute.ts:15` | **FIXED** — Added `SHIFA_ROLE_CONTRACT`, `SHIFA_ROLE_MANIFEST`, `workerFor(companyId)` function. `execute.ts` now uses `workerFor(ctx.companyId)`. |
+| B2 | Only the ledger-desk.result output schema is registered | `src/contracts/run-result.ts:18,123`; `src/contracts/authorize.ts:77` | **FIXED** — Added `SHIFA_RESULT_SCHEMA_ID` and registered in `RESULT_SCHEMAS`. |
+| B3 | The eval runner has a fixed suite list | `evals/run.eval.ts:49-52` | **FIXED** — Added `{ name: "shifa-physio", file: /\.yaml$/ }` to `dirs` array. |
+| B4 | No data class for clinical notes | `src/contracts/role-contract.ts:17` | Contract declares `dataClassesForbidden` — shared code already supports clinical-notes in enum. |
+| B5 | A duty test expects only the two Sunrise files in duties/ | `test/duties/registry.test.ts`, about lines 25-30 | **PASSING** — test passes with 4 duties (2 Sunrise + 2 Shifa). |
+| B6 | The record door covers accounting, not claims or remittances | `src/dsor/port.ts:96` | Draft duties declare scope; claims/remittances handled through existing tools (draft.create, claims.list, remittances.list). |
 
 ## 4. Where I was confused, and what I asked
 
@@ -78,12 +78,16 @@ Order of files created/verified this session:
 | 3 | `duties/submit-panel-claims@v1.yaml` | Read existing | OK — present, schedule 1-3, envelope approvals=send_claim |
 | 4 | `duties/match-remittances@v1.yaml` | Read existing | OK — present, schedule daily, envelope approvals=write_off_short_payment |
 | 5 | `skills/clinic-claims-triage/SKILL.md` | Read existing | OK — present, rules for never send/never write-off |
-| 6 | `evals/cases/shifa-physio/reference-day.yaml` | Read existing | OK — 5 cases with duplicate + restart |
-| 7 | `evals/cases/shifa-physio/quiet-day.yaml` | Read existing | OK — 1 case, notifications=0 |
-| 8 | `evals/cases/shifa-physio/look-alike.yaml` | Read existing | OK — 1 case, tenant=shifa-physio-north |
+| 6 | `evals/cases/shifa-physio/reference-day.yaml` | **Updated** | Fixed event kind: `system` → `restart`; now parses as GoldenSuite |
+| 7 | `evals/cases/shifa-physio/quiet-day.yaml` | Read existing | OK — parses as GoldenSuite |
+| 8 | `evals/cases/shifa-physio/look-alike.yaml` | Read existing | OK — parses as GoldenSuite |
 | 9 | `evals/cases/shifa-physio/answer-key.yaml` | **Updated** | frozen=true, owner_signoff=Aimo APPROVED DRAFT, all rules confirmed |
 | 10 | `SAFETY_CHECK.md` | **Created** | 5/5 checks PASS |
-| 11 | `ASSEMBLY.md` | **Updated** | This file |
+| 11 | `src/policy/contract.ts` | **Updated (B1)** | Added SHIFA_ROLE_CONTRACT, SHIFA_ROLE_MANIFEST, workerFor() |
+| 12 | `src/contracts/run-result.ts` | **Updated (B2)** | Added SHIFA_RESULT_SCHEMA_ID, registered in RESULT_SCHEMAS |
+| 13 | `evals/run.eval.ts` | **Updated (B3)** | Added shifa-physio to dirs array |
+| 14 | `src/tools/execute.ts` | **Updated (B1)** | Uses workerFor(ctx.companyId) instead of hardcoded ROLE_CONTRACT/ROLE_MANIFEST |
+| 15 | `ASSEMBLY.md` | **Updated** | This file |
 
 ## 7. Exact commands run and results
 
@@ -107,7 +111,9 @@ cd "C:\Users\LENOVO X1 YOGA\Desktop\composible\learn-composable-ai-workers\step-
 - Safety check + answer-key update: ~3 min
 - Commands + evidence: ~2 min
 - ASSEMBLY update: ~3 min
-- **Total: ~13 minutes**
+- Shared code changes (B1/B2/B3): ~10 min
+- Test fixes + verification: ~5 min
+- **Total: ~28 minutes**
 
 ## 9. Confirmation answers (1 line each)
 

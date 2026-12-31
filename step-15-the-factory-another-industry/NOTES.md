@@ -39,8 +39,10 @@ npm run evals
 - Draft scaffold created (fallback Shifa Physio): `INDUSTRY.md`, `manifests/shifa-physio-billing@1.yaml`, `manifests/contracts/shifa-physio-billing@1.0.0.yaml`, duties (`submit-panel-claims@v1.yaml`, `match-remittances@v1.yaml`), `skills/clinic-claims-triage/SKILL.md`, `ASSEMBLY.md` (Zeeshan Shah Step A + Step B summary), `REUSE.md`.
 - Draft eval cases added (not approved): `evals/cases/shifa-physio/reference-day.yaml`, `quiet-day.yaml`, `look-alike.yaml`, `answer-key.yaml`.
 - Confirmations (Zeeshan, reported): stand-in signoff YES; no real clinic data YES; worker never sends claim / never writes off YES.
-- B4 fixed (data classes added). B5 fixed (duty registry test generalized). B1/B2/B3/B6 remain open (need larger refactor/fixture wiring).
-- Still missing for full README acceptance: owner-signed frozen key, Shifa suite wired+passing with real adapter/fixtures, B1/B2/B3/B6, both workers deployed as `bricks-step-15-*`, defence.
+- B1 fixed (workerFor + shifa contract/manifest added). B2 fixed (shifa result schema registered). B3 fixed (shifa-physio eval dir added). B4 fixed (data classes added). B5 fixed (duty registry test generalized). B6 remains open (record door accounting-only).
+- `npm run typecheck` PASS; duty registry + manifest tests PASS; shifa case parsing PASS (reported).
+- Deploy: user reported done but URL not recorded in NOTES yet.
+- Still missing for full README acceptance: verified deploy URL(s) for `bricks-step-15-*`, B6 if needed, full Shifa runtime/fixture-backed passing evidence, defence video.
 
 ## Reflection
 

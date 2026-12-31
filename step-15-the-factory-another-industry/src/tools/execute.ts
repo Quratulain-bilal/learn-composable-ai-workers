@@ -12,7 +12,7 @@ import {
 } from "../receipt";
 import { assertRole, RoleDenied } from "../tenant";
 import { authorizeAndRecord, tenantsIn, type RefusalRow } from "../contracts/authorize";
-import { ROLE_CONTRACT, ROLE_MANIFEST } from "../policy/contract";
+import { ROLE_CONTRACT, ROLE_MANIFEST, workerFor } from "../policy/contract";
 import { parseBooksQuestion, runAskBooks } from "./ask-books";
 import { importBankCsv } from "../dsor/import";
 import { fetchDashboardPayload } from "../dashboard/fetch.ts";
@@ -226,6 +226,7 @@ async function runToolCall(
   // The contract check, before the door: authorize(action, trustedContext).
   // The trusted context comes from the verified session - never from the args.
   const refusals: RefusalRow[] = [];
+  const { contract: currentContract, manifest: currentManifest } = workerFor(ctx.companyId);
   const check = authorizeAndRecord(
     // Any tenant anywhere in the arguments, not just companyId at the top level.
     { name, tenantInArgs: tenantsIn(args).find((t) => t !== ctx.companyId) },
@@ -233,8 +234,8 @@ async function runToolCall(
       envelope: { orgId: ctx.companyId, userId: ctx.userId, requestId: `execute-${name}` },
       role: ctx.role === "reviewer" ? "accountant" : ctx.role,
       verified: true,
-      contract: ROLE_CONTRACT,
-      manifest: ROLE_MANIFEST,
+      contract: currentContract,
+      manifest: currentManifest,
     },
     (row) => refusals.push(row),
   );
@@ -1352,7 +1353,8 @@ async function runToolCall(
       }
       case "recall_memory": {
         const a = parsed.data as { query: string; scope?: string; limit?: number };
-        const setRef = ROLE_MANIFEST.memorySet;
+        const { manifest: memManifest } = workerFor(ctx.companyId);
+        const setRef = memManifest.memorySet;
         // Time comes from the server clock (or an injected test clock), never from model input.
         const now = options.memoryNow?.() ?? new Date().toISOString();
         try {
