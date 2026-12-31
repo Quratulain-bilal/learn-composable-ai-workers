@@ -46,7 +46,11 @@ npm run evals
 
 ## Evidence
 
-(fill in after build)
+- `npm run typecheck` — baseline PASS.
+- `npx vitest run tests/handoff/contract.test.ts` — PASS (4/4).
+- `npx vitest run tests/handoff/service.test.ts` — PASS (6/6): duplicate delivery one action, unauthorized refused, cross-tenant refused, stale revision refused, unknown/stopped/hop-limit refused, dead-letter after repeated failures.
+- Built: `src/contracts/handoff.ts`, `src/handoffs/service.ts` (idempotent receive, revision check, tenant check, authorize hook, DLQ after retries).
+- Still pending: full queue/Workflow wiring, close-worker manifest/duties, handoff eval YAML suite, linked trace, staging drills, deploy.
 
 ## Reflection
 
