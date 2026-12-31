@@ -43,6 +43,14 @@ npx tsx scripts/build-evidence-pack.ts
   - Trace/evidence locate (Zeeshan): `handover/evidence/manifest.json` (9 files) located; includes stop drill/held wakes/test results. Additional run evidence: `tests/stop/stop.test.ts` 32/32 PASS.
 - Deploy: `bricks-step-20-worker` https://bricks-step-20-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed).
 
+### Fresh verification (2026-12-31, local)
+- `npm run typecheck` — PASS.
+- Key suites PASS: `tests/stop/stop.test.ts`, `tests/stop/stop-cases.test.ts`, `tests/commerce/commerce.test.ts`, `tests/a2a/partner.test.ts`, `tests/a2a/partner-cases.test.ts` = **79/79 PASS**.
+- Deploy: `npm run deploy` uploaded/deployed `bricks-step-20-worker` to `https://bricks-step-20-worker.annashah.workers.dev` (`/healthz` => `{"ok":true}`).
+- Cron schedules update failed with account limit 10072 (worker/workflows deployed; schedule limit is account-level).
+- Secrets set (names only, values not recorded): `WEBHOOK_SECRET`, `COMMERCE_WEBHOOK_SECRET`, `METROFLOUR_PARTNER_SECRET`.
+- Code fixes included in this deploy: server-side webhook HMAC verification, real partner secret resolution (no public literal credential), stop/resume control endpoint, scheduled-job stop checks, durable StopStoreDO for stop state/held wakes.
+
 ## Reflection
 
 - What I learned: stop/pay/authority controls must live outside the runtime and fail closed.
