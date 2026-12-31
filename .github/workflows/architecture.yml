@@ -8,21 +8,31 @@ on:
   push:
     paths:
       - "step-01-take-inventory/**"
+      - "step-20-hand-it-over/**"
+      - "step-21-discovery-to-adopted-outcome/**"
       - ".github/workflows/architecture.yml"
   pull_request:
     paths:
       - "step-01-take-inventory/**"
+      - "step-20-hand-it-over/**"
+      - "step-21-discovery-to-adopted-outcome/**"
       - ".github/workflows/architecture.yml"
   workflow_dispatch:
 
-defaults:
-  run:
-    working-directory: step-01-take-inventory
-
 jobs:
   architecture:
-    name: report runtime and model crossings
+    name: architecture, typecheck and tests (${{ matrix.step }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        step:
+          - step-01-take-inventory
+          - step-20-hand-it-over
+          - step-21-discovery-to-adopted-outcome
+    defaults:
+      run:
+        working-directory: ${{ matrix.step }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,28 +40,17 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: step-01-take-inventory/package-lock.json
+          cache-dependency-path: ${{ matrix.step }}/package-lock.json
 
-      # No dependency is needed to read the sources, but install anyway so the
-      # check runs against the same tree the tests run against.
-      - run: npm ci --prefer-offline
+      - run: npm ci --legacy-peer-deps --prefer-offline
 
-      - name: architecture check (report only at step 1)
-        run: bash scripts/check-architecture.sh
-
-  tests:
-    name: typecheck and tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: step-01-take-inventory/package-lock.json
-
-      - run: npm ci --prefer-offline
+      - name: architecture check
+        run: |
+          if [ "${{ matrix.step }}" = "step-01-take-inventory" ]; then
+            bash scripts/check-architecture.sh
+          else
+            node --experimental-strip-types scripts/check-architecture.ts . --fail
+          fi
 
       - run: npm run typecheck
 

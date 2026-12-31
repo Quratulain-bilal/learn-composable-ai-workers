@@ -1,0 +1,15 @@
+version: roster.v1
+companyId: org:crescent-sweets
+people:
+  - id: user-bilal
+    name: Bilal Ahmed
+    role: owner
+    canGrant: ["*"]
+    dailyQuestionCap: 25
+workers:
+  - id: bills-worker
+    kind: worker
+    owns: ["bank.categorise", "supplier.reminder", "statement.check"]
+  - id: verifier-worker
+    kind: verifier
+    owns: ["review"]

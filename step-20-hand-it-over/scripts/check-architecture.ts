@@ -109,22 +109,25 @@ function inRuntime(path: string): boolean {
  */
 export function findViolations(root: string): string[] {
 	const files: string[] = [];
-	walk(join(root, "src"), files);
+	for (const sub of ["src", "evals", "scripts", "test"]) {
+		walk(join(root, sub), files);
+	}
 	const hits: string[] = [];
 	for (const path of files) {
 		if (path.endsWith(SELF)) continue;
 		const label = relative(root, path).replace(/\\/g, "/");
+		const inSrc = label.startsWith("src/");
 		const lines = readFileSync(path, "utf8").split("\n");
 		lines.forEach((source, index) => {
 			const line = index + 1;
-			if (RUNTIME_RE.test(source)) {
+			if (inSrc && RUNTIME_RE.test(source)) {
 				// src/models/ is the model port: its own harness imports are
 				// reported by section C, not counted as a crossing here.
 				if (!inModels(path) && !inRuntime(path)) hits.push(`${label}:${line}:${source.trim()}`);
 				return;
 			}
 			if (inModels(path) || inRuntime(path)) return;
-			if (MODEL_RE.test(source) || DIRECT_HOST.test(source) || BINDING_MODEL_CALL.test(source)) {
+			if (MODEL_RE.test(source) || (inSrc && (DIRECT_HOST.test(source) || BINDING_MODEL_CALL.test(source)))) {
 				hits.push(`${label}:${line}:${source.trim()}`);
 			}
 		});

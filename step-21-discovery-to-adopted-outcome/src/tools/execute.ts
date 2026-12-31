@@ -205,6 +205,18 @@ async function runToolCall(
 
   // Tenant wall: no tool argument may name a company. The company is only
   // ctx.companyId from the session-resolved TenantContext (step 20).
+  // Step 20-21: global stop switch (fail-closed) checked before every tool action.
+  const { liveStopService } = await import("../live-bricks");
+  const stopDecision = liveStopService.authorizeAction(ctx.companyId, "bills-worker", name);
+  if (!stopDecision.allow) {
+    return {
+      ok: false,
+      summary: `Worker stopped for ${ctx.companyId}: ${stopDecision.reason}`,
+      error: stopDecision.reason,
+      correlationId,
+    };
+  }
+
   if ("companyId" in args || "company_id" in args) {
     return {
       ok: false,

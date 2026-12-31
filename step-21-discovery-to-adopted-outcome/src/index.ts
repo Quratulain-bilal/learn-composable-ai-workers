@@ -615,6 +615,22 @@ export default {
     }
 
 
+    // Step 17-21 live bricks: A2A partner endpoint, commerce webhook, runtime capabilities.
+    if (url.pathname === "/.well-known/agent-card.json" || url.pathname === "/a2a") {
+      const { handleLiveA2A } = await import("./live-bricks");
+      const res = await handleLiveA2A(request);
+      if (res) return res;
+    }
+    if (url.pathname === "/api/commerce/webhook" && request.method === "POST") {
+      const { handleLiveCommerceWebhook } = await import("./live-bricks");
+      const res = await handleLiveCommerceWebhook(request);
+      if (res) return res;
+    }
+    if (url.pathname === "/api/runtime/capabilities" && request.method === "GET") {
+      const { liveRuntimeCapabilities } = await import("./live-bricks");
+      return liveRuntimeCapabilities();
+    }
+
     // --- OAuth for the MCP connector (the directories' requirement) ---
     if (url.pathname === "/.well-known/oauth-protected-resource") {
       return protectedResourceMetadata(request);
@@ -1330,21 +1346,36 @@ export default {
   async queue(batch: MessageBatch<QueueMessage | any>): Promise<void> {
     for (const message of batch.messages) {
       const body: any = message.body;
-      // Step 16: handoff queue messages are routed to handoff consumer.
+      // Step 16-21: handoff queue messages routed with real authorization, verified tenant, and stop switch.
       if (body && body.version === "handoff.v1" && body.handoffId && body.toWorker) {
         const { handleHandoffQueueBatch } = await import("./handoffs/queue-consumer");
         const { MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
-        // Demo/in-memory wiring; real deployment wires Durable Object/Neon stores.
+        const { authorizeLiveHandoff, resolveVerifiedHandoffOrg } = await import("./live-bricks");
         const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
         const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
+        const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
         await handleHandoffQueueBatch({ messages: [message as any] }, {
           store, tasks,
-          authorize: async () => ({ allow: true }),
-          expectedOrgId: (orgId) => orgId,
+          authorize: (h) => authorizeLiveHandoff(h),
+          expectedOrgId: (orgId) => resolveVerifiedHandoffOrg(orgId, existingTask?.orgId),
           currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
           execute: async () => ({ ok: true, result: { checklist_updated: true } }),
           deadLetterAfter: 3,
         });
+        continue;
+      }
+      // Step 20-21: check global stop switch before processing any queued source event.
+      const { liveStopService } = await import("./live-bricks");
+      const qOrg = typeof body?.orgId === "string" ? body.orgId : "org:sunrise-bakery";
+      const wakeCheck = liveStopService.intakeWake({
+        id: String(body?.eventId ?? message.id ?? "queue-evt"),
+        companyId: qOrg,
+        workerId: "bills-worker",
+        kind: "event",
+        at: new Date().toISOString(),
+        summary: `queue event ${String(body?.kind ?? "unknown")}`,
+      });
+      if (!wakeCheck.accepted) {
         continue;
       }
       await processQueueMessage(

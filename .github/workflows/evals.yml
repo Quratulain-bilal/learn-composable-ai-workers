@@ -10,11 +10,15 @@ on:
     paths:
       - "step-02-the-eval-contract/**"
       - "step-03-the-observability-brick/**"
+      - "step-20-hand-it-over/**"
+      - "step-21-discovery-to-adopted-outcome/**"
       - ".github/workflows/evals.yml"
   pull_request:
     paths:
       - "step-02-the-eval-contract/**"
       - "step-03-the-observability-brick/**"
+      - "step-20-hand-it-over/**"
+      - "step-21-discovery-to-adopted-outcome/**"
       - ".github/workflows/evals.yml"
   workflow_dispatch:
 
@@ -28,6 +32,8 @@ jobs:
         step:
           - step-02-the-eval-contract
           - step-03-the-observability-brick
+          - step-20-hand-it-over
+          - step-21-discovery-to-adopted-outcome
     defaults:
       run:
         working-directory: ${{ matrix.step }}

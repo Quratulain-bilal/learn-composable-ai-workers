@@ -1330,17 +1330,23 @@ export default {
   async queue(batch: MessageBatch<QueueMessage | any>): Promise<void> {
     for (const message of batch.messages) {
       const body: any = message.body;
-      // Step 16: handoff queue messages are routed to handoff consumer.
+      // Step 16-19: handoff queue messages routed with verified tenant and real receiver authorization.
       if (body && body.version === "handoff.v1" && body.handoffId && body.toWorker) {
         const { handleHandoffQueueBatch } = await import("./handoffs/queue-consumer");
         const { MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
-        // Demo/in-memory wiring; real deployment wires Durable Object/Neon stores.
+        const VERIFIED_ORGS = new Set(["org:sunrise-bakery", "org:crescent-sweets", "org:shifa-physio"]);
+        const ALLOWED_WORKERS = new Set(["bills-worker", "close-desk", "verifier-worker"]);
         const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
         const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
+        const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
         await handleHandoffQueueBatch({ messages: [message as any] }, {
           store, tasks,
-          authorize: async () => ({ allow: true }),
-          expectedOrgId: (orgId) => orgId,
+          authorize: async (h) => {
+            if (!VERIFIED_ORGS.has(h.tenant.orgId)) return { allow: false, reason: "unverified_tenant" };
+            if (!ALLOWED_WORKERS.has(h.toWorker)) return { allow: false, reason: "unknown_receiver_worker" };
+            return { allow: true };
+          },
+          expectedOrgId: (orgId) => existingTask?.orgId ?? (VERIFIED_ORGS.has(orgId) ? orgId : "__UNVERIFIED_ORG__"),
           currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
           execute: async () => ({ ok: true, result: { checklist_updated: true } }),
           deadLetterAfter: 3,

@@ -25,12 +25,15 @@ export class CommerceService {
     if (!this.paySwitchOn()) return { ok:false, status:"refused", reason:"pay_switch_off" };
     const p = args.payment;
     const m = args.mandate;
+    if (!this.vendorMaster[p.payeeId]) return { ok:false, status:"refused", reason:"unknown_payee" };
+    if (!this.contract.allowedPayees.includes(p.payeeId)) return { ok:false, status:"refused", reason:"payee_not_allowed" };
     if (m.companyId !== p.companyId || m.payeeId !== p.payeeId || m.amountMinor !== p.amountMinor || m.currency !== p.currency) return { ok:false, status:"refused", reason:"mandate_mismatch" };
     if (m.paymentHash !== hashPayment(p)) return { ok:false, status:"refused", reason:"mandate_hash_mismatch" };
     if (m.recordRevision !== p.recordRevision) return { ok:false, status:"refused", reason:"mandate_revision_stale" };
     if (args.currentRevision !== p.recordRevision) return { ok:false, status:"refused", reason:"record_revision_changed" };
     if (m.expiresAt && m.expiresAt < args.now) return { ok:false, status:"refused", reason:"mandate_expired" };
-    if (m.kind === "open" && p.amountMinor > this.contract.caps.perPaymentMinor) return { ok:false, status:"refused", reason:"cap_per_payment" };
+    const openCap = Math.min(this.contract.caps.perPaymentMinor, (m as { maxPerPaymentMinor?: number }).maxPerPaymentMinor ?? Infinity);
+    if (m.kind === "open" && p.amountMinor > openCap) return { ok:false, status:"refused", reason:"cap_per_payment" };
     const day = args.now.slice(0,10);
     const payeeKey = `${p.payeeId}:${day}`;
     const dayKey = `${p.companyId}:${day}`;
