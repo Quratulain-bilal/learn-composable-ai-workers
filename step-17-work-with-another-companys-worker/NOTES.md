@@ -42,7 +42,8 @@ npm run evals
 - `npx vitest run tests/a2a/partner.test.ts` — PASS (10/10).
 - `npx vitest run tests/a2a/partner-cases.test.ts` — PASS (14/14, 13 partner cases).
 - Built: `src/contracts/partner.ts`, `partners/metroflour.partner.yaml`, `src/a2a/partner-service.ts`, `src/a2a/endpoint.ts`, `public/agent-card.json`, `evals/cases/partner/partner.yaml`, `evals/partner-report.md`.
-- Simulation evidence: stand-in partner (`metroflour-agent`, metroflour.example.com) run locally by agent; **no real Metro Flour agent**. Results labeled simulation.
+- Simulation evidence: stand-in partner (`metroflour-agent`, metroflour.example.com) run locally. **Runner:** Zeeshan Shah (ran stand-in partner simulation), 2026-12-31 07:15 AM Asia/Karachi. **No real Metro Flour agent**. Results labeled simulation.
+- Zeeshan run output: `npm run typecheck` PASS (exit 0), `npx vitest run tests/a2a/partner.test.ts` PASS (10/10), `npx vitest run tests/a2a/partner-cases.test.ts` PASS (14/14). Outbound t1/o1 input-required->completed same task id. Inbound m1 accepted then duplicate ignored.
 
 ### Simulated exchange (evidence)
 - Outbound (duty step): task `t1` message `o1` from `org:sunrise-bakery` bills worker -> `metroflour-agent` skill `confirm-payment-date` (MF-2291, proposed 2027-03-08), card/signature/host verified, data class `payment-date` allowed. State: submitted -> input-required ("confirm Monday?") -> completed ("Monday confirmed"). Same task id continued across simulated sleep/wake.
