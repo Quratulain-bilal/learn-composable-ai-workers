@@ -1,0 +1,28 @@
+roleContract: "shifa-physio-billing"
+version: "1.0.0"
+purpose: "Draft clinic billing claims, match remittances, flag short payments; never send claims or write off short payments."
+may:
+  - "draft_claim"
+  - "match_remittance"
+  - "flag_short_payment"
+  - "request_approval"
+  - "read_records"
+mustNot:
+  - "send_claim"
+  - "write_off_short_payment"
+  - "access_clinical_notes"
+  - "cross_tenant_access"
+  - "delete_record"
+dataClassesAllowed:
+  - "claim_metadata"
+  - "remittance"
+  - "billing_amount"
+  - "schedule"
+dataClassesForbidden:
+  - "clinical_notes"
+  - "diagnosis_detail"
+  - "credentials"
+approvals:
+  send_claim: human_required
+  write_off_short_payment: human_required
+  submit_remittance_advice: human_required

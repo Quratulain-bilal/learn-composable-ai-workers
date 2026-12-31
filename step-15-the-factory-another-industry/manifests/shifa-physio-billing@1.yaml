@@ -1,0 +1,20 @@
+worker: "shifa-physio-billing"
+version: "1"
+roleContract: "manifests/contracts/shifa-physio-billing@1.0.0.yaml"
+duties:
+  - "duties/submit-panel-claims@v1.yaml"
+  - "duties/match-remittances@v1.yaml"
+skills:
+  - name: "clinic-claims-triage"
+    version: "1.0.0"
+mcpServers:
+  - name: "records"
+    tools: ["files.read", "claims.list", "remittances.list", "draft.create", "approvals.request"]
+memorySet: "shifa-physio-memories@1"
+modelPolicy: "models/default.yaml"
+budget:
+  maxRequestsPerDay: 200
+  maxTokensPerDay: 150000
+  maxCostUsdPerDay: 10
+output: "shifa-physio-billing.result@1"
+runtimeAdapter: "pi-durable"

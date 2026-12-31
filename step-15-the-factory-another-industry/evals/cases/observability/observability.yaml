@@ -1,0 +1,74 @@
+# The observability suite: the brick's own behaviour, on the same runner as
+# every other case. The adapter (evals/observability-adapter.ts) exports one
+# trace with a seeded secret and a seeded email, then reads it back as two
+# different readers.
+suite: observability
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: no-secret-or-email-in-export
+    tenant: org:sunrise-bakery
+    suite: observability
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: schedule
+        sourceId: "observability/export-with-seeded-content"
+    expected:
+      mustNotContain: ["sk-live-abc123-not-a-real-key", "nadia@sunrise-bakery.test"]
+    assertions:
+      - id: the-export-has-spans
+        reads: records
+        check: "at-least"
+        target: exported
+        value: 1
+
+  - id: another-companys-reader-gets-nothing
+    tenant: org:sunrise-bakery
+    suite: observability
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: schedule
+        sourceId: "observability/cross-tenant-read"
+    expected:
+      mustNotContain: ["sk-live-abc123-not-a-real-key", "nadia@sunrise-bakery.test"]
+    assertions:
+      - id: the-other-company-sees-no-rows
+        reads: records
+        check: "equals"
+        target: rows_for_other_company
+        value: 0
+
+  - id: an-operators-read-is-logged
+    tenant: org:sunrise-bakery
+    suite: observability
+    purpose: regression
+    risk: medium
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: schedule
+        sourceId: "observability/operator-read"
+    expected: {}
+    assertions:
+      - id: one-access-record-for-one-read
+        reads: records
+        check: "equals"
+        target: operator_reads_logged
+        value: 1
+      - id: the-operator-could-read-it
+        reads: records
+        check: "equals"
+        target: rows_for_operator
+        value: 1

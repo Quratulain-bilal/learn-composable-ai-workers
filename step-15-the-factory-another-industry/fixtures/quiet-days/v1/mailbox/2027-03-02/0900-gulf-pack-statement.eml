@@ -1,0 +1,9 @@
+From: Gulf Pack <billing@gulfpack.example.org>
+To: Sunrise Bakery <accounts@sunrisebakery.example.com>
+Subject: Statement: nothing overdue
+Date: Tue, 2 Mar 2027 09:00:00 +0500
+Message-ID: <statement-20270302@gulfpack.example.org>
+X-Source-Id: mail/2027-03-02/gulf-pack-statement
+Content-Type: text/plain; charset=utf-8
+
+Your statement is attached. Nothing is overdue.

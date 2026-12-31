@@ -1,0 +1,12 @@
+duty: submit-panel-claims
+version: v1
+owner: shifa-physio-billing
+goal: "Prepare and draft panel claims due by 3rd; request approval before sending."
+schedule: "0 8 1-3 * *"
+inputs:
+  - claims.queue
+  - panel.rules
+outputs:
+  - draft.claim_batch
+approval_required: true
+human_decision: "Staff/human sends approved claim. Worker never sends."

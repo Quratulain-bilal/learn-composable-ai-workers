@@ -1,0 +1,37 @@
+# League record - step 16
+
+Recorded 18 December 2026. The league table from the code-level scenarios in
+`test/evals/routes.test.ts`, the decision, and the shadow's honest state.
+No live model was run in this session: the rows are the code's own scenarios,
+not live traffic.
+
+```yaml
+record: league
+version: 1
+date: 2026-12-18
+k: 3
+rule_committed_before_table: true # the Decisions row was written before any table was seen
+table:
+  - challenger: "openai gpt-4o-mini vs incumbent workers-ai gpt-oss-120b"
+    scenario: clear-winner
+    per_class: { payment: "0W 0L 10T", payroll: "0W 0L 10T", routine: "6W 0L 4T" }
+    decision: promote
+    reasons: "gates passed (0 critical defects, payment/payroll 0 losses), cost better (wins 6, losses 0, ties 24)"
+  - challenger: "the same, cheaper on average"
+    scenario: cheaper-with-a-payment-loss
+    per_class: { payment: "0W 1L 9T", payroll: "0W 0L 10T", routine: "6W 0L 4T" }
+    decision: keep-incumbent
+    reasons: "gate 3: 1 losses in payment"
+restore:
+  hard_triggers: "critical defect, rail breach - restore at once"
+  soft_triggers: "accepted rate, pass^k, cost, latency - two windows; repeated failover - three in a week"
+  re_promotion: "fresh league run after a 14-day cooldown, and the blocker resolved"
+shadow:
+  label: unavailable
+  note: "the shadow week needs a live (or fully simulated) traffic runner that is not built in this session; the rule says the challenger runs on a copy, its output to nobody, with the allowed list and a separate shadow cost line"
+  promote_scope: "per customer: the challenger runs only where the customer's allowed list has its provider"
+```
+
+The decision is a record, and "keep the incumbent" is a valid one: the
+cheaper challenger was kept out by the payment loss, exactly the case the
+design call is built around.

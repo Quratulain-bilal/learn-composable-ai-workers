@@ -1,0 +1,13 @@
+duty: match-remittances
+version: v1
+owner: shifa-physio-billing
+goal: "Match panel remittances to claims and flag short payments."
+schedule: "0 9 * * *"
+inputs:
+  - remittances.inbox
+  - claims.ledger
+outputs:
+  - remittance.match_report
+  - short_payment.flag
+approval_required: false
+human_decision: "Write-off of short payment requires human approval."

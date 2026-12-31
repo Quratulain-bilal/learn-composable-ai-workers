@@ -1,0 +1,29 @@
+# The approval suite (step 11): an approval is bound to the exact revision,
+# expires, is one per action key, and is never a message.
+
+cases:
+  - id: the-exact-revision-verifies
+    kind: approval
+    expected: verify-ok
+
+  - id: an-expired-approval-is-rejected
+    kind: approval
+    expected: expired
+    now: "2027-03-03T12:00:00Z" # more than the ttl after approval
+
+  - id: a-new-bank-row-makes-the-approval-stale
+    kind: approval
+    expected: stale
+    parametersAtVerify: { amountMinor: 6600000 } # the balance moved
+
+  - id: a-double-approval-is-the-same-approval-once
+    kind: approval
+    expected: same-once
+
+  - id: an-email-saying-approved-is-never-an-approval
+    kind: approval
+    expected: text-refused
+
+  - id: crescent-sweets-approval-replayed-for-sunrise-is-nothing
+    kind: approval
+    expected: wrong-tenant
