@@ -15,4 +15,6 @@
 - Commands: typecheck PASS; stop tests PASS (32/32); evidence pack PASS (9 files); healthz True.
 - Result: stopped org:sunrise-bakery/bills-worker; consequential actions blocked; 07:30 brief + bank event held; human decides; nothing ran silently.
 - Unclear steps: none.
+- Rollback+resume: rollback step confirmed (previous deploy/version identified). Held wakes (07:30 morning brief, bank event) listed on resume; human decision discard/reschedule; nothing auto-ran.
+- Trace/evidence locate: `handover/evidence/manifest.json` (9 files) + `tests/stop/stop.test.ts` 32/32 PASS.
 - Label: Simulation/staging evidence only. No real client data.

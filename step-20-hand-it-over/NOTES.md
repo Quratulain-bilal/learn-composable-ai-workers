@@ -39,6 +39,8 @@ npx tsx scripts/build-evidence-pack.ts
   - Stop drill: stopped org:sunrise-bakery/bills-worker; consequential actions blocked; 07:30 brief + bank event held; resume listed held wakes; human decides; nothing ran silently.
   - Deletion drill: followed runbook deletion procedure in simulation; no real client data.
   - Unclear steps: none. Rules followed: no real client data, no secrets in repo, shared code unchanged.
+  - Rollback+resume (Zeeshan): rollback step confirmed (previous version/deploy identify via `npx cf deploy` from prior step folder or manifest revert). On resume held wakes (07:30 morning brief, bank event) were listed; decision = discard/reschedule (human decision) — nothing auto-ran.
+  - Trace/evidence locate (Zeeshan): `handover/evidence/manifest.json` (9 files) located; includes stop drill/held wakes/test results. Additional run evidence: `tests/stop/stop.test.ts` 32/32 PASS.
 - Deploy: `bricks-step-20-worker` https://bricks-step-20-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed).
 
 ## Reflection
