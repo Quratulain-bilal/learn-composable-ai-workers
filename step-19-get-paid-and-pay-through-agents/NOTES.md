@@ -45,7 +45,7 @@ npm run evals
 - Built: `src/contracts/commerce.ts`, `commerce/sunrise-bakery.yaml`, `src/commerce/service.ts`, `evals/cases/commerce/commerce.yaml`, `evals/commerce-report.md`, `scripts/reconcile.ts`.
 - Simulation/test mode only. No real money. Provider stand-in (no live Stripe keys). Buying agent simulated.
 - Key drills evidenced by tests: pay switch off blocks; stale revision/floor blocks; timeout+idempotency prevents double pay; bad signature rejected/duplicate deduped; buyer scoped + amount mismatch refused.
-- Deploy: pending.
+- Deploy: `bricks-step-19-worker` https://bricks-step-19-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed). Test mode/simulation only.
 
 ## Reflection
 
