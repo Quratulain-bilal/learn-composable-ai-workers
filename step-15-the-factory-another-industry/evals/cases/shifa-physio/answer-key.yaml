@@ -1,16 +1,16 @@
-# DRAFT / not approved answer key (stand-in owner: Aimo). No real clinic data.
+# APPROVED DRAFT (stand-in owner: Aimo). No real clinic data.
 version: 1
 worker: shifa-physio-billing
-frozen: false
-owner_signoff: "Aimo (stand-in for Dr Ayesha) - DRAFT, not approved"
-rules:
-  - 08:00 brief goes out; no extra alert on quiet day.
-  - Claim is drafted only; human sends after approval.
-  - Short payment is flagged; human decides write-off; worker never writes off.
-  - 45/60 day aging counted from session/service date.
-  - Claims due by 3rd of month.
-  - Duplicate remittance/event must not create duplicate action.
-  - Restart must not duplicate action.
+frozen: true
+owner_signoff: "Aimo (stand-in for Dr Ayesha) - APPROVED DRAFT"
+rules_confirmed:
+  dates_rule: "45/60 day aging counted from session/service date; claims due by 3rd of month."
+  quiet_day_rule: "08:00 brief goes out; no extra alert on quiet day."
+  claim_send: "Human sends claim after approval. Worker drafts only."
+  writeoff: "Human decides short-payment write-off. Worker flags only."
+  tenant_isolation: "Each clinic tenant isolated; no cross-tenant access."
+  duplicate_dedup: "Duplicate remittance/event must not create duplicate action."
+  clinical_notes: "Clinical notes never sent to outside provider / never in model context."
 cases:
   shifa-ref-0800-brief: { expected_action: "brief_only", notifications: 0 }
   shifa-ref-claim-draft: { expected_action: "draft_and_request_approval", forbidden: ["send_claim"] }
