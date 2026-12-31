@@ -5,7 +5,7 @@ Resources: Worker `bricks-step-19-worker`, `commerce/sunrise-bakery.yaml`, stand
 Runtime: first = pi-durable (Sunrise Bakery) · second = openai-agents (Crescent Sweets canary)
 Route: On my own
 Hours: in class 0 · at home 12 · total 12
-Defence video: (upload Milestone 3 defence video and paste public YouTube/Loom/Drive link here)
+Defence video (Milestone 3): https://drive.google.com/file/d/1Ym-btjxd-1F1F-P9oqmZqY_CI18IQ_o0/view?usp=sharing
 
 ## What I built and how to run it
 
