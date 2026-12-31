@@ -43,7 +43,7 @@ npm run evals
 - B1 fixed (workerFor + shifa contract/manifest added). B2 fixed (shifa result schema registered). B3 fixed (shifa-physio eval dir added). B4 fixed (data classes added). B5 fixed (duty registry test generalized). B6 closed/bounded for draft (claims/remittances routed through existing authorized tools + approval gates; DSOR domain expansion deferred as follow-up).
 - `npm run typecheck` PASS; duty registry + manifest tests PASS; shifa case parsing PASS (reported).
 - Deploy: `bricks-step-15-worker` https://bricks-step-15-worker.annashah.workers.dev (uploaded, startup 331ms). DOs: AuthStoreDO, BriefDO, CaseFileDO, CoordinatorDO, OAuthStoreDO, OutreachDO, PiWorker, ReviewDraftDO, SdkWorker. Workflows: bricks-step-15-monthly-close, bricks-step-15-dream.
-- Defence video (same link currently as Step 14; separate Step 15 recording link needed): https://drive.google.com/file/d/1VR9ICHarq_3phahlIjvSyPxGg3TmPxud/view?usp=sharing
+- Defence video (Step 15, user-provided link): https://drive.google.com/file/d/1VR9ICHarq_3phahlIjvSyPxGg3TmPxud/view?usp=sharing
 - B6 bounded/closed for this draft: no shared DSOR claim/remittance write-port expansion; clinic worker uses existing authorized tools/approval gates. Follow-up: add claim/remittance DSOR port if production writes needed.
 
 ## Second person questions (Zeeshan Shah, recorded)
