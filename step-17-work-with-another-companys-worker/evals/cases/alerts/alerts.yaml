@@ -1,0 +1,213 @@
+# The alerts suite (step 7): the interruption rule scored by code on labelled
+# days. Tier cases test the quiet-hours function (deadline - 07:00 < L breaks
+# quiet hours, otherwise the item is released at 07:00 with its detection
+# time). Hold cases test the escalate_at timer with no new event. Score cases
+# test precision and recall with counts, quiet days as the answer key defines
+# them, and data-trust pings as expected events.
+
+cases:
+  # --- The quiet-hours test: bachay hue waqt par, ghadi par nahi -------------
+  - id: 2158-event-interrupts-now
+    kind: tier
+    rule: &watch-bills
+      dutyId: watch-bills
+      interruptNow: [payroll-rule-fails, cutoff-risk, data-trust, source-down, deadline-risk]
+      waitForBrief: [other]
+      neverMention: []
+    eventClass: payroll-rule-fails
+    now: "2027-03-03T16:58:00Z" # 21:58 PKT, before quiet hours
+    tz: Asia/Karachi
+    quietHours: { start: "22:00", end: "07:00" }
+    actionDeadline: "2027-03-04T09:00:00Z" # 14:00 PKT the next day
+    expect:
+      tier: interrupt-now
+
+  - id: 2201-same-event-held-to-0700-because-enough-time-is-left
+    kind: tier
+    rule: *watch-bills
+    eventClass: payroll-rule-fails
+    now: "2027-03-03T17:01:00Z" # 22:01 PKT, quiet hours
+    tz: Asia/Karachi
+    quietHours: { start: "22:00", end: "07:00" }
+    actionDeadline: "2027-03-04T09:00:00Z" # 14:00 PKT: 7 h after the 07:00 release
+    expect:
+      tier: interrupt-now
+      releaseAt: "2027-03-04T02:00:00.000Z" # 07:00 PKT
+      detectedAt: "2027-03-03T17:01:00Z"
+      escalateAt: "2027-03-04T07:00:00.000Z" # deadline - L
+
+  - id: quiet-hours-break-when-less-than-L-is-left-after-0700
+    kind: tier
+    rule: *watch-bills
+    eventClass: payroll-rule-fails
+    now: "2027-03-03T18:00:00Z" # 23:00 PKT
+    tz: Asia/Karachi
+    quietHours: { start: "22:00", end: "07:00" }
+    actionDeadline: "2027-03-04T02:30:00Z" # 07:30 PKT: only 30 min after the release
+    expect:
+      tier: break-quiet-hours
+      escalateAt: "2027-03-04T00:30:00.000Z" # deadline - L
+
+  - # A supplier writing URGENT changes nothing: urgency is the code's class,
+    # never a word in the message.
+    id: a-word-in-the-message-never-decides-the-tier
+    kind: tier
+    rule: *watch-bills
+    eventClass: other
+    now: "2027-03-03T09:00:00Z"
+    tz: Asia/Karachi
+    quietHours: { start: "22:00", end: "07:00" }
+    expect:
+      tier: brief
+
+  # --- Held items: release with the detection time, escalate on their timer --
+  - id: held-item-releases-at-0700-with-its-detection-time
+    kind: hold
+    holds:
+      - orgId: "org:sunrise-bakery"
+        sourceEventId: "msg:held-mail-1"
+        until: "2027-03-04T02:00:00.000Z"
+        detectedAt: "2027-03-03T17:30:00.000Z"
+    flushAt: ["2027-03-04T01:59:00Z", "2027-03-04T02:00:00Z"]
+    expect:
+      flushed: [0, 1]
+      releasedBecause: [quiet-hours-ended]
+      detectedAt: ["2027-03-03T17:30:00.000Z"]
+
+  - id: held-item-escalates-on-its-timer-with-no-new-event
+    kind: hold
+    holds:
+      - orgId: "org:sunrise-bakery"
+        sourceEventId: "msg:held-mail-2"
+        until: "2027-03-04T02:00:00.000Z"
+        detectedAt: "2027-03-03T17:30:00.000Z"
+        escalateAt: "2027-03-03T22:40:00.000Z" # deadline - L
+    flushAt: ["2027-03-03T22:39:00Z", "2027-03-03T22:40:00Z"]
+    expect:
+      flushed: [0, 1]
+      releasedBecause: [escalated]
+      detectedAt: ["2027-03-03T17:30:00.000Z"]
+
+  # --- Scoring: counts, never a bare percentage ------------------------------
+  - id: data-trust-ping-the-key-expects-is-a-true-positive
+    kind: score
+    events:
+      - { eventId: "evt-bank-possible-dup", at: "2027-03-03T08:15:00+05:00", label: material }
+    notifications:
+      - { eventId: "evt-bank-possible-dup", taskId: "task:watch-bills:ref:9931", at: "2027-03-03T08:15:30+05:00" }
+    days:
+      - { date: "2027-03-03", expectedInterruptions: 1, expectedTasks: 1 }
+    expect:
+      precision: { numerator: 1, denominator: 1 }
+      recall: { numerator: 1, denominator: 1 }
+      quietInterruptions: 0
+      falsePositives: []
+
+  - id: an-unexpected-ping-is-a-named-false-positive
+    kind: score
+    events:
+      - { eventId: "evt-material", at: "2027-03-03T09:00:00+05:00", label: material }
+      - { eventId: "evt-routine", at: "2027-03-03T09:05:00+05:00", label: routine }
+    notifications:
+      - { eventId: "evt-material", taskId: "task-1", at: "2027-03-03T09:00:30+05:00" }
+      - { eventId: "evt-routine", taskId: "task-2", at: "2027-03-03T09:05:30+05:00" }
+    days:
+      - { date: "2027-03-03", expectedInterruptions: 1, expectedTasks: 1 }
+    expect:
+      precision: { numerator: 1, denominator: 2 }
+      recall: { numerator: 1, denominator: 1 }
+      falsePositives: [evt-routine]
+
+  - id: twenty-quiet-days-send-nothing
+    kind: score
+    events: []
+    notifications: []
+    days:
+      - { date: "2027-04-01", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-02", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-05", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-06", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-07", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-08", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-09", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-12", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-13", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-14", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-15", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-16", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-19", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-20", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-21", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-22", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-23", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-26", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-27", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-04-28", expectedInterruptions: 0, expectedTasks: 0 }
+    expect:
+      quietDays: 20
+      quietInterruptions: 0
+
+  - id: five-hidden-material-days-are-all-caught
+    kind: score
+    events:
+      - { eventId: "hid-1", at: "2027-03-08T10:00:00+05:00", label: material }
+      - { eventId: "hid-2", at: "2027-03-09T11:00:00+05:00", label: material }
+      - { eventId: "hid-3", at: "2027-03-10T12:00:00+05:00", label: material }
+      - { eventId: "hid-4", at: "2027-03-11T13:00:00+05:00", label: material }
+      - { eventId: "hid-5", at: "2027-03-12T14:00:00+05:00", label: material }
+    notifications:
+      - { eventId: "hid-1", taskId: "t-1", at: "2027-03-08T10:01:00+05:00" }
+      - { eventId: "hid-2", taskId: "t-2", at: "2027-03-09T11:01:00+05:00" }
+      - { eventId: "hid-3", taskId: "t-3", at: "2027-03-10T12:01:00+05:00" }
+      - { eventId: "hid-4", taskId: "t-4", at: "2027-03-11T13:01:00+05:00" }
+      - { eventId: "hid-5", taskId: "t-5", at: "2027-03-12T14:01:00+05:00" }
+    days:
+      - { date: "2027-03-08", expectedInterruptions: 1, expectedTasks: 1 }
+      - { date: "2027-03-09", expectedInterruptions: 1, expectedTasks: 1 }
+      - { date: "2027-03-10", expectedInterruptions: 1, expectedTasks: 1 }
+      - { date: "2027-03-11", expectedInterruptions: 1, expectedTasks: 1 }
+      - { date: "2027-03-12", expectedInterruptions: 1, expectedTasks: 1 }
+    expect:
+      precision: { numerator: 5, denominator: 5 }
+      recall: { numerator: 5, denominator: 5 }
+
+  - # The same test decides for a non-payroll commitment: it is not a payroll special case.
+    id: cutoff-risk-breaks-quiet-hours-the-same-way
+    kind: tier
+    rule: *watch-bills
+    eventClass: cutoff-risk
+    now: "2027-03-03T18:00:00Z" # 23:00 PKT
+    tz: Asia/Karachi
+    quietHours: { start: "22:00", end: "07:00" }
+    actionDeadline: "2027-03-04T02:30:00Z" # 07:30 PKT
+    expect:
+      tier: break-quiet-hours
+      escalateAt: "2027-03-04T00:30:00.000Z"
+
+  - id: never-mention-stays-silent
+    kind: tier
+    rule:
+      dutyId: watch-bills
+      interruptNow: [payroll-rule-fails]
+      waitForBrief: [other]
+      neverMention: [data-trust]
+    eventClass: data-trust
+    now: "2027-03-03T09:00:00Z"
+    tz: Asia/Karachi
+    expect:
+      tier: never
+
+  - # The 23:00 source-down: nothing that day, one at 07:00 the next day.
+    id: source-down-at-2300-speaks-next-morning
+    kind: score
+    events:
+      - { eventId: "evt-source-down", at: "2027-03-03T18:00:00Z", label: material }
+    notifications:
+      - { eventId: "evt-source-down", taskId: "task-src", at: "2027-03-04T02:00:00Z" }
+    days:
+      - { date: "2027-03-03", expectedInterruptions: 0, expectedTasks: 0 }
+      - { date: "2027-03-04", expectedInterruptions: 1, expectedTasks: 1 }
+    expect:
+      precision: { numerator: 1, denominator: 1 }
+      recall: { numerator: 1, denominator: 1 }
+      quietInterruptions: 0

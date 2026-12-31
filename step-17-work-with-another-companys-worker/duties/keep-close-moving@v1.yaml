@@ -1,0 +1,21 @@
+# Close worker duty: keep close moving when bills worker hands off a change.
+orgId: org:sunrise-bakery
+dutyId: keep-close-moving
+name: Keep close moving
+version: 1
+status: active
+ownerId: user-nadia
+scope:
+  sources: [handoff/bills-worker, close.checklist, bills.ledger]
+  suppliers: []
+  actions: [read, prepare]
+schedule: ["0 9 * * 1-5"]
+events: ["handoff.close.update_from_bills", "bill.moved_out_of_run"]
+envelope:
+  approvals: [post_close_entry, send_external_note]
+  autoApproveBelowMinor: 0
+  quietHours: { start: "22:00", end: "07:00" }
+  stopConditions: [owner.cancel, stop_switch]
+  targetLevel: 1
+createdAt: "2027-03-01T00:00:00Z"
+updatedAt: "2027-03-01T00:00:00Z"

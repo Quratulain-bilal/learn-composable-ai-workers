@@ -1,0 +1,11 @@
+You can cover payroll: 150,000 minus 120,000 leaves about 30,000 PKR. That's a thin buffer, so here's what I'd do:
+
+1. **Confirm the 60,000 debit** matches the repair invoice, and keep the receipt. Record it as repairs and maintenance so it doesn't turn up as an unexplained item at month-end close.
+2. **List everything else due before payroll clears**, such as rent, utilities, supplier payments, and cheques you've issued that haven't cleared yet. Anything over about 30,000 combined puts you short.
+3. **Check what's coming in.** If customers owe you (udhaar balances, unpaid invoices), chasing those now is the easiest way to widen the buffer.
+4. **Pause non-essential spending** until payroll has gone out.
+5. **If you do come up short**, talk to your supplier about a few days' extension before touching payroll, since staff delays cost you the most trust.
+
+Today is Friday, so if payroll is due today, I'd pay it now while the balance is known rather than risk another debit landing first.
+
+If you'd like, I can record the oven repair in your books and show what else is pending for this period. Do you have other payments due before Friday?

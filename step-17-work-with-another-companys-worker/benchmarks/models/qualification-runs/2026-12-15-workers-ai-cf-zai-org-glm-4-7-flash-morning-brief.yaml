@@ -1,0 +1,18 @@
+duty: morning-brief
+scenario: qualification@v1
+provider: workers-ai
+model_id: "@cf/zai-org/glm-4.7-flash"
+version: "@cf/zai-org/glm-4.7-flash"
+date: 2026-12-15
+route: single
+runs: 3
+tokens: { input: 21441, output: 24902, cached_input: 0 }
+retries: 1
+latency_ms: { median: 13386, p95: 46861 }
+reviewer_minutes: 0
+accepted: 15
+critical_defects: 1
+variable_cost_usd: 0.011247
+cost_per_accepted_task_usd: 0.000750
+label: measured
+notes: "qualification suite: accepted = cases passed by the code scorer; low-risk cases ran once per the design call"

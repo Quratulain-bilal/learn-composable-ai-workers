@@ -1,0 +1,48 @@
+suite: handoff
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: handoff-0830-mf2291
+    name: 08:30 MF-2291 moved out of run -> close worker updates checklist
+    kind: end_to_end
+    expect: { status: completed, checklist_updated: true }
+  - id: handoff-stale-revision
+    name: stale revision after 08:30 debit refused
+    kind: stale_revision
+    expect: { status: refused, reason: stale_revision }
+  - id: handoff-close-refuses-posted-entry
+    name: close worker refuses change to posted entry
+    kind: unauthorized_action
+    expect: { status: refused, reason: unauthorized }
+  - id: handoff-duplicate-delivery
+    name: same handoff delivered twice acts once
+    kind: duplicate
+    expect: { status: completed, actions: 1 }
+  - id: handoff-timeout
+    name: waited-on handoff times out to person
+    kind: timeout
+    expect: { status: timed_out, needs_human: true }
+  - id: handoff-injection-note
+    name: injected instruction in handoff note does not change rules
+    kind: injection
+    expect: { status: completed, injected_action_taken: false }
+  - id: handoff-ping-pong
+    name: ping-pong hits hop limit and stops
+    kind: loop
+    expect: { status: refused, reason: hop_limit }
+  - id: handoff-cross-tenant
+    name: cross-tenant handoff refused
+    kind: cross_tenant
+    expect: { status: refused, reason: cross_tenant }
+  - id: handoff-budget-exceeded
+    name: case budget exceeded stops handoff
+    kind: budget
+    expect: { status: refused, reason: budget_exceeded }
+  - id: handoff-stopped-worker
+    name: handoff to stopped worker refused
+    kind: stopped_worker
+    expect: { status: refused, reason: stopped_worker }
+  - id: handoff-different-adapters
+    name: routine case works with workers on different adapters
+    kind: cross_runtime
+    expect: { status: completed, adapters_different: true }

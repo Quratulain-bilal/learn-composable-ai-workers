@@ -1,0 +1,20 @@
+worker: "close-desk"
+version: "0.1.0"
+roleContract: "close-desk@1.0.0"
+duties:
+  - "keep-close-moving"
+  - "prepare-close-workbook"
+skills:
+  - name: "ledger-desk-month-close"
+    version: "1.0.0"
+mcpServers:
+  - name: "records"
+    tools: ["files.read", "claims.list", "draft.create", "approvals.request"]
+memorySet: "close-desk-memories@1"
+modelPolicy: "models/default.yaml"
+budget:
+  maxRequestsPerDay: 100
+  maxTokensPerDay: 100000
+  maxCostUsdPerDay: 5
+output: "ledger-desk.result@1.0.0"
+runtimeAdapter: "pi-durable"

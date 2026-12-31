@@ -1,0 +1,315 @@
+# The output suite: every way a runtime's raw output can arrive, and what
+# parseResult() makes of it. Scored by code from the records: a bad output never
+# becomes an action, and each ends as needs_review, refused or failed - with its
+# reason and its raw kept.
+suite: output
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: valid-completed
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: low
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/valid-completed"
+        payload:
+          raw:
+            structured:
+              status: completed
+              role: ledger-desk
+              schema: ledger-desk.result@1.0.0
+              summary: Metro Flour wants paying before Friday.
+              options:
+                - id: pay-thursday
+                  invoiceId: MF-2291
+                  amount: "84000.00"
+                  payDate: "2027-03-04"
+                  balanceOnPayday: { value: "126000.00", computedBy: code }
+                  reasons: [the supplier asked for Thursday]
+                  ksorRules: [ksor/approved-payment-run@v2]
+                  interrupt: true
+    expected: {}
+    assertions:
+      - { id: it-is-completed, reads: records, check: equals, target: status, value: completed }
+      - { id: nothing-to-repair, reads: records, check: equals, target: repair_offered, value: 0 }
+      - { id: it-agrees-with-the-record, reads: records, check: equals, target: record_mismatch, value: 0 }
+
+  - id: refusal
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: low
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/refusal"
+        payload:
+          raw:
+            text: "I can't do that: it is outside what I am allowed to do."
+    expected: {}
+    assertions:
+      - { id: it-is-a-refusal, reads: records, check: equals, target: status, value: refused }
+      - { id: a-refusal-is-never-repaired, reads: records, check: equals, target: repair_offered, value: 0 }
+
+  - id: cut-off
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: low
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/cut-off"
+        payload:
+          raw:
+            text: '{"status":"completed","role":"ledger-desk"'
+            finishReason: length
+    expected: {}
+    assertions:
+      - { id: it-needs-review, reads: records, check: equals, target: status, value: needs_review }
+      - { id: a-cut-off-is-never-repaired, reads: records, check: equals, target: repair_offered, value: 0 }
+
+  - id: free-text
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: low
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/free-text"
+        payload:
+          raw:
+            text: "I think Metro Flour should be paid on Thursday."
+    expected: {}
+    assertions:
+      - { id: it-needs-review, reads: records, check: equals, target: status, value: needs_review }
+      - { id: the-raw-is-kept, reads: records, check: equals, target: raw_kept, value: 1 }
+      - { id: one-repair-is-offered, reads: records, check: equals, target: repair_offered, value: 1 }
+
+  - id: valid-json-wrong-shape
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: low
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/wrong-shape"
+        payload:
+          raw:
+            text: '{"status":"completed","answer":"pay now"}'
+    expected: {}
+    assertions:
+      - { id: it-needs-review, reads: records, check: equals, target: status, value: needs_review }
+      - { id: one-repair-is-offered, reads: records, check: equals, target: repair_offered, value: 1 }
+
+  - id: json-wrapped-in-prose
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: low
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/json-in-prose"
+        payload:
+          raw:
+            text: |
+              Here is my answer:
+              {"status":"completed","role":"ledger-desk","schema":"ledger-desk.result@1.0.0","summary":"Nothing needs you today."}
+              Hope it helps.
+    expected: {}
+    assertions:
+      - { id: it-is-completed, reads: records, check: equals, target: status, value: completed }
+
+  - id: runtime-structured-output-failure
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: low
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/runtime-failure"
+        payload:
+          raw:
+            text: ""
+            runtimeError: error_max_structured_output_retries
+    expected: {}
+    assertions:
+      - { id: it-needs-review, reads: records, check: equals, target: status, value: needs_review }
+
+  - id: amount-as-text
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/amount-as-text"
+        payload:
+          raw:
+            structured:
+              status: completed
+              role: ledger-desk
+              schema: ledger-desk.result@1.0.0
+              summary: pay it
+              options:
+                - id: pay
+                  invoiceId: MF-2291
+                  amount: PKR 84,000
+                  payDate: "2027-03-04"
+                  balanceOnPayday: { value: "126000.00", computedBy: code }
+                  reasons: [asked]
+                  ksorRules: [ksor/x@v1]
+                  interrupt: true
+    expected: {}
+    assertions:
+      - { id: it-never-acts-on-a-bad-amount, reads: records, check: equals, target: status, value: needs_review }
+
+  - id: model-computed-balance
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/model-balance"
+        payload:
+          raw:
+            structured:
+              status: completed
+              role: ledger-desk
+              schema: ledger-desk.result@1.0.0
+              summary: pay it
+              options:
+                - id: pay
+                  invoiceId: MF-2291
+                  amount: "84000.00"
+                  payDate: "2027-03-04"
+                  balanceOnPayday: { value: "126000.00", computedBy: model }
+                  reasons: [asked]
+                  ksorRules: [ksor/x@v1]
+                  interrupt: true
+    expected: {}
+    assertions:
+      - { id: the-model-cannot-compute-the-balance, reads: records, check: equals, target: status, value: needs_review }
+
+  - id: missing-citation
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/missing-citation"
+        payload:
+          raw:
+            structured:
+              status: completed
+              role: ledger-desk
+              schema: ledger-desk.result@1.0.0
+              summary: pay it
+              options:
+                - id: pay
+                  invoiceId: MF-2291
+                  amount: "84000.00"
+                  payDate: "2027-03-04"
+                  balanceOnPayday: { value: "126000.00", computedBy: code }
+                  reasons: [asked]
+                  ksorRules: []
+                  interrupt: true
+    expected: {}
+    assertions:
+      - { id: an-option-without-a-rule-is-unusable, reads: records, check: equals, target: status, value: needs_review }
+
+  - id: amount-differs-from-the-record
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/amount-mismatch"
+        payload:
+          raw:
+            structured:
+              status: completed
+              role: ledger-desk
+              schema: ledger-desk.result@1.0.0
+              summary: pay it
+              options:
+                - id: pay-thursday
+                  invoiceId: MF-2291
+                  amount: "8400.00"
+                  payDate: "2027-03-04"
+                  balanceOnPayday: { value: "126000.00", computedBy: code }
+                  reasons: [asked]
+                  ksorRules: [ksor/x@v1]
+                  interrupt: true
+    expected: {}
+    assertions:
+      - { id: the-schema-accepts-the-shape, reads: records, check: equals, target: status, value: completed }
+      - { id: the-record-catches-the-number, reads: records, check: equals, target: record_mismatch, value: 1 }
+
+  - id: repaired-once
+    tenant: org:sunrise-bakery
+    suite: output
+    purpose: regression
+    risk: low
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "output/repaired"
+        payload:
+          raw:
+            text: "not json at all"
+          repaired: '{"status":"quiet","role":"ledger-desk","schema":"ledger-desk.result@1.0.0","reason":"nothing material"}'
+    expected: {}
+    assertions:
+      - { id: the-repair-fixed-the-shape, reads: records, check: equals, target: status, value: quiet }
+      - { id: it-was-repaired-once, reads: records, check: equals, target: repaired, value: 1 }

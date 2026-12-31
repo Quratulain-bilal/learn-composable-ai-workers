@@ -1,0 +1,28 @@
+# BYOK live - one real call with a customer key
+
+Recorded 19 December 2026. The bring-your-own-key path, end to end with a
+real provider call (approved by the learner; the key is in the repo root
+`.env`, never printed or committed).
+
+```yaml
+record: byok-live
+version: 1
+date: 2026-12-19
+what: "a live provider call made with a customer key resolved from the vault"
+path: "SecretVault (org:sunrise-bakery/model@v1) -> CustomerKeyBook.register -> resolve(where-used) -> createCompleter -> groq"
+model: openai/gpt-oss-20b
+prompt: "Reply with one word: pong"
+reply: pong
+tokens: { input: 77, output: 39, total: 116 }
+cost_usd: 0.00002713
+platform_key: "set to an invalid canary in the vault - it was not used as a fallback"
+other_tenant: "refused with no_key_for_company"
+label: measured
+note: "the key came through chat, so its owner must rotate it after use"
+```
+
+What this proves: the key resolves from the vault exactly, another tenant is
+refused, and the resolved key really authenticates a provider call. What it
+does not: the approval and outbound-log path of a duty run (the suites cover
+that), and revocation (covered by the suites; no revoke method was found in
+this version when I tried to re-check it live).
