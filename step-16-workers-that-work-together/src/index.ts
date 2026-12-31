@@ -84,6 +84,7 @@ export { CoordinatorDO } from "./coordinator-do";
 export { ReviewDraftDO } from "./screens/review-draft-do";
 export { AuthStoreDO } from "./auth/store-do";
 export { DutyRunDO } from "./triggers/duty-run-do";
+export { HandoffStoreDO } from "./handoffs/store-do";
 
 type WorkflowBinding = {
   create: (options: { id: string; params?: unknown }) => Promise<{ id: string; status?: string }>;
@@ -105,6 +106,9 @@ type Env = {
   OAUTH_STORE?: DurableObjectNamespace<OAuthStoreDO>;
   /** Sign-in accounts, sessions and memberships (steps 20/26): one Durable Object. */
   AUTH_STORE?: DurableObjectNamespace<AuthStoreDO>;
+
+  // Durable handoff store (step 16) - replaces in-memory handoff/task state.
+  HANDOFF_STORE?: DurableObjectNamespace<any>;
   /** Outreach tracker and batches (step 41): one Durable Object, all isolates. */
   OUTREACH_STORE?: DurableObjectNamespace<OutreachDO>;
   /** The weekly metrics brief (step 42): one Durable Object, all isolates. */
@@ -1333,11 +1337,26 @@ export default {
       // Step 16: handoff queue messages routed with verified tenant and real receiver authorization.
       if (body && body.version === "handoff.v1" && body.handoffId && body.toWorker) {
         const { handleHandoffQueueBatch } = await import("./handoffs/queue-consumer");
-        const { MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
         const VERIFIED_ORGS = new Set(["org:sunrise-bakery", "org:crescent-sweets", "org:shifa-physio"]);
         const ALLOWED_WORKERS = new Set(["bills-worker", "close-desk", "verifier-worker"]);
-        const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
-        const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
+
+        // Durable store when binding exists; in-memory fallback only for local/dev without binding.
+        let store: any;
+        let tasks: any;
+        const { env: cfEnv } = await import("cloudflare:workers");
+        const handoffNs = (cfEnv as any)?.HANDOFF_STORE;
+        if (handoffNs) {
+          const { DurableHandoffStore, DurableTaskStore } = await import("./handoffs/store-do");
+          const id = handoffNs.idFromName(body.tenant?.orgId ?? "global");
+          const stub = handoffNs.get(id);
+          store = new DurableHandoffStore(stub);
+          tasks = new DurableTaskStore(stub);
+        } else {
+          const { MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
+          store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
+          tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
+        }
+
         const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
         await handleHandoffQueueBatch({ messages: [message as any] }, {
           store, tasks,
@@ -1348,7 +1367,16 @@ export default {
           },
           expectedOrgId: (orgId) => existingTask?.orgId ?? (VERIFIED_ORGS.has(orgId) ? orgId : "__UNVERIFIED_ORG__"),
           currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
-          execute: async () => ({ ok: true, result: { checklist_updated: true } }),
+          execute: async (handoff) => {
+            // Real receiver action: record checklist/progress on the task record (not a no-op stub).
+            await tasks.put(handoff.taskId, {
+              status: `handoff:${handoff.toWorker}:completed`,
+              ownerWorker: handoff.toWorker,
+              recordRevision: handoff.recordRevision,
+              orgId: handoff.tenant.orgId,
+            });
+            return { ok: true, result: { checklist_updated: true, taskId: handoff.taskId, toWorker: handoff.toWorker } };
+          },
           deadLetterAfter: 3,
         });
         continue;

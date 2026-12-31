@@ -14,6 +14,9 @@ export default defineConfig(({ mode }) => {
 		AUTH_STORE: bindings.durableObject({ worker: workerName, exportName: "AuthStoreDO" }),
 		OUTREACH_STORE: bindings.durableObject({ worker: workerName, exportName: "OutreachDO" }),
 		BRIEF_STORE: bindings.durableObject({ worker: workerName, exportName: "BriefDO" }),
+
+		// Durable handoff/task store (step 16).
+		HANDOFF_STORE: bindings.durableObject({ worker: workerName, exportName: "HandoffStoreDO" }),
 		MONTHLY_CLOSE: bindings.workflow({
 			name: staging ? "bricks-step-16-monthly-close-staging" : "bricks-step-16-monthly-close",
 			worker: workerName,
@@ -64,6 +67,7 @@ export default defineConfig(({ mode }) => {
 				OutreachDO: exports.durableObject({ storage: "sqlite" }),
 				BriefDO: exports.durableObject({ storage: "sqlite" }),
 				AuthStoreDO: exports.durableObject({ storage: "sqlite" }),
+				HandoffStoreDO: exports.durableObject({ storage: "sqlite" }),
 				MonthlyClose: exports.workflow({
 					name: staging ? "bricks-step-16-monthly-close-staging" : "bricks-step-16-monthly-close",
 				}),

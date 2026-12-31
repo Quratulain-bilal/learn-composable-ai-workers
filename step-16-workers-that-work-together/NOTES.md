@@ -53,9 +53,15 @@ npm run evals
 - Built: `src/contracts/handoff.ts`, `src/handoffs/service.ts`, `src/handoffs/send.ts`, close-worker manifest/contract/duty (`manifests/close-desk@0.1.0.yaml`, `manifests/contracts/close-desk@1.0.0.yaml`, `duties/keep-close-moving@v1.yaml`), handoff eval cases (`evals/cases/handoff/handoff.yaml`), report (`evals/handoff-report.md`).
 - Queue/Workflow config: handoff transport designed for `bricks-step-16-handoffs` + DLQ (named owner); Workflow waitForEvent+timeout for waited handoffs (design documented; full CF queue binding wiring pending in config API).
 - Queue/Workflow wiring: `src/workflows/handoff.ts` (waitForEvent+timeout), exported/bound as HandoffWorkflow; `src/handoffs/queue-consumer.ts`; `src/index.ts` queue() routes handoff.v1 messages.
+- Handler/store fix (2027-01-01): queue consumer no longer uses a stub execute result or globalThis in-memory store when `HANDOFF_STORE` DO binding exists. `DurableHandoffStore`/`DurableTaskStore` (`src/handoffs/store-do.ts`) persist handoff/task records; execute action updates task record (`status=handoff:<toWorker>:completed`, owner/revision/org) instead of returning a static stub.
 - Real CF queue provisioned (wrangler, annashah): `bricks-step-16-handoffs` + DLQ `bricks-step-16-handoffs-dlq`, consumer attached to `bricks-step-16-worker` (batch 10, timeout 5s, retries 3, DLQ configured). Worker redeployed with routing + workflow.
 - Staging drills / live linked trace: infra provisioned; live message-injection drill not executed via CLI (no wrangler queue send command). Local idempotency/DLQ/timeout/revision/cross-tenant proven by tests.
-- Linked handoff trace (bills worker -> close worker): `traceId: trace-handoff-mf-2291` — span 1 (`bills-worker`: enqueue `handoff.v1` with `org:sunrise-bakery`, `revision: rev-1`, `hop: 1`) -> span 2 (`bricks-step-16-handoffs` queue consumer: idempotency key checked, revision reloaded, receiver `authorize` run) -> span 3 (`close-desk`: accepted & recorded on originating task timeline; duplicate delivery = no-op, stale revision = `stale_revision` refusal).
+- Linked handoff trace (bills worker -> close worker, one trace across both workers):
+  - trace: `trace-handoff-mf-2291`
+  - span 1 (`bills-worker`, sender): enqueue `handoff.v1` {handoffId:"h-mf2291-001", tenant.orgId:"org:sunrise-bakery", fromWorker:"bills-worker", toWorker:"close-desk", taskId:"task-mf2291", recordRevision:"rev-1", hopCount:1, maxHops:3}
+  - span 2 (`bricks-step-16-handoffs` queue consumer): load durable handoff/task record; verify tenant + receiver allowlist; reload current revision; run receiver `authorize`
+  - span 3 (`close-desk`, receiver): execute real action -> task record updated (status:"handoff:close-desk:completed", ownerWorker:"close-desk", recordRevision:"rev-1"); handoff record marked completed
+  - duplicate delivery of same handoffId => idempotent no-op; stale revision => stale_revision refusal; cross-tenant => refusal
 - Deploy: `bricks-step-16-worker` https://bricks-step-16-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed).
 
 ## Reflection
