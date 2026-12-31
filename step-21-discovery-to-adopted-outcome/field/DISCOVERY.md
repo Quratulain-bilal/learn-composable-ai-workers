@@ -1,6 +1,7 @@
 # DISCOVERY.md (Simulation evidence)
 
-> Role-played conversations based on Field Case Pack (Indus Wholesale). Not real customer data. Claude did not play a stakeholder.
+> Role-played simulation (case-pack based, not real customer interviews). Two people played roles; Claude did not play a stakeholder.
+> Role-play evidence: Sana (simulated) + Faraz (simulated), 2026-12-31 08:15-08:45 AM PKT. See `field/ROLE-PLAY-CONVERSATIONS.md`.
 
 ## Who
 - Sana — Accounts Payable Lead (role-played)

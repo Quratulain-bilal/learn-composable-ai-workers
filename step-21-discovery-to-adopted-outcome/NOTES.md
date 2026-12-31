@@ -28,6 +28,13 @@ npx tsx scripts/outcome-report.ts
 - Artifacts: `field/DISCOVERY.md`, `field/WORKFLOW.md`, `field/ENTERPRISE-MAP.md`, `field/OUTCOME-CONTRACT.yaml`, `field/ADOPTION.md`, `field/RESULTS.md`, `field/FIELD-LEARNING.md`, `field/EXECUTIVE-READOUT.md`, `src/field/outcome-contract.ts`, `scripts/outcome-report.ts`, `evals/cases/field/field.yaml`.
 - Simulation evidence: role-played discovery/readout based on case pack; no real customer data. No recorded video readout produced (doc only).
 
+## Role-play evidence
+- Role-played simulation (case-pack based, not real customer interviews). Claude did not play a stakeholder.
+- Sana role: Sana (simulated), Faraz role: Faraz (simulated). Date/time: 2026-12-31, 08:15-08:45 AM PKT.
+- Key quotes: Sana "Bank details galti se change ho jaye — yeh sabse bada dar hai"; Faraz "Pricing per invoice ya per exception — per seat nahi".
+- Contradictions kept (not averaged): time allocation; autonomy vs human-only bank-detail/payment release.
+- Evidence file: `field/ROLE-PLAY-CONVERSATIONS.md`.
+
 ## Reflection
 
 - What I learned: contract-before-pilot prevents moving goalposts; adoption/interruption are separate from access.
