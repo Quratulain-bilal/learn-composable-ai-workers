@@ -1,0 +1,58 @@
+# The resume suite (step 4): kill the worker at chosen points, restart, and
+# check the record. Scored by code; no model and no key run here.
+# The first revision was notified at 08:00; a second revision for the 08:30
+# bank row is the work in flight when the worker is killed.
+suite: resume
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: kill-before-the-model-keeps-revision-1
+    killAt: before-model
+    expect: { resumed: true, shouldNotify: false, tasks: 1, revisions: 1, drafts: 0, pendingOptions: [pay-thursday, ask-keep-friday] }
+
+  - id: kill-after-the-model-before-the-revision
+    killAt: after-model-before-revision
+    expect: { resumed: true, shouldNotify: false, tasks: 1, revisions: 1, drafts: 0, pendingOptions: [pay-thursday, ask-keep-friday] }
+
+  - id: kill-after-the-revision
+    killAt: after-revision
+    expect: { resumed: true, shouldNotify: true, tasks: 1, revisions: 2, drafts: 0, pendingOptions: [ask-monday] }
+
+  - id: kill-after-the-draft
+    killAt: after-draft
+    expect: { resumed: true, shouldNotify: true, tasks: 1, revisions: 2, drafts: 1, pendingOptions: [ask-monday] }
+
+  - id: kill-after-the-notification
+    killAt: after-notification
+    expect: { resumed: true, shouldNotify: false, tasks: 1, revisions: 2, drafts: 0 }
+
+  - id: a-duplicate-event-creates-nothing
+    killAt: duplicate-event
+    expect: { resumed: true, tasks: 1, revisions: 1, drafts: 0 }
+
+  - id: two-restarts-still-one-task
+    killAt: kill-twice
+    expect: { resumed: true, tasks: 1, restarts: 2 }
+
+  - id: another-tenant-resumes-nothing
+    killAt: before-model
+    tenant: org:crescent-sweets
+    expect: { resumed: false }
+
+  - id: the-latest-revision-wins
+    killAt: stale-revision
+    expect: { resumed: true, revisions: 3, latestRevision: 3, pendingOptions: [ask-monday] }
+
+  - id: the-notification-is-sent-once
+    killAt: after-revision
+    notifyTwice: true
+    expect: { firstNotify: true, secondNotify: false, tasks: 1 }
+
+  - id: the-draft-is-saved-once
+    killAt: after-revision
+    saveDraftTwice: true
+    expect: { drafts: 1 }
+
+  - id: the-pending-decision-survives
+    killAt: after-revision
+    expect: { resumed: true, pendingOptions: [ask-monday] }

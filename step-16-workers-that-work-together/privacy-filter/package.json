@@ -1,0 +1,19 @@
+{
+  "name": "ledger-desk-privacy-filter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenAI Privacy Filter (openai/privacy-filter) with Transformers.js: text in, labelled personal-data spans out. Runs beside the Worker in a Cloudflare Container.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "detect": "node src/cli.ts",
+    "download-model": "node scripts/download-model.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "zod": "^4.6.7"
+  }
+}

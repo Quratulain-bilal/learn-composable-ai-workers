@@ -1,0 +1,14 @@
+{
+  "id": "mem-crescent-001",
+  "tenant": "org:crescent-sweets",
+  "kind": "correction",
+  "scope": "supplier:Metro Flour",
+  "body": "Crescent Sweets: always escalate Metro Flour invoices to Bilal immediately.",
+  "tags": ["metro flour", "escalate", "bilal", "supplier"],
+  "provenance": { "sourceId": "manual:owner-confirmed", "actorId": "user:bilal", "at": "2027-01-15T09:00:00Z", "note": "Bilal preference" },
+  "approval": { "approvedBy": "user:bilal", "approvedAt": "2027-01-15T09:05:00Z", "decision": "confirmed" },
+  "validity": { "from": "2026-01-01T00:00:00Z" },
+  "status": "active",
+  "version": 1,
+  "history": [ { "version": 1, "at": "2027-01-15T09:05:00Z", "by": "user:bilal", "change": "created and confirmed" } ]
+}

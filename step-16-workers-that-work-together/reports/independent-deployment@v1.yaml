@@ -1,0 +1,96 @@
+# Independent deployment
+
+Zubaisha's deployment, 18 December 2026: https://ambient-step-19-worker.mcp-step01.workers.dev
+(her own Cloudflare account and subdomain). Checked from here: the URL serves the
+Ledger Desk sign-in page.
+
+Her first record (18 December 2026, kept below for history) said the deployment
+could not be done - no Cloudflare login, no Neon or OpenAI credentials in her
+workspace at that time. The deployment link arrived afterwards, and an MCP tool
+call on it returned "Close for 2026-10: not_started" - the same output our own
+deployment gives for a fresh company. On 19 December 2026 she also ran the
+final tagged commit (54464c5) herself: install, typecheck, the full suite
+(1215 passed, 3 skipped) and the gate all pass.
+
+```yaml
+record: independent-deployment
+date: "2026-12-18"
+status: deployed
+deployed_by: Zubaisha
+deployment_url: https://ambient-step-19-worker.mcp-step01.workers.dev
+verified_from_here:
+  - "GET the URL: the Ledger Desk sign-in page is served"
+mcp_tool_call:
+  tool: get_close_status
+  output: "Close for 2026-10: not_started"
+  label: measured (by Zubaisha on her deployment, reported by her)
+  matches: "the same output our own deployment gives for a fresh company"
+suite:
+  standard_run:
+    result: BLOCKED
+    detail: "125 startup errors, no tests executed - Cloudflare auth/filesystem restrictions in her environment"
+  offline_run:
+    result: PASS
+    detail: "1215 passed, 3 skipped"
+  label: measured (by Zubaisha, reported by her)
+final_commit_run:
+  ran_by: Zubaisha
+  commit: 54464c5
+  results:
+    - { command: npm install, result: PASS }
+    - { command: npm run typecheck, result: PASS }
+    - { command: npx vitest run --maxWorkers=2, result: PASS, detail: "1215 passed, 3 skipped - 122 test files passed, 3 skipped, 1218 total" }
+    - { command: npm run gate, result: PASSED }
+  note: "her own run of the final tagged commit, reported by her; she removed the temporary offline config files afterwards"
+  label: measured (by Zubaisha, reported by her)
+author_rerun:
+  ran_by: Quratulain (this record's author)
+  result: "1215 passed, 3 skipped, 0 failed; npm run gate passes"
+  note: "the same counts on the same commit - kept only to show the two agree"
+label: measured (the URL check, from here); her deployment reported by her
+```
+
+## Her first record, as she wrote it
+
+It is an attempt, not a deployment: no Cloudflare login, no Neon or OpenAI
+credentials in her workspace at that time. The gate failure she hit was in
+this repo's own benchmark record (a format error, fixed on 19 December 2026);
+her blocked vitest run was her environment (the AI binding needs Cloudflare
+auth for its remote proxy) - the same suite passed with a temporary config
+that omitted the binding.
+
+```yaml
+record: independent-deployment
+date: "2026-12-18"
+status: incomplete
+intended_deployer: Zubaisha
+deployed_by: null
+deployment_url: null
+source: Quratulain-bilal/learn-ambient-ai-workers
+branch: main
+commit: "3ce32c1887a099adc1191428ffcb77f9739ffa8a"
+tag: step-19-done
+commands:
+  - { command: npm install, result: PASS }
+  - { command: npm run typecheck, result: PASS }
+  - command: npx vitest run --maxWorkers=2
+    result: BLOCKED
+    detail: "No tests executed. 125 worker startup errors. Cloudflare remote proxy authentication failed."
+  - command: npx vitest run --maxWorkers=2 --config vitest.offline.config.ts
+    result: PASS
+    detail: "1215 passed, 3 skipped. Temporary config omitted the AI binding. Worker export analysis emitted access warnings."
+  - command: npm run gate
+    result: FAIL
+    detail: "benchmarks/product/2026-12-18-reproduction.md has string acceptance and accuracy values where numbers are required, plus unsupported keys by, crossTenant, record and versions."
+  - { command: npm run deploy, result: NOT_RUN }
+  - { command: MCP tool call (get_close_status), result: NOT_RUN }
+not_run:
+  - GitHub fork and Pull origin
+  - Neon project setup and .dev.vars
+  - Cloudflare login, queue creation and secret updates
+  - Deployment and cron verification
+  - Sign-in HTTP check, sign-up and company creation
+  - MCP get_close_status
+not_run_reason: "Fork access unavailable. Cloudflare CLI reported no login. Neon and OpenAI credentials unavailable in this workspace."
+label: partial local checks by Codex
+```

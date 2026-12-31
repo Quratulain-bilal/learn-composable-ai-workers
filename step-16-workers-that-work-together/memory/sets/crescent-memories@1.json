@@ -1,0 +1,11 @@
+{
+  "name": "crescent-memories",
+  "version": 1,
+  "tenant": "org:crescent-sweets",
+  "records": [
+    { "id": "mem-crescent-001", "version": 1 }
+  ],
+  "releasedAt": "2027-01-15T09:10:00Z",
+  "releasedBy": "user:bilal",
+  "note": "Initial release: Crescent preferences."
+}
