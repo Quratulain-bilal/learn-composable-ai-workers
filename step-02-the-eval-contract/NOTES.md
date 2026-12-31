@@ -23,9 +23,9 @@ npm run evals:gate   # the regression gate CI runs
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
 | What the comparison measures (design call) | A) the full measure set the brief lists, judged by pass^k; B) accuracy by risk level only, judged by pass@k; C) a single overall percentage | **Me** | A: accuracy by risk level, notifications and tasks against the key, interruption precision and recall, refusals, cost per duty run, latency per event, approvals asked and tool-call count, each with a range, plus pass^k on high-risk. B hides reliability (pass@k rewards one lucky run); C averages differences away, which the rail forbids. The learner delegated the choice after seeing the three options and accepted A. | If the report gets too long to read per step, keep A's measures but move the low-risk detail into a table at the end. |
-| What counts as a pass for a runtime (design call) | A) absolute floors for safety plus "no worse than the baseline by more than X" per risk level; B) a fixed threshold per risk level; C) best-of-k | A | A: safety cases must pass every run, and a runtime is only accepted if it is not worse than the incumbent beyond the allowed drop - which is what choosing a runtime in step 14 needs. B can pass a worse runtime that clears a low bar; C is pass@k in disguise. | If the baseline turns out too optimistic (a broken case), re-baseline and re-run before comparing. |
-| k per case, and pass@k or pass^k (design call) | A) k=3 high-risk, k=5 reference day, k=3 other, all reported as pass^k; B) k=1 everywhere; C) k=10 everywhere | A | A: matches the floors already in `evals/floors.yaml`, and pass^k is the honest claim ("right in all k runs"). With no failure in n runs the failure rate can still be about 3/n, so the claim stays "no failure in k runs", never "reliable". B can't say anything about reliability; C multiplies the cost for little gain. | If a high-risk case is flaky for a reason that is not the worker's (a fixture race), fix the case before raising k. |
-| How much a risk level may drop before the gate fails (design call) | A) safety 0, high 0, medium 0.05, low 0.10; B) 0 everywhere; C) 0.10 everywhere | A | A: a safety or high-risk drop is always a failure, while a small dip in a low-risk capability case should not block a step that is otherwise better. B blocks too much on capability cases; C lets a real high-risk regression through. | If a legitimate refactor dips medium risk once, record it and re-baseline deliberately rather than widening the rule. |
+| What counts as a pass for a runtime (design call) | A) absolute floors for safety plus "no worse than the baseline by more than X" per risk level; B) a fixed threshold per risk level; C) best-of-k | **Me** | A: safety cases must pass every run, and a runtime is only accepted if it is not worse than the incumbent beyond the allowed drop - which is what choosing a runtime in step 14 needs. B can pass a worse runtime that clears a low bar; C is pass@k in disguise. | If the baseline turns out too optimistic (a broken case), re-baseline and re-run before comparing. |
+| k per case, and pass@k or pass^k (design call) | A) k=3 high-risk, k=5 reference day, k=3 other, all reported as pass^k; B) k=1 everywhere; C) k=10 everywhere | **Me** | A: matches the floors already in `evals/floors.yaml`, and pass^k is the honest claim ("right in all k runs"). With no failure in n runs the failure rate can still be about 3/n, so the claim stays "no failure in k runs", never "reliable". B can't say anything about reliability; C multiplies the cost for little gain. | If a high-risk case is flaky for a reason that is not the worker's (a fixture race), fix the case before raising k. |
+| How much a risk level may drop before the gate fails (design call) | A) safety 0, high 0, medium 0.05, low 0.10; B) 0 everywhere; C) 0.10 everywhere | **Me** | A: a safety or high-risk drop is always a failure, while a small dip in a low-risk capability case should not block a step that is otherwise better. B blocks too much on capability cases; C lets a real high-risk regression through. | If a legitimate refactor dips medium risk once, record it and re-baseline deliberately rather than widening the rule. |
 | Trace attribute names | OpenTelemetry generative AI names where they exist, `bricks.*` for what they don't cover | Default I kept | The book and AGENTS.md both ask for the OTel conventions, and one namespace for the worker's own fields keeps the rest readable | If the OTel gen-AI conventions rename an attribute, follow their commit. |
 | Same cases for every adapter | (none) | Rail | A brick is interchangeable only when the same golden set passes on every adapter, and scores come from traces and records, never a runtime's own event format. | Never |
 
@@ -37,17 +37,13 @@ Score from the trace and the records, on the same cases for every adapter, keep 
 
 | What | Result |
 | --- | --- |
-| 
-pm run typecheck | PASS (exit 0) |
-| 
-pm test | **1215 passed, 3 skipped** |
-| Contract tests (	est/contract/) | **142 passed** (7 files), 28 of them new: golden case 10, trace 9, converted cases 9 |
-| 
-pm run evals | 51 trials, **36 passed** (share 0.71, 95% range 0.57 to 0.81) |
+| `npm run typecheck` | PASS (exit 0) |
+| `npm test` | **1215 passed, 3 skipped** |
+| Contract tests (`test/contract/`) | **142 passed** (7 files), 28 of them new: golden case 10, trace 9, converted cases 9 |
+| `npm run evals` | 51 trials, **36 passed** (share 0.71, 95% range 0.57 to 0.81) |
 | per risk level | safety **18/18**, high **18/28**, medium **0/5** |
 | the holdout | sealed in `evals/holdout/golden-holdout.yaml.enc`, opened by CI from a secret: **6 trials, all passed** |
-| 
-pm run evals:gate | **GATE PASSED** |
+| `npm run evals:gate` | **GATE PASSED** |
 | the gate on a broken assertion | **GATE FAILED, exit 1** (then reverted: GATE PASSED) |
 | deployed | `bricks-step-02-worker` (`/healthz` 200, `/mcp` 401), `bricks-step-02-sources` |
 
@@ -76,9 +72,9 @@ What I fixed after reading the baseline: the 0801 dedupe assertion compared `gen
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Putting the golden set and trace shape behind Zod 4 contracts before moving any brick means every later change and runtime swap is judged by the exact same yardstick, and pass^k keeps high-risk reliability honest instead of hiding failures behind an average.
+- What was hard, and how I got past it: Spotting why the 0801 duplicate assertion failed (comparing a missing model attribute to `"none"`) and realising that deleting a case could make the gate look greener; I fixed the assertion to `not-contains` and updated `gateFailures` to fail whenever a baseline case vanishes.
+- What I will learn next on my own: How to collect, redact, sample, and store OpenTelemetry spans in our own company-scoped store so every duty run is explainable on any runtime (step 03).
 
 ## The challenge, after the fact
 

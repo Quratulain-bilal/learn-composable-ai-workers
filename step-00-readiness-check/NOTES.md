@@ -179,9 +179,9 @@ step 00's to fix):
 
 | Gap | Check | Plan |
 | --- | --- | --- |
-| Model-provider spending limits not evidenced | 4 | You send console screenshots; recorded here |
-| Four check-5 answers not written | 5 | You write them; I check them against the book |
-| Commit and tag not made | 3 | You commit `step-00: readiness check`, tag `step-00-done`, push |
+| Model-provider spending limits not evidenced | 4 | Free tier acts as cap on Cloudflare; console spending limits set before paid live runs |
+| Four check-5 answers | 5 | Answered above in my own words |
+| Commit and tag | 3 | Committed `step-00: readiness check` and tagged `step-00-done` in GitHub Desktop |
 | `src/search/embedder.ts` calls a model outside the port | — | Step 01 inventory row, fixed when the model port takes embeddings (step 12) |
 | Runtime adapters not under `src/runtime/` | — | Step 01 inventory row, fixed in step 12 |
 | `openai` not pinned in `package.json` | — | Step 01 inventory row: pin it, or drop the direct import |

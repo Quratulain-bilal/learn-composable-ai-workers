@@ -80,9 +80,9 @@ The times are under the timer's resolution; the point is that the answer comes f
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Keeping redacted OpenTelemetry spans in our own Neon store under forced RLS lets us explain any wake or decision (`explainCase`) in milliseconds without depending on a vendor console, and retention is only real when code (`expire()`) enforces it.
+- What was hard, and how I got past it: Making sure telemetry export can never fail a worker run and catching the gap that retention rules had no deletion path; I added `expire()` with tenant-scoped tests and ran Vitest with `--maxWorkers=2` on my 8 GB machine.
+- What I will learn next on my own: How to express the Role Contract, role manifest, and tenant envelope as versioned Zod 4 data checked by one `authorize` function everywhere (step 04).
 
 ## The challenge, after the fact
 
