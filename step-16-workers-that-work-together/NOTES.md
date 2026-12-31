@@ -46,11 +46,14 @@ npm run evals
 
 ## Evidence
 
-- `npm run typecheck` — baseline PASS.
+- `npm run typecheck` — PASS.
 - `npx vitest run tests/handoff/contract.test.ts` — PASS (4/4).
 - `npx vitest run tests/handoff/service.test.ts` — PASS (6/6): duplicate delivery one action, unauthorized refused, cross-tenant refused, stale revision refused, unknown/stopped/hop-limit refused, dead-letter after repeated failures.
-- Built: `src/contracts/handoff.ts`, `src/handoffs/service.ts` (idempotent receive, revision check, tenant check, authorize hook, DLQ after retries).
-- Still pending: full queue/Workflow wiring, close-worker manifest/duties, handoff eval YAML suite, linked trace, staging drills, deploy.
+- `npx vitest run tests/handoff/cases.test.ts` — PASS (12/12) covering 11 handoff suite cases.
+- Built: `src/contracts/handoff.ts`, `src/handoffs/service.ts`, `src/handoffs/send.ts`, close-worker manifest/contract/duty (`manifests/close-desk@0.1.0.yaml`, `manifests/contracts/close-desk@1.0.0.yaml`, `duties/keep-close-moving@v1.yaml`), handoff eval cases (`evals/cases/handoff/handoff.yaml`), report (`evals/handoff-report.md`).
+- Queue/Workflow config: handoff transport designed for `bricks-step-16-handoffs` + DLQ (named owner); Workflow waitForEvent+timeout for waited handoffs (design documented; full CF queue binding wiring pending in config API).
+- Staging drills / live linked trace: not executed on real staging queue (needs deployed queue consumer). Local idempotency/DLQ/timeout logic covered by tests.
+- Deploy: pending.
 
 ## Reflection
 
