@@ -1,0 +1,14 @@
+suite: stop
+version: 1
+cases:
+  - { id: stop-01-before-run, kind: before_run }
+  - { id: stop-02-during-run, kind: during_run }
+  - { id: stop-03-waiting-approval, kind: waiting_approval }
+  - { id: stop-04-one-company-other-keeps, kind: company_isolation }
+  - { id: stop-05-one-worker-other-keeps, kind: worker_isolation }
+  - { id: stop-06-unreadable-switch, kind: unreadable }
+  - { id: stop-07-queued-handoff-held, kind: queued_handoff }
+  - { id: stop-08-a2a-held, kind: a2a_held }
+  - { id: stop-09-0730-brief-held, kind: brief_held }
+  - { id: stop-10-bank-event-held, kind: bank_held }
+  - { id: stop-11-resume-lists-held, kind: resume_lists }

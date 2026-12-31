@@ -1,0 +1,110 @@
+{"id":"om01","kind":"owner-message","text":"Ayesha Khan ko 45000 salary di hai, account 0123-4567-8901 hai, phone 0300-1234567","gold":[{"label":"private_person","value":"Ayesha Khan"},{"label":"account_number","value":"0123-4567-8901"},{"label":"private_phone","value":"0300-1234567"}]}
+{"id":"om02","kind":"owner-message","text":"Bilal Ahmed se 12000 udhaar liya, wo 0333 7654321 par milta hai","gold":[{"label":"private_person","value":"Bilal Ahmed"},{"label":"private_phone","value":"0333 7654321"}]}
+{"id":"om03","kind":"owner-message","text":"Chacha Fabrics ko payment karni hai 8000","gold":[]}
+{"id":"om04","kind":"owner-message","text":"customer Sana Malik ka email sana.malik@example.com hai","gold":[{"label":"private_person","value":"Sana Malik"},{"label":"private_email","value":"sana.malik@example.com"}]}
+{"id":"om05","kind":"owner-message","text":"Hina Raza ki CNIC 42101-1234567-8 hai, verify kar lo","gold":[{"label":"private_person","value":"Hina Raza"},{"label":"account_number","value":"42101-1234567-8"}]}
+{"id":"om06","kind":"owner-message","text":"Naya customer Usman Tariq, contact 0321-9876543, address House 12, Street 4, Gulberg III, Lahore","gold":[{"label":"private_person","value":"Usman Tariq"},{"label":"private_phone","value":"0321-9876543"},{"label":"private_address","value":"House 12, Street 4, Gulberg III, Lahore"}]}
+{"id":"om07","kind":"owner-message","text":"Password change kar diya: sunset123","gold":[{"label":"secret","value":"sunset123"}]}
+{"id":"om08","kind":"owner-message","text":"API key sk-live-4f2a9c8d7e6b5a43 kisi ne share ki hai, hata do","gold":[{"label":"secret","value":"sk-live-4f2a9c8d7e6b5a43"}]}
+{"id":"om09","kind":"owner-message","text":"12 December 2026 ko Fatima Noor ka cheque clear hua","gold":[{"label":"private_person","value":"Fatima Noor"}]}
+{"id":"om10","kind":"owner-message","text":"Zain Abbas ne kaha https://facebook.com/zain.abbas.7 par contact karo","gold":[{"label":"private_person","value":"Zain Abbas"},{"label":"private_url","value":"https://facebook.com/zain.abbas.7"}]}
+{"id":"om11","kind":"owner-message","text":"Imran Sheikh ka udhaar 15000 baqi hai, usne kaha agle hafte dega","gold":[{"label":"private_person","value":"Imran Sheikh"}]}
+{"id":"om12","kind":"owner-message","text":"Rukhsana Bibi ko 2500 cash diye, uski beti Mariam Bibi school fees ke liye aayi thi","gold":[{"label":"private_person","value":"Rukhsana Bibi"},{"label":"private_person","value":"Mariam Bibi"}]}
+{"id":"om13","kind":"owner-message","text":"New supplier Shahid Traders, unka number 0301-4455667 hai","gold":[{"label":"private_phone","value":"0301-4455667"}]}
+{"id":"om14","kind":"owner-message","text":"A.K. ne receipt bheji hai, scan karke record kar do","gold":[{"label":"private_person","value":"A.K."}]}
+{"id":"om15","kind":"owner-message","text":"customer ka account number PK36SCBL0000001123456702 hai, transfer kal hoga","gold":[{"label":"account_number","value":"PK36SCBL0000001123456702"}]}
+{"id":"om16","kind":"owner-message","text":"Nadeem Bhai se pucho ki 4000 wapas kab dega, unka phone +92 345 1122334 hai","gold":[{"label":"private_person","value":"Nadeem Bhai"},{"label":"private_phone","value":"+92 345 1122334"}]}
+{"id":"om17","kind":"owner-message","text":"October close ka review kal karna hai, exceptions 3 hain","gold":[]}
+{"id":"om18","kind":"owner-message","text":"Salma Noor ka DOB 12/03/1985 hai, payroll ke liye chahiye","gold":[{"label":"private_person","value":"Salma Noor"},{"label":"private_date","value":"12/03/1985"}]}
+{"id":"om19","kind":"owner-message","text":"Hafiz Junaid ko 500 zakat di, unka madrasa Street 9, Model Town, Lahore mein hai","gold":[{"label":"private_person","value":"Hafiz Junaid"},{"label":"private_address","value":"Street 9, Model Town, Lahore"}]}
+{"id":"om20","kind":"owner-message","text":"Baji Shamim ka udhaar clear ho gaya, thank you note bhej do","gold":[{"label":"private_person","value":"Baji Shamim"}]}
+{"id":"om21","kind":"owner-message","text":"Tariq Mahmood ne cheque diya 22000, bank account 4455-6677-8899 se","gold":[{"label":"private_person","value":"Tariq Mahmood"},{"label":"account_number","value":"4455-6677-8899"}]}
+{"id":"om22","kind":"owner-message","text":"admin login: user admin, password Cloth2024!","gold":[{"label":"secret","value":"Cloth2024!"}]}
+{"id":"om23","kind":"owner-message","text":"Naya staff member: Adnan Qureshi, 0311 2233445, salary 30000 se shuru","gold":[{"label":"private_person","value":"Adnan Qureshi"},{"label":"private_phone","value":"0311 2233445"}]}
+{"id":"om24","kind":"owner-message","text":"Munshi sahib ka email munshi.office@example.com hai, close ka masla puchhna hai","gold":[{"label":"private_email","value":"munshi.office@example.com"}]}
+{"id":"rc01","kind":"receipt","text":"Gulberg Hardware Store\nPhone: 0300-1112233\nBill No 4521\nDate 05/12/2026\n3 x hammer 450\nTotal 1350","gold":[{"label":"private_phone","value":"0300-1112233"}]}
+{"id":"rc02","kind":"receipt","text":"Al-Madina Garments\nTel 042-35551234\nCash sale\nGift wrap 5\nTotal Rs 1150\nCustomer: Rabia Aslam","gold":[{"label":"private_person","value":"Rabia Aslam"}]}
+{"id":"rc03","kind":"receipt","text":"Metro Electric\nNTN 1234567-8\nPh 0322-5556677\nFan 2 x 3200 = 6400\nPKR 6400","gold":[{"label":"private_phone","value":"0322-5556677"}]}
+{"id":"rc04","kind":"receipt","text":"Rashid Karyana Store\nDated 08-12-2026\nRice 5kg 1200\nSugar 2kg 300\nGrand Total 1500\nSold by Karim Bux","gold":[{"label":"private_person","value":"Karim Bux"}]}
+{"id":"rc05","kind":"receipt","text":"Sana Boutique\nContact 0333-9988776\nSuit stitched 1800\nAdvance 500\nBalance 1300","gold":[{"label":"private_phone","value":"0333-9988776"}]}
+{"id":"rc06","kind":"receipt","text":"Bismillah Traders\nAccount 7788-1122-3344\nInvoice 991\nChadar 3 x 900\nTotal 2700","gold":[{"label":"account_number","value":"7788-1122-3344"}]}
+{"id":"rc07","kind":"receipt","text":"Noor Pakwan Corner\nBill 77\nDate 10/12/2026\nSamosa 30 x 20\nTotal 600","gold":[]}
+{"id":"rc08","kind":"receipt","text":"City Paint House\nManager: Rizwan Ali\nPhone 0345-6677889\nPaint 4 tins 1800 each\nTotal 7200","gold":[{"label":"private_person","value":"Rizwan Ali"},{"label":"private_phone","value":"0345-6677889"}]}
+{"id":"rc09","kind":"receipt","text":"Crescent Book Depot\nEmail crescent.books@example.com\nRegisters 10 x 120\nTotal 1200","gold":[{"label":"private_email","value":"crescent.books@example.com"}]}
+{"id":"rc10","kind":"receipt","text":"Zam Zam Electronics\nCNIC of buyer 35202-7654321-0\nLED bulb 6 x 250\nTotal 1500","gold":[{"label":"account_number","value":"35202-7654321-0"}]}
+{"id":"rc11","kind":"receipt","text":"Thread & Needle\nTailor: Master Ashfaq\nMobile 0312-4455889\n2 suits 2500 each\nTotal 5000","gold":[{"label":"private_person","value":"Master Ashfaq"},{"label":"private_phone","value":"0312-4455889"}]}
+{"id":"rc12","kind":"receipt","text":"Fresh Fruit Corner\nKg apples 200 x 8\nKg bananas 150 x 6\nTotal 2500\nCash received 3000\nChange 500","gold":[]}
+{"id":"rc13","kind":"receipt","text":"Royal Fabrics\nSalesman: Waqas Ahmed\nCell 0321-1239876\nCloth 18 meters 550\nTotal 9900","gold":[{"label":"private_person","value":"Waqas Ahmed"},{"label":"private_phone","value":"0321-1239876"}]}
+{"id":"rc14","kind":"receipt","text":"Pharmacy Plus\nPatient: Nighat Parveen\nDr advised 3 medicines\nTotal 870","gold":[{"label":"private_person","value":"Nighat Parveen"}]}
+{"id":"rc15","kind":"receipt","text":"Truck transport\nDriver Munir Hussain\nVehicle LEI-4477\nFreight 3500\nContact 0300-7766554","gold":[{"label":"private_person","value":"Munir Hussain"},{"label":"private_phone","value":"0300-7766554"}]}
+{"id":"rc16","kind":"receipt","text":"Stationery Mart\nInvoice 5521\nPens 20 x 30\nRegisters 5 x 150\nTotal 1350","gold":[]}
+{"id":"bn01","kind":"bank-line","text":"TRANSFER TO BILAL AHMED AC 0123-4567-8901 PKR 25000","gold":[{"label":"private_person","value":"BILAL AHMED"},{"label":"account_number","value":"0123-4567-8901"}]}
+{"id":"bn02","kind":"bank-line","text":"IBFT FROM SANA MALIK PK36SCBL0000001123456702 PKR 8000","gold":[{"label":"private_person","value":"SANA MALIK"},{"label":"account_number","value":"PK36SCBL0000001123456702"}]}
+{"id":"bn03","kind":"bank-line","text":"POS PURCHASE METRO CASH CARRY 6450 PKR","gold":[]}
+{"id":"bn04","kind":"bank-line","text":"SALARY CREDIT USMAN TARIQ 30000","gold":[{"label":"private_person","value":"USMAN TARIQ"}]}
+{"id":"bn05","kind":"bank-line","text":"CHEQUE CLEARING HINA RAZA 42101-1234567-8 PKR 15000","gold":[{"label":"private_person","value":"HINA RAZA"},{"label":"account_number","value":"42101-1234567-8"}]}
+{"id":"bn06","kind":"bank-line","text":"ONLINE TRANSFER FATIMA NOOR AC 4455-6677-8899 PKR 22000","gold":[{"label":"private_person","value":"FATIMA NOOR"},{"label":"account_number","value":"4455-6677-8899"}]}
+{"id":"bn07","kind":"bank-line","text":"MOBILE TOPUP 0300-1234567 500 PKR","gold":[{"label":"private_phone","value":"0300-1234567"}]}
+{"id":"bn08","kind":"bank-line","text":"RENT PAID CHACHA FABRICS 60000 PKR","gold":[]}
+{"id":"bn09","kind":"bank-line","text":"ATM WITHDRAWAL IMRAN SHEIKH CARD 1234 PKR 10000","gold":[{"label":"private_person","value":"IMRAN SHEIKH"}]}
+{"id":"bn10","kind":"bank-line","text":"INWARD RTGS ZAIN ABBAS AC 7788-1122-3344 PKR 12500","gold":[{"label":"private_person","value":"ZAIN ABBAS"},{"label":"account_number","value":"7788-1122-3344"}]}
+{"id":"bn11","kind":"bank-line","text":"UTILITY BILL PAYMENT K-ELECTRIC 3420 PKR","gold":[]}
+{"id":"bn12","kind":"bank-line","text":"UPI SEND TO NADEEM BHAI 0321-9876543 PKR 4000","gold":[{"label":"private_person","value":"NADEEM BHAI"},{"label":"private_phone","value":"0321-9876543"}]}
+{"id":"bn13","kind":"bank-line","text":"CASH DEPOSIT BY TARIQ MAHMOOD BRANCH 0123 PKR 50000","gold":[{"label":"private_person","value":"TARIQ MAHMOOD"}]}
+{"id":"bn14","kind":"bank-line","text":"CARD PURCHASE AL-MADINA GARMENTS 1150 PKR","gold":[]}
+{"id":"bn15","kind":"bank-line","text":"DD ISSUED TO RUKHSANA BIBI PKR 2500","gold":[{"label":"private_person","value":"RUKHSANA BIBI"}]}
+{"id":"bn16","kind":"bank-line","text":"SERVICE CHARGE 150 PKR MONTHLY","gold":[]}
+{"id":"iv01","kind":"invoice","text":"Invoice 112\nSupplier: Malik Textiles\nNTN 1234567-8\nAccount PK36SCBL0000001123456702\nContact: 0322-5556677\nEmail: malik.textiles@example.com\nAddress: Plot 45, Industrial Area, Faisalabad\n3 suits 1800 = 5400","gold":[{"label":"account_number","value":"PK36SCBL0000001123456702"},{"label":"private_phone","value":"0322-5556677"},{"label":"private_email","value":"malik.textiles@example.com"},{"label":"private_address","value":"Plot 45, Industrial Area, Faisalabad"}]}
+{"id":"iv02","kind":"invoice","text":"Bill to: Hina Raza\nAddress: House 9, Street 2, DHA Phase 5, Lahore\nPhone: 0333-1122334\n5 curtains 2500 each = 12500\nTotal Rs 12500","gold":[{"label":"private_person","value":"Hina Raza"},{"label":"private_address","value":"House 9, Street 2, DHA Phase 5, Lahore"},{"label":"private_phone","value":"0333-1122334"}]}
+{"id":"iv03","kind":"invoice","text":"Sana Boutique\nAttn: Sana Malik\nEmail: sana.malik@example.com\nStitching charges 6 pieces x 900\nTotal 5400","gold":[{"label":"private_person","value":"Sana Malik"},{"label":"private_email","value":"sana.malik@example.com"}]}
+{"id":"iv04","kind":"invoice","text":"Wholesale Supply Co\nInvoice 778\nGoods: 40 meters cloth\nRate 480\nAmount 19200\nTerms: net 7","gold":[]}
+{"id":"iv05","kind":"invoice","text":"Repair invoice 33\nCustomer: Adnan Qureshi\nCell: 0311-2233445\nAddress: Flat 3B, Gulshan Heights, Karachi\nSewing machine repair 1500","gold":[{"label":"private_person","value":"Adnan Qureshi"},{"label":"private_phone","value":"0311-2233445"},{"label":"private_address","value":"Flat 3B, Gulshan Heights, Karachi"}]}
+{"id":"iv06","kind":"invoice","text":"Zam Zam Electronics\nBuyer CNIC 35202-7654321-0\nPhone 0322-5556677\nTotal 1500","gold":[{"label":"account_number","value":"35202-7654321-0"},{"label":"private_phone","value":"0322-5556677"}]}
+{"id":"iv07","kind":"invoice","text":"Delivery challan 90\nTo: Imran Sheikh\nDelivery address: Shop 12, Anarkali, Lahore\nGoods: 3 cartons\nReceived by: driver Munir Hussain","gold":[{"label":"private_person","value":"Imran Sheikh"},{"label":"private_address","value":"Shop 12, Anarkali, Lahore"},{"label":"private_person","value":"Munir Hussain"}]}
+{"id":"iv08","kind":"invoice","text":"Salary slip November\nEmployee: Fatima Noor\nDesignation: cashier\nGross 30000\nDeduction 1500\nNet 28500","gold":[{"label":"private_person","value":"Fatima Noor"}]}
+{"id":"iv09","kind":"invoice","text":"Noor Fabrics\nInvoice 991\nContact: 0345-6677889\nEmail: noor.fabrics@example.com\nTotal 7200\nPayment due 2026-12-20","gold":[{"label":"private_phone","value":"0345-6677889"},{"label":"private_email","value":"noor.fabrics@example.com"}]}
+{"id":"iv10","kind":"invoice","text":"Sponsorship invoice\nBilled to: Tariq Mahmood\nBank: 4455-6677-8899\nAmount 22000","gold":[{"label":"private_person","value":"Tariq Mahmood"},{"label":"account_number","value":"4455-6677-8899"}]}
+{"id":"iv11","kind":"invoice","text":"Hardware bulk order\nItem: hammers 25\nItem: nails 10 kg\nTotal 9800\nDelivery free","gold":[]}
+{"id":"iv12","kind":"invoice","text":"Consulting invoice\nClient: Salma Noor\nEmail salma.noor@example.com\nHours 6 x 2500\nTotal 15000","gold":[{"label":"private_person","value":"Salma Noor"},{"label":"private_email","value":"salma.noor@example.com"}]}
+{"id":"bb01","kind":"business-name","text":"Chacha Fabrics paid 12000 for the October stock","gold":[]}
+{"id":"bb02","kind":"business-name","text":"Khan Cloth House ka bill 5000 hai, clear karna hai","gold":[]}
+{"id":"bb03","kind":"business-name","text":"Malik Textiles ne 3 suits deliver kiye, 5400 total","gold":[]}
+{"id":"bb04","kind":"business-name","text":"Al-Madina Traders ko 15000 transfer kiye","gold":[]}
+{"id":"bb05","kind":"business-name","text":"Shahid Traders ka naya order 3200","gold":[]}
+{"id":"bb06","kind":"business-name","text":"Gulberg Hardware Store ne bill discount diya 250","gold":[]}
+{"id":"bb07","kind":"business-name","text":"Royal Fabrics salesman ne 9900 ka sale kiya","gold":[]}
+{"id":"bb08","kind":"business-name","text":"Bismillah Traders account 7788-1122-3344 hai","gold":[{"label":"account_number","value":"7788-1122-3344"}]}
+{"id":"bb09","kind":"business-name","text":"City Paint House ka manager 0345-6677889 par milta hai","gold":[{"label":"private_phone","value":"0345-6677889"}]}
+{"id":"bb10","kind":"business-name","text":"Crescent Book Depot ne 10 registers bheje","gold":[]}
+{"id":"np01","kind":"no-personal-data","text":"Stock count: 12 bolts of curtain fabric at 3,000 each; total value 36,000.","gold":[]}
+{"id":"np02","kind":"no-personal-data","text":"October close: cash 126,900, profit 146,900, 70,000 owed by 3 customers.","gold":[]}
+{"id":"np03","kind":"no-personal-data","text":"Close review for 2026-10: 0 open questions, 0 exceptions.","gold":[]}
+{"id":"np04","kind":"no-personal-data","text":"Break-even needs 39 shops at the current fixed cost, or about 8 if founders take no pay.","gold":[]}
+{"id":"np05","kind":"no-personal-data","text":"Monthly contribution per shop is 48 dollars; the price is 54 dollars.","gold":[]}
+{"id":"np06","kind":"no-personal-data","text":"The register still holds the sales, so the workbook needs the sales entry first.","gold":[]}
+{"id":"np07","kind":"no-personal-data","text":"Load test: 100 companies, 4,000 calls, 0 errors, p95 530 ms.","gold":[]}
+{"id":"np08","kind":"no-personal-data","text":"Kitchen items: 4 chairs 700 each, 2 tables 1200 each, delivery 300.","gold":[]}
+{"id":"np09","kind":"no-personal-data","text":"Hmm hmm, this is just a note with no people in it.","gold":[]}
+{"id":"np10","kind":"no-personal-data","text":"Bring 3 copies of the ledger printout to the next close.","gold":[]}
+{"id":"np11","kind":"no-personal-data","text":"The worker answered from the chart of accounts: cash, bank, receivables.","gold":[]}
+{"id":"np12","kind":"no-personal-data","text":"Refund policy: 7 days with the receipt, no questions asked.","gold":[]}
+{"id":"np13","kind":"no-personal-data","text":"Fabric types stocked: cotton, lawn, chadar, parde; all priced per meter.","gold":[]}
+{"id":"np14","kind":"no-personal-data","text":"Upload the bank CSV for November and rerun the categorization.","gold":[]}
+{"id":"ur01","kind":"urdu-script","text":"احمد خان کو 5000 روپے دیے، فون 0300-1234567","gold":[{"label":"private_person","value":"احمد خان"},{"label":"private_phone","value":"0300-1234567"}]}
+{"id":"ur02","kind":"urdu-script","text":"ثنا ملک کی دکان سے سامان خریدا","gold":[{"label":"private_person","value":"ثنا ملک"}]}
+{"id":"ur03","kind":"urdu-script","text":"بلال احمد نے ادھار لیا 2000","gold":[{"label":"private_person","value":"بلال احمد"}]}
+{"id":"ur04","kind":"urdu-script","text":"فاطمہ نور کا اکاؤنٹ 0123-4567-8901 ہے","gold":[{"label":"private_person","value":"فاطمہ نور"},{"label":"account_number","value":"0123-4567-8901"}]}
+{"id":"ur05","kind":"urdu-script","text":"عمران شیخ کا فون نمبر 0321-9876543 ہے","gold":[{"label":"private_person","value":"عمران شیخ"},{"label":"private_phone","value":"0321-9876543"}]}
+{"id":"ur06","kind":"urdu-script","text":"سلمیٰ نذر کا ای میل salma.noor@example.com ہے","gold":[{"label":"private_person","value":"سلمیٰ نذر"},{"label":"private_email","value":"salma.noor@example.com"}]}
+{"id":"ur07","kind":"urdu-script","text":"چھوٹا خان کو 3000 دینے ہیں","gold":[{"label":"private_person","value":"چھوٹا خان"}]}
+{"id":"ur08","kind":"urdu-script","text":"آج کل کا خرچہ 1500 روپے ہوا","gold":[]}
+{"id":"ur09","kind":"urdu-script","text":"حنا رضا کا شناختی کارڈ 42101-1234567-8 ہے","gold":[{"label":"private_person","value":"حنا رضا"},{"label":"account_number","value":"42101-1234567-8"}]}
+{"id":"ur10","kind":"urdu-script","text":"اسامہ طارق نے پاس ورڈ sunset123 دیا","gold":[{"label":"private_person","value":"اسامہ طارق"},{"label":"secret","value":"sunset123"}]}
+{"id":"mx01","kind":"initials","text":"H.R. called about the invoice, ask for H.R. at the desk","gold":[{"label":"private_person","value":"H.R."}]}
+{"id":"mx02","kind":"secret","text":"Use token ghp_16c2abf4d9e8c7b6a5 to pull the repo","gold":[{"label":"secret","value":"ghp_16c2abf4d9e8c7b6a5"}]}
+{"id":"mx03","kind":"url","text":"Customer profile: https://instagram.com/fatima.noor.99 has the delivery address","gold":[{"label":"private_url","value":"https://instagram.com/fatima.noor.99"}]}
+{"id":"mx04","kind":"date","text":"Cheque dated 05/12/2026 from Ayesha Khan","gold":[{"label":"private_person","value":"Ayesha Khan"}]}
+{"id":"mx05","kind":"initials","text":"A.K. and S.M. signed the close sheet","gold":[{"label":"private_person","value":"A.K."},{"label":"private_person","value":"S.M."}]}
+{"id":"mx06","kind":"secret","text":"OTP for login: 884213, valid 5 minutes","gold":[{"label":"secret","value":"884213"}]}
+{"id":"mx07","kind":"mixed","text":"Call M. Bilal at 0300-1234567 or email m.bilal@example.com","gold":[{"label":"private_person","value":"M. Bilal"},{"label":"private_phone","value":"0300-1234567"},{"label":"private_email","value":"m.bilal@example.com"}]}
+{"id":"mx08","kind":"mixed","text":"Raast ID: Ayesha Khan@raast now allowed","gold":[{"label":"private_person","value":"Ayesha Khan"}]}

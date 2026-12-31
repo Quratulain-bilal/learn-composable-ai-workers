@@ -1,0 +1,14 @@
+{
+  "id": "mem-sunrise-003",
+  "tenant": "org:sunrise-bakery",
+  "kind": "fact",
+  "scope": "supplier:Metro Flour",
+  "body": "Use WhatsApp for Metro Flour urgent messages.",
+  "tags": ["metro flour", "whatsapp", "urgent"],
+  "provenance": { "sourceId": "manual:owner-confirmed", "actorId": "user:nadia", "at": "2026-11-01T09:00:00Z", "note": "old channel preference" },
+  "approval": { "approvedBy": "user:nadia", "approvedAt": "2026-11-01T09:05:00Z", "decision": "confirmed" },
+  "validity": { "from": "2026-11-01T09:05:00Z", "until": "2026-12-01T00:00:00Z" },
+  "status": "expired",
+  "version": 1,
+  "history": [ { "version": 1, "at": "2026-11-01T09:05:00Z", "by": "user:nadia", "change": "created and confirmed" } ]
+}

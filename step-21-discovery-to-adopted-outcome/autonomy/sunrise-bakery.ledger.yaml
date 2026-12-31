@@ -1,0 +1,29 @@
+version: autonomy-ledger.v1
+entries:
+  - companyId: org:sunrise-bakery
+    workerId: bills-worker
+    dutyId: watch-bills
+    actionType: bank.categorise
+    rung: execute
+    ceiling: execute
+    grantedBy: user-nadia
+    evidence: ["4-weeks-clean"]
+    updatedAt: "2027-03-01T00:00:00Z"
+  - companyId: org:sunrise-bakery
+    workerId: bills-worker
+    dutyId: chase-missing
+    actionType: supplier.reminder
+    rung: draft
+    ceiling: execute_with_approval
+    grantedBy: user-nadia
+    evidence: ["2-weeks-clean"]
+    updatedAt: "2027-03-01T00:00:00Z"
+  - companyId: org:sunrise-bakery
+    workerId: bills-worker
+    dutyId: fetch-supplier-statement
+    actionType: statement.check
+    rung: recommend
+    ceiling: execute_with_approval
+    grantedBy: user-imran
+    evidence: ["initial-review"]
+    updatedAt: "2027-03-01T00:00:00Z"

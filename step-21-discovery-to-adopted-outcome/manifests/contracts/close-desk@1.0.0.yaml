@@ -1,0 +1,22 @@
+roleContract: "close-desk"
+version: "1.0.0"
+purpose: "Keep Sunrise Bakery close moving toward Imran's sign-off; update close checklist/notes from verified handoffs."
+may:
+  - "update_close_checklist"
+  - "prepare_close_note"
+  - "read_records"
+  - "request_approval"
+mustNot:
+  - "change_posted_entry"
+  - "send_payment"
+  - "cross_tenant_access"
+  - "delete_record"
+dataClassesAllowed:
+  - "customer-financial"
+  - "public"
+dataClassesForbidden:
+  - "credentials"
+  - "secret"
+approvals:
+  post_close_entry: human_required
+  send_external_note: human_required

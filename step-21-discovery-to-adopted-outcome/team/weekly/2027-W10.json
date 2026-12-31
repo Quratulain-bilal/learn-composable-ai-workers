@@ -1,0 +1,24 @@
+{
+  "week": "2027-W10",
+  "companyId": "org:sunrise-bakery",
+  "summary": "Weekly autonomy report (from records/ledger).",
+  "entries": [
+    {
+      "actionType": "bank.categorise",
+      "rung": "execute"
+    },
+    {
+      "actionType": "supplier.reminder",
+      "rung": "draft"
+    },
+    {
+      "actionType": "statement.check",
+      "rung": "recommend"
+    }
+  ],
+  "lessons_and_missteps": [
+    "Drafted by worker: no self-granted promotions; demotions applied by rule when triggered.",
+    "Missteps: none recorded in this generated sample."
+  ],
+  "generatedAt": "2026-12-31T02:22:00Z"
+}

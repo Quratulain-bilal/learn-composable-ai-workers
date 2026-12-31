@@ -1,0 +1,29 @@
+version: partner.v1
+companyId: org:sunrise-bakery
+partnerId: metroflour-agent
+agentCardUrl: https://metroflour.example.com/.well-known/agent-card.json
+allowedHosts:
+  - metroflour.example.com
+signingKeys:
+  - mf-key-1
+credentials:
+  type: bearer
+  secretRef: vault:metroflour-bearer
+skills:
+  - id: payment-status
+    direction: inbound
+    description: Answer payment status for caller's own invoices only
+  - id: confirm-payment-date
+    direction: outbound
+    description: Confirm/propose payment date for an invoice
+allowedDataClasses:
+  - public
+  - supplier-invoice-status
+  - payment-date
+forbiddenDataClasses:
+  - bank-details
+  - other-supplier
+  - balance
+  - secret
+rateLimitPerDay: 20
+notes: "Simulation partner (stand-in). No real Metro Flour agent."

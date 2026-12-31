@@ -1,0 +1,24 @@
+version: commerce.v1
+companyId: org:sunrise-bakery
+currency: PKR
+paySwitch: off
+providers:
+  - name: standin-provider
+    mode: test
+    handler: provider-standin
+protocol:
+  name: acp
+  version: "2026-09-30"
+caps:
+  perPaymentMinor: 300000
+  perPayeePerDayMinor: 300000
+  perDayMinor: 500000
+  balanceFloorMinor: 50000
+mandateRules:
+  closedRequiredAboveMinor: 100000
+  openMandateAllowed: true
+  openMandateExpiryDaysMax: 30
+allowedPayees:
+  - vendor-metro-flour
+refunds: human_only
+bankDetailChanges: human_only

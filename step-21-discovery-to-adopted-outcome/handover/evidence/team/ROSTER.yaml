@@ -1,0 +1,20 @@
+version: roster.v1
+companyId: org:sunrise-bakery
+people:
+  - id: user-nadia
+    name: Nadia
+    role: owner
+    canGrant: ["*"]
+    dailyQuestionCap: 25
+  - id: user-imran
+    name: Imran
+    role: reviewer
+    canGrant: ["bank.categorise","supplier.reminder","statement.check"]
+    dailyQuestionCap: 25
+workers:
+  - id: bills-worker
+    kind: worker
+    owns: ["bank.categorise","supplier.reminder","statement.check","payment.schedule.small"]
+  - id: verifier-worker
+    kind: verifier
+    owns: ["review"]

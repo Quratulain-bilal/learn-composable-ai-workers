@@ -1,0 +1,12 @@
+{
+  "name": "ledger-desk-memories",
+  "version": 1,
+  "tenant": "org:sunrise-bakery",
+  "records": [
+    { "id": "mem-sunrise-001", "version": 1 },
+    { "id": "mem-sunrise-002", "version": 1 }
+  ],
+  "releasedAt": "2027-01-12T10:10:00Z",
+  "releasedBy": "user:nadia",
+  "note": "Initial release: Metro Flour call-before-date-change; Gulf Pack never escalated."
+}

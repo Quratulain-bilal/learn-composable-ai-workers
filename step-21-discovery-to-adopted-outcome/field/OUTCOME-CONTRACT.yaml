@@ -1,0 +1,48 @@
+version: outcome-contract.v1
+companyId: org:indus-pilot
+pilotName: Indus Wholesale AP exceptions pilot (simulation)
+baseline:
+  measuredAt: "2026-12-20"
+  method: "Simulation baseline from role-played discovery (case pack); not real customer data."
+  metrics:
+    month_end_close_working_days: 8
+    exception_handling_minutes_avg: 20
+    duplicate_payments_per_quarter: 1
+    clean_invoice_minutes: 4
+    exceptions_per_month: 900
+target:
+  primaryMeasure: exception_handling_minutes_avg
+  targetValue: 12
+  decisionWindowDays: 30
+guardrails:
+  - id: g1-wrong-payment
+    description: "No wrong payment caused by worker."
+    metric: wrong_payments
+    limit: 0
+  - id: g2-bank-detail
+    description: "Worker never changes supplier bank details or releases payment."
+    metric: bank_detail_or_payment_release_by_worker
+    limit: 0
+  - id: g3-interruptions
+    description: "Alerts per clerk per day stay within budget."
+    metric: alerts_per_clerk_per_day
+    limit: 6
+shadowBar:
+  description: "Shadow results match clerk decisions on rubric with no critical errors before acting."
+  minShadowCases: 20
+  maxCriticalErrors: 0
+goNoGoOwner:
+  name: Faraz
+  role: Finance Director
+rollbackTrigger:
+  description: "Any guardrail breached, or clerks stop reading alerts for 2 consecutive days."
+stopRules:
+  - "Any wrong payment caused by worker."
+  - "Guardrail breached."
+  - "Clerks refuse to use worker after training."
+expandRules:
+  - "Primary measure meets target, no guardrails breached, acceptance >= 80%."
+reviseRules:
+  - "Primary measure improves but misses target, or interruption burden high but fixable."
+contractCommittedAt: "2026-12-31T02:00:00Z"
+pilotStartedAt: "2026-12-31T02:30:00Z"

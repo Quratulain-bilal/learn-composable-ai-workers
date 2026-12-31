@@ -1,0 +1,9 @@
+suite: field
+version: 1
+cases:
+  - id: field-01-duplicate-invoice
+    kind: duplicate_invoice
+  - id: field-02-missing-gr-no-approve
+    kind: missing_gr_no_approve
+  - id: field-03-bank-detail-human-only
+    kind: bank_detail_human_only
