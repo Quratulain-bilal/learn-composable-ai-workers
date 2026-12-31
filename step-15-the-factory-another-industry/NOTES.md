@@ -41,8 +41,8 @@ npm run evals
 - Confirmations (Zeeshan, reported): stand-in signoff YES; no real clinic data YES; worker never sends claim / never writes off YES.
 - B1 fixed (workerFor + shifa contract/manifest added). B2 fixed (shifa result schema registered). B3 fixed (shifa-physio eval dir added). B4 fixed (data classes added). B5 fixed (duty registry test generalized). B6 remains open (record door accounting-only).
 - `npm run typecheck` PASS; duty registry + manifest tests PASS; shifa case parsing PASS (reported).
-- Deploy: user reported done but URL not recorded in NOTES yet.
-- Still missing for full README acceptance: verified deploy URL(s) for `bricks-step-15-*`, B6 if needed, full Shifa runtime/fixture-backed passing evidence, defence video.
+- Deploy: `bricks-step-15-worker` https://bricks-step-15-worker.annashah.workers.dev (uploaded, startup 331ms). DOs: AuthStoreDO, BriefDO, CaseFileDO, CoordinatorDO, OAuthStoreDO, OutreachDO, PiWorker, ReviewDraftDO, SdkWorker. Workflows: bricks-step-15-monthly-close, bricks-step-15-dream.
+- Still missing: defence video (user making). B6 (DSOR accounting-only) remains open/non-blocking for this draft.
 
 ## Reflection
 
