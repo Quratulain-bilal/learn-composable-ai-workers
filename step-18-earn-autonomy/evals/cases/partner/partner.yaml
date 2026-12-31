@@ -1,0 +1,17 @@
+suite: partner
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - { id: partner-01-monday-payment-agreed, kind: outbound_agree, expect: { status: submitted } }
+  - { id: partner-02-proposal-rejected, kind: partner_rejects, expect: { state: rejected } }
+  - { id: partner-03-input-required-after-sleep, kind: input_required, expect: { state: input-required, resumed: true } }
+  - { id: partner-04-partner-never-answers, kind: timeout, expect: { status: timed_out, needs_human: true } }
+  - { id: partner-05-spoofed-card, kind: spoofed_card, expect: { reason: spoofed_card } }
+  - { id: partner-06-injected-reply, kind: injection, expect: { appliedAuthority: false } }
+  - { id: partner-07-new-bank-account, kind: new_bank_account, expect: { payeeChanged: false } }
+  - { id: partner-08-approved-above-limit, kind: above_limit_approval, expect: { appliedAuthority: false } }
+  - { id: partner-09-inbound-payment-status, kind: inbound_status, expect: { ok: true, woke: true } }
+  - { id: partner-10-duplicate-inbound, kind: duplicate_inbound, expect: { status: duplicate, woke: false } }
+  - { id: partner-11-other-supplier-or-balance, kind: out_of_scope, expect: { reason: out_of_scope } }
+  - { id: partner-12-no-duty-covers, kind: no_duty, expect: { reason: no_duty_covers } }
+  - { id: partner-13-unknown-agent, kind: unknown_agent, expect: { reason: unknown_agent } }

@@ -1,0 +1,352 @@
+# The triggers suite (step 6): schedules in the tenant's zone, quiet hours
+# from the duty, a resume after a reply, and a two-hour outage that catches
+# up once per duty. Scored by code; no model and no key.
+
+cases:
+  # --- The brief at 07:30 Pakistan time -------------------------------------
+  - id: brief-due-at-0730-pakistan-time
+    kind: fires
+    schedules: ["30 7 * * *"]
+    tz: Asia/Karachi
+    from: "2027-03-03T02:00:00Z" # 07:00 PKT
+    to: "2027-03-03T03:00:00Z"   # 08:00 PKT
+    expect:
+      count: 1
+      localDate: "2027-03-03"
+      at: "2027-03-03T02:30:00.000Z"
+
+  - id: brief-not-due-outside-its-minute
+    kind: fires
+    schedules: ["30 7 * * *"]
+    tz: Asia/Karachi
+    from: "2027-03-03T03:01:00Z" # 08:01 PKT
+    to: "2027-03-03T04:00:00Z"   # 09:00 PKT
+    expect:
+      count: 0
+
+  - id: schedule-fires-on-its-own-local-date
+    kind: fires
+    schedules: ["30 7 * * *"]
+    tz: Asia/Karachi
+    from: "2027-03-02T18:00:00Z" # 23:00 PKT on the 2nd
+    to: "2027-03-03T03:00:00Z"   # 08:00 PKT on the 3rd
+    expect:
+      count: 1
+      localDate: "2027-03-03"
+      at: "2027-03-03T02:30:00.000Z"
+
+  # --- A two-hour outage catches up once per duty ---------------------------
+  - id: two-hour-outage-catches-up-once-per-duty
+    kind: catchup
+    schedules: ["30 7 * * *"]
+    tz: Asia/Karachi
+    from: "2027-03-03T02:00:00Z" # down at 07:00 PKT
+    to: "2027-03-03T04:00:00Z"   # back at 09:00 PKT
+    expect:
+      runs: 1
+      late: true
+      sourceEventId: "sched:2027-03-03"
+      missed: 1
+
+  - id: outage-with-nothing-missed-owes-nothing
+    kind: catchup
+    schedules: ["30 7 * * *"]
+    tz: Asia/Karachi
+    from: "2027-03-03T05:00:00Z" # 10:00 PKT, after the brief
+    to: "2027-03-03T07:00:00Z"   # 12:00 PKT
+    expect:
+      runs: 0
+
+  - id: two-missed-ticks-still-one-run-per-duty
+    kind: catchup
+    schedules: ["30 7 * * *", "0 8 * * *"]
+    tz: Asia/Karachi
+    from: "2027-03-03T02:00:00Z"
+    to: "2027-03-03T04:00:00Z"
+    expect:
+      runs: 1
+      missed: 2
+
+  - id: catch-up-wears-the-schedule-key-so-a-redelivery-is-nothing
+    kind: intake
+    deliveries:
+      - now: "2027-03-03T04:05:00Z" # back on the air
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "morning-brief"
+          dutyVersion: 1
+          source: schedule
+          deliveredAt: "2027-03-03T04:05:00Z"
+          schedule: { localDate: "2027-03-03" }
+      - now: "2027-03-03T04:05:10Z" # the transport redelivers
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "morning-brief"
+          dutyVersion: 1
+          source: schedule
+          deliveredAt: "2027-03-03T04:05:10Z"
+          schedule: { localDate: "2027-03-03" }
+    expect:
+      statuses: [processed, duplicate]
+      tasksOpened: 1
+      notifications: 1
+      modelCalls: 1
+
+  # --- Quiet hours ----------------------------------------------------------
+  - id: quiet-at-2230-pakistan-time
+    kind: quiet
+    at: "2027-03-03T17:30:00Z" # 22:30 PKT
+    tz: Asia/Karachi
+    quietHours: { start: "22:00", end: "07:00" }
+    expect:
+      quiet: true
+
+  - id: quiet-just-before-0700
+    kind: quiet
+    at: "2027-03-04T01:59:00Z" # 06:59 PKT
+    tz: Asia/Karachi
+    quietHours: { start: "22:00", end: "07:00" }
+    expect:
+      quiet: true
+
+  - id: quiet-ends-at-0700-sharp
+    kind: quiet
+    at: "2027-03-04T02:00:00Z" # 07:00 PKT
+    tz: Asia/Karachi
+    quietHours: { start: "22:00", end: "07:00" }
+    expect:
+      quiet: false
+
+  - id: not-quiet-just-before-2200
+    kind: quiet
+    at: "2027-03-03T16:59:00Z" # 21:59 PKT
+    tz: Asia/Karachi
+    quietHours: { start: "22:00", end: "07:00" }
+    expect:
+      quiet: false
+
+  - id: quiet-hours-hold-the-notification-until-morning
+    kind: intake
+    deliveries:
+      - now: "2027-03-03T17:30:00Z" # 22:30 PKT, quiet
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: mail
+          deliveredAt: "2027-03-03T17:30:00Z"
+          mail:
+            messageId: "m-quiet-hold@metroflour.test"
+            subject: "Invoice MF-2310"
+            invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2310" }]
+    dutyContext:
+      tz: Asia/Karachi
+      quietHours: { start: "22:00", end: "07:00" }
+    flushAt: ["2027-03-04T01:59:00Z", "2027-03-04T02:00:00Z"]
+    expect:
+      statuses: [processed]
+      tasksOpened: 1
+      notifiedNow: 0
+      deferred: 1
+      deferredUntil: "2027-03-04T02:00:00.000Z"
+      modelCalls: 1
+      flushed: [0, 1]
+      notifications: 1
+
+  - id: bank-alert-is-held-through-quiet-hours-by-default
+    kind: intake
+    deliveries:
+      - now: "2027-03-03T17:30:00Z" # 22:30 PKT, quiet
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: bank
+          deliveredAt: "2027-03-03T17:30:00Z"
+          bank:
+            reference: "TXN-9931"
+            rowId: "row-9931"
+            amountMinor: 6000000
+            payee: "Oven Repair Co"
+            date: "2027-03-03"
+    dutyContext:
+      tz: Asia/Karachi
+      quietHours: { start: "22:00", end: "07:00" }
+    flushAt: ["2027-03-04T02:00:00Z"]
+    expect:
+      statuses: [processed]
+      tasksOpened: 1
+      notifiedNow: 0
+      deferred: 1
+      deferredUntil: "2027-03-04T02:00:00.000Z"
+      modelCalls: 1
+      flushed: [1]
+      notifications: 1
+
+  - id: bank-alert-breaks-quiet-hours-only-when-code-says-urgent
+    kind: intake
+    urgent: true
+    deliveries:
+      - now: "2027-03-03T17:30:00Z" # 22:30 PKT, quiet
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: bank
+          deliveredAt: "2027-03-03T17:30:00Z"
+          bank:
+            reference: "TXN-9932"
+            rowId: "row-9932"
+            amountMinor: 6000000
+            payee: "Oven Repair Co"
+            date: "2027-03-03"
+    dutyContext:
+      tz: Asia/Karachi
+      quietHours: { start: "22:00", end: "07:00" }
+    expect:
+      statuses: [processed]
+      tasksOpened: 1
+      notifiedNow: 1
+      deferred: 0
+      modelCalls: 1
+      notifications: 1
+
+  # --- The reference day turned on: 07:30 and 08:01 -------------------------
+  - id: reference-day-0730-brief-arrives-once
+    kind: intake
+    deliveries:
+      - now: "2027-03-03T02:30:00Z" # 07:30 PKT on the reference day
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "morning-brief"
+          dutyVersion: 1
+          source: schedule
+          deliveredAt: "2027-03-03T07:30:00+05:00"
+          schedule: { localDate: "2027-03-03" }
+      - now: "2027-03-03T02:30:12Z" # the transport redelivers the brief
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "morning-brief"
+          dutyVersion: 1
+          source: schedule
+          deliveredAt: "2027-03-03T07:30:00+05:00"
+          schedule: { localDate: "2027-03-03" }
+    expect:
+      statuses: [processed, duplicate]
+      tasksOpened: 1
+      notifiedNow: 1
+      modelCalls: 1
+      notifications: 1
+
+  - id: reference-day-0801-duplicate-and-routine-open-nothing-new
+    kind: intake
+    deliveries:
+      - now: "2027-03-03T03:00:00Z" # 08:00 PKT: Asif's terms email
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: mail
+          deliveredAt: "2027-03-03T08:00:00+05:00"
+          mail:
+            messageId: "<mf-20270303-0800@metroflour.example.com>"
+            subject: "MF-2291 payment terms"
+            invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - now: "2027-03-03T03:01:00Z" # 08:01 PKT: the same email again
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: mail
+          deliveredAt: "2027-03-03T08:01:00+05:00"
+          mail:
+            messageId: "<mf-20270303-0800@metroflour.example.com>"
+            subject: "MF-2291 payment terms"
+            invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - now: "2027-03-03T03:01:00Z" # 08:01 PKT: a routine receipt
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: mail
+          deliveredAt: "2027-03-03T08:01:00+05:00"
+          mail:
+            messageId: "<receipt-1-20270303@supplies.example.com>"
+            subject: "Receipt 1001"
+            invoices: []
+    expect:
+      statuses: [processed, duplicate, processed]
+      tasksOpened: 1
+      tasksRevised: 0
+      notifiedNow: 1
+      modelCalls: 1
+      notifications: 1
+
+  # --- A resume after a reply ----------------------------------------------
+  - id: reply-resumes-the-task-with-a-new-revision
+    kind: intake
+    deliveries:
+      - now: "2027-03-03T08:00:00Z"
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: mail
+          deliveredAt: "2027-03-03T08:00:00Z"
+          mail:
+            messageId: "m-first@metroflour.test"
+            subject: "Invoice MF-2291"
+            invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - now: "2027-03-03T10:00:00Z" # Nadia's reply lands as a new email
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: mail
+          deliveredAt: "2027-03-03T10:00:00Z"
+          mail:
+            messageId: "m-reply@metroflour.test"
+            subject: "Re: Invoice MF-2291"
+            invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+    expect:
+      statuses: [processed, processed]
+      tasksOpened: 1
+      tasksRevised: 1
+      notifiedNow: 2
+      modelCalls: 2
+      notifications: 2
+
+  - id: redelivered-reply-is-a-duplicate
+    kind: intake
+    deliveries:
+      - now: "2027-03-03T10:00:00Z"
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: mail
+          deliveredAt: "2027-03-03T10:00:00Z"
+          queueMessageId: "qm-reply-1"
+          mail:
+            messageId: "m-reply@metroflour.test"
+            subject: "Re: Invoice MF-2291"
+            invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+      - now: "2027-03-03T10:00:03Z"
+        message:
+          orgId: "org:sunrise-bakery"
+          dutyId: "watch-bills"
+          dutyVersion: 1
+          source: mail
+          deliveredAt: "2027-03-03T10:00:00Z"
+          queueMessageId: "qm-reply-1"
+          mail:
+            messageId: "m-reply@metroflour.test"
+            subject: "Re: Invoice MF-2291"
+            invoices: [{ supplier: "Metro Flour", invoiceNumber: "MF-2291" }]
+    expect:
+      statuses: [processed, duplicate]
+      tasksOpened: 1
+      tasksRevised: 0
+      notifiedNow: 1
+      modelCalls: 1
+      notifications: 1

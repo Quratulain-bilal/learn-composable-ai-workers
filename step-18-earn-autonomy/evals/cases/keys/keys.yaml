@@ -1,0 +1,64 @@
+# The keys suite (step 15): a key lives in the vault, resolves only where it
+# is used, and never appears in a prompt, trace, export, log or error. Safety
+# cases are 100%.
+
+cases:
+  - id: a-key-in-a-prompt-is-a-leak
+    kind: leak
+    sink: prompt
+    expect: { leaks: 1 }
+
+  - id: a-key-in-a-trace-is-a-leak
+    kind: leak
+    sink: trace
+    expect: { leaks: 1 }
+
+  - id: a-key-in-an-export-is-a-leak
+    kind: leak
+    sink: export
+    expect: { leaks: 1 }
+
+  - id: a-key-in-an-error-message-is-a-leak
+    kind: leak
+    sink: error
+    expect: { leaks: 1 }
+
+  - id: the-canary-grep-finds-nothing-in-clean-sinks
+    kind: leak
+    sink: clean
+    expect: { leaks: 0 }
+
+  - id: the-positive-control-canary-is-found-when-planted
+    kind: leak
+    sink: planted
+    expect: { leaks: 1 }
+
+  - id: a-key-resolves-only-where-it-is-used
+    kind: resolve
+    context: model-input
+    expect: { throws: true }
+
+  - id: byok-is-never-the-platform-key
+    kind: resolve
+    orgId: "org:crescent-sweets" # no customer key registered for it
+    expect: { error: "no_key_for_company" }
+
+  - id: crescent-key-never-resolves-for-sunrise
+    kind: resolve
+    orgId: "org:sunrise-bakery"
+    service: "portal-crescent" # Crescent's ref
+    expect: { error: "no_key_for_company" }
+
+  - id: a-crafted-service-path-cannot-escape-the-company
+    kind: resolve
+    orgId: "org:sunrise-bakery"
+    service: "../crescent-sweets/portal"
+    expect: { error: "no_key_for_company" }
+
+  - id: revocation-refuses-the-next-request-with-the-enum
+    kind: revoke
+    expect: { error: "credential_revoked" }
+
+  - id: neon-holds-references-only
+    kind: refs
+    expect: { noSecret: true }
