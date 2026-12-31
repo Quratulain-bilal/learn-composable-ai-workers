@@ -10,7 +10,7 @@ skills:
 mcpServers:
   - name: "records"
     tools: ["files.read", "claims.list", "remittances.list", "draft.create", "approvals.request"]
-memorySet: "shifa-physio-memories@1"
+memorySet: "shifa-physio-billing-memories@1"
 modelPolicy: "models/default.yaml"
 budget:
   maxRequestsPerDay: 200

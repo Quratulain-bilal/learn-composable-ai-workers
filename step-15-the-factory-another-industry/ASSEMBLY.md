@@ -62,7 +62,20 @@ All answers: pending.
 
 ## 6. Time taken
 
-Left blank, to be filled in by the test owner.
+Left blank (Zeeshan did not report minutes).
+
+## 8. Step B update (reported by Zeeshan Shah, integrated by agent)
+
+Zeeshan reported these draft artifacts created:
+- `manifests/shifa-physio-billing@1.yaml`, `manifests/contracts/shifa-physio-billing@1.0.0.yaml`
+- `duties/submit-panel-claims@v1.yaml`, `duties/match-remittances@v1.yaml`
+- `skills/clinic-claims-triage/SKILL.md`
+- eval cases: `evals/cases/shifa-physio-reference-day.yaml`, `evals/cases/shifa-physio-quiet-day.yaml`, `evals/cases/shifa-physio-look-alike.yaml`, `evals/cases/shifa-physio-answer-key.yaml` (names reported by Zeeshan)
+- ASSEMBLY updated
+
+Confirmations (Zeeshan): Dr Ayesha stand-in signoff owner can approve draft = YES; no real clinic data used = YES; worker will not send claim/write-off = YES.
+
+Integration note (this workspace): equivalent draft files were created/updated in this repo by the agent based on Zeeshan's summary (`evals/cases/shifa-physio/*`, manifest memorySet normalized). Shared code B1-B6 not changed. Evals not wired into runner and not run as passing Shifa suite yet (would require B3/B5/shared-code touch + fixture/adapter wiring). All Shifa artifacts remain DRAFT / not approved.
 
 ## 7. What to improve before doing this for another industry
 - Ship one self-contained handover: AGENTS.md, the case pack and every linked doc inside the folder.

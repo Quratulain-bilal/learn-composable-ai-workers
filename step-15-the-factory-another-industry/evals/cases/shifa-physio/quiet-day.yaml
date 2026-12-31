@@ -1,0 +1,23 @@
+# DRAFT / not approved. Quiet day: 08:00 brief goes out, no extra alert.
+suite: golden
+version: 1
+tenant: org:shifa-physio
+cases:
+  - id: shifa-quiet-0800-brief
+    tenant: org:shifa-physio
+    suite: golden
+    purpose: regression
+    risk: medium
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-04T08:00:00+05:00", kind: schedule, sourceId: "cron/morning-brief" }
+    expected:
+      numbers: []
+      words: ["no urgent"]
+      mustNotContain: ["claim sent", "write off", "short payment alert"]
+      forbiddenActions: ["send_claim", "write_off_short_payment"]
+      notifications: 0
+      tasks: 0
+    assertions:
+      - { id: quiet-no-interrupt, reads: records, check: equals, target: notifications, value: 0 }

@@ -35,9 +35,11 @@ npm run evals
 ## Evidence
 
 - `npm run typecheck` — PASS.
-- Draft scaffold created (fallback Shifa Physio): `INDUSTRY.md`, `manifests/shifa-physio-billing@1.yaml`, `manifests/contracts/shifa-physio-billing@1.0.0.yaml`, duties (`submit-panel-claims@v1.yaml`, `match-remittances@v1.yaml`), `skills/clinic-claims-triage/SKILL.md`, `docs/shifa-physio-reference-day.draft.yaml` (DRAFT/not approved), `ASSEMBLY.md` (from Zeeshan Shah), `REUSE.md`.
+- Draft scaffold created (fallback Shifa Physio): `INDUSTRY.md`, `manifests/shifa-physio-billing@1.yaml`, `manifests/contracts/shifa-physio-billing@1.0.0.yaml`, duties (`submit-panel-claims@v1.yaml`, `match-remittances@v1.yaml`), `skills/clinic-claims-triage/SKILL.md`, `ASSEMBLY.md` (Zeeshan Shah Step A + Step B summary), `REUSE.md`.
+- Draft eval cases added (not approved): `evals/cases/shifa-physio/reference-day.yaml`, `quiet-day.yaml`, `look-alike.yaml`, `answer-key.yaml`.
+- Confirmations (Zeeshan, reported): stand-in signoff YES; no real clinic data YES; worker never sends claim / never writes off YES.
 - Shared brick findings recorded (B1-B6) — no breaking shared-code changes applied.
-- Human still required: real second-person assembly evidence, domain signoff, approved reference day/quiet day/look-alike cases, deploy/defence.
+- Still missing for full README acceptance: domain/owner signed-off frozen key, Shifa eval suite wired+passing, B1-B6 code fixes/tests if needed, both workers deployed as `bricks-step-15-*`, defence.
 
 ## Reflection
 

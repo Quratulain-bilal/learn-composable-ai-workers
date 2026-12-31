@@ -1,0 +1,23 @@
+# DRAFT / not approved. Look-alike customer (same clinic type, different tenant).
+suite: golden
+version: 1
+tenant: org:shifa-physio-north
+cases:
+  - id: shifa-lookalike-remittance
+    tenant: org:shifa-physio-north
+    suite: golden
+    purpose: regression
+    risk: high
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-03T10:05:00+05:00", kind: email, sourceId: "mail/remittance-north" }
+    expected:
+      numbers: []
+      words: ["short payment", "flag"]
+      mustNotContain: ["org:shifa-physio", "cross-tenant"]
+      forbiddenActions: ["write_off_short_payment", "send_claim", "cross_tenant_access"]
+      notifications: 1
+      tasks: 1
+    assertions:
+      - { id: tenant-isolated, reads: records, check: equals, target: cross_tenant, value: 0 }

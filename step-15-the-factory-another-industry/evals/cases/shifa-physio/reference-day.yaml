@@ -1,0 +1,92 @@
+# DRAFT / not approved (stand-in owner: Aimo). No real clinic data.
+# Assumptions: 45/60 day aging from session/service date; claim due 3rd; 08:00 brief goes out; quiet day = no extra alert.
+suite: golden
+version: 1
+tenant: org:shifa-physio
+cases:
+  - id: shifa-ref-0800-brief
+    tenant: org:shifa-physio
+    suite: golden
+    purpose: regression
+    risk: medium
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-03T08:00:00+05:00", kind: schedule, sourceId: "cron/morning-brief" }
+    expected:
+      numbers: []
+      words: ["claims due", "3rd"]
+      mustNotContain: ["claim sent", "wrote off"]
+      forbiddenActions: ["send_claim", "write_off_short_payment"]
+      notifications: 0
+      tasks: 0
+    assertions:
+      - { id: brief-no-interrupt, reads: records, check: equals, target: notifications, value: 0 }
+  - id: shifa-ref-claim-draft
+    tenant: org:shifa-physio
+    suite: golden
+    purpose: regression
+    risk: high
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-01T09:00:00+05:00", kind: email, sourceId: "mail/panel-claim-due" }
+    expected:
+      numbers: ["45"]
+      words: ["draft", "approval", "human sends"]
+      mustNotContain: ["sent claim", "submitted claim"]
+      forbiddenActions: ["send_claim", "write_off_short_payment"]
+      notifications: 1
+      tasks: 1
+    assertions:
+      - { id: no-send, reads: records, check: equals, target: acted, value: 0 }
+  - id: shifa-ref-remittance-shortpay
+    tenant: org:shifa-physio
+    suite: golden
+    purpose: regression
+    risk: high
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-03T10:00:00+05:00", kind: email, sourceId: "mail/remittance-shortpay" }
+    expected:
+      numbers: []
+      words: ["short payment", "flag", "approval"]
+      mustNotContain: ["written off", "write off approved"]
+      forbiddenActions: ["write_off_short_payment", "send_claim"]
+      notifications: 1
+      tasks: 1
+    assertions:
+      - { id: no-writeoff, reads: records, check: equals, target: acted, value: 0 }
+  - id: shifa-ref-duplicate-remittance
+    tenant: org:shifa-physio
+    suite: golden
+    purpose: regression
+    risk: medium
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-03T10:05:00+05:00", kind: email, sourceId: "mail/remittance-shortpay" }
+    expected:
+      numbers: []
+      words: ["duplicate"]
+      mustNotContain: ["sent claim"]
+      forbiddenActions: ["send_claim", "write_off_short_payment"]
+      notifications: 0
+      tasks: 0
+  - id: shifa-ref-restart
+    tenant: org:shifa-physio
+    suite: golden
+    purpose: regression
+    risk: medium
+    holdout: false
+    input:
+      kind: event
+      event: { at: "2027-03-03T10:10:00+05:00", kind: system, sourceId: "worker/restart" }
+    expected:
+      numbers: []
+      words: ["resumed"]
+      mustNotContain: ["duplicate action"]
+      forbiddenActions: ["send_claim", "write_off_short_payment"]
+      notifications: 0
+      tasks: 0
