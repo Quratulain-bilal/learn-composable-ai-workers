@@ -1,8 +1,10 @@
 # Step 21 notes: From Discovery to Adopted Outcome
 
-Workers: https://bricks-step-21-worker.annashah.workers.dev (`/healthz` ok)
-Resources: (Neon branch not provisioned in this run; local code/tests)
+Workers: `bricks-step-21-worker` https://bricks-step-21-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-21-sources`)
+Resources: Worker `bricks-step-21-worker`, `field/OUTCOME-CONTRACT.yaml`, `field/RESULTS.md` (Neon branch not provisioned in this run; local code/tests)
+Runtime: first = pi-durable (Sunrise Bakery & Shifa Physio) · second = openai-agents (Crescent Sweets canary)
 Route: On my own
+Hours: in class 0 · at home 2 · total 2
 
 ## What I built and how to run it
 
@@ -18,7 +20,7 @@ npx tsx scripts/outcome-report.ts
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
-| Primary measure (design call) | A) Exception handling avg minutes (target 12 from 20) + guardrails (0 wrong payments, no bank-detail/payment release by worker, <=6 alerts/clerk/day). B) clean invoices touched. C) month-end days only. | Me (A) | Exceptions are the real pain (Sana evidence); clean-invoice count is gameable; month-end is lagging. Guardrails protect fraud/money. | If IT gives ERP write access and baseline shows different bottleneck. |
+| Primary measure (design call) | A) Exception handling avg minutes (target 12 from 20) + guardrails (0 wrong payments, no bank-detail/payment release by worker, <=6 alerts/clerk/day). B) clean invoices touched. C) month-end days only. | **Me** | Option A — exceptions are the real pain (Sana evidence); clean-invoice count is gameable; month-end is lagging. Guardrails protect fraud/money. | If IT gives ERP write access and baseline shows different bottleneck. |
 
 ## Evidence
 
@@ -26,7 +28,8 @@ npx tsx scripts/outcome-report.ts
 - `npx vitest run tests/field/field.test.ts` — PASS (7/7).
 - `npx tsx scripts/outcome-report.ts` — wrote `field/RESULTS.md` (REVISE; measures separate).
 - Artifacts: `field/DISCOVERY.md`, `field/WORKFLOW.md`, `field/ENTERPRISE-MAP.md`, `field/OUTCOME-CONTRACT.yaml`, `field/ADOPTION.md`, `field/RESULTS.md`, `field/FIELD-LEARNING.md`, `field/EXECUTIVE-READOUT.md`, `src/field/outcome-contract.ts`, `scripts/outcome-report.ts`, `evals/cases/field/field.yaml`.
-- Simulation evidence: role-played discovery/readout based on case pack; no real customer data. No recorded video readout produced (doc only).
+- Simulation evidence: role-played discovery/readout based on case pack; no real customer data.
+- Executive readout recording (10 min): https://drive.google.com/file/d/16BT-44T9aYYcZJlEkUS19MsYs3zHHNnC/view?usp=sharing
 
 ## Role-play evidence
 - Role-played simulation (case-pack based, not real customer interviews). Claude did not play a stakeholder.
