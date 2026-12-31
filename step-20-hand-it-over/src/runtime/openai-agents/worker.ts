@@ -8,7 +8,12 @@ import {
   type ModelResponse,
   type StreamEvent,
 } from "@openai/agents";
-import { groqChatModel } from "../../models/openai-compatible";
+import { OpenAIChatCompletionsModel } from "@openai/agents-openai";
+import { createGroqOpenAIClient } from "../../models/openai-compatible";
+
+function groqChatModel(apiKey: string, modelId = "openai/gpt-oss-20b") {
+  return new OpenAIChatCompletionsModel(createGroqOpenAIClient(apiKey), modelId);
+}
 import { z } from "zod";
 import { spendOnSupplies } from "../../supplies";
 
