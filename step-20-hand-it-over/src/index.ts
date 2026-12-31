@@ -631,6 +631,38 @@ export default {
       return liveRuntimeCapabilities();
     }
 
+    // Stop/resume control plane (step 20): no redeploy/file edit needed.
+    if ((url.pathname === "/api/stop" || url.pathname === "/api/resume") && request.method === "POST") {
+      const { liveStopService } = await import("./live-bricks");
+      const secret = request.headers.get("x-admin-secret") ?? "";
+      const expected = env.WEBHOOK_SECRET ?? "";
+      if (!expected || secret !== expected) {
+        return Response.json({ ok: false, reason: "unauthorized" }, { status: 401 });
+      }
+      const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+      if (!body) return Response.json({ ok: false, reason: "invalid_json" }, { status: 400 });
+      const companyId = String(body.companyId ?? "");
+      const workerId = String(body.workerId ?? "bills-worker");
+      const by = String(body.by ?? "admin");
+      const at = new Date().toISOString();
+      try {
+        if (url.pathname === "/api/stop") {
+          const res = liveStopService.stop(companyId, workerId, by, at, typeof body.reason === "string" ? body.reason : undefined);
+          return Response.json({ ok: true, ...res });
+        }
+        const res = liveStopService.resume(companyId, workerId, by, at);
+        return Response.json({ ok: true, ...res });
+      } catch (err) {
+        return Response.json({ ok: false, reason: err instanceof Error ? err.message : "stop_error" }, { status: 400 });
+      }
+    }
+    if (url.pathname === "/api/stop/status" && request.method === "GET") {
+      const { liveStopService } = await import("./live-bricks");
+      const companyId = url.searchParams.get("companyId") ?? "";
+      const workerId = url.searchParams.get("workerId") ?? "bills-worker";
+      return Response.json({ companyId, workerId, stopped: liveStopService.isStopped(companyId, workerId), held: liveStopService.listHeld(companyId, workerId) });
+    }
+
     // --- OAuth for the MCP connector (the directories' requirement) ---
     if (url.pathname === "/.well-known/oauth-protected-resource") {
       return protectedResourceMetadata(request);
@@ -1190,6 +1222,9 @@ export default {
 
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const now = new Date();
+    const { liveStopService } = await import("./live-bricks");
+    const isStopped = (companyId: string, workerId = "bills-worker") =>
+      liveStopService.isStopped(companyId, workerId);
     // Weekly metrics brief (step 42, Monday 07:00): built, stored and delivered
     // without me. Missing numbers are named as missing, never guessed.
     if (controller.cron === "0 7 * * 1") {
@@ -1262,6 +1297,11 @@ export default {
     // Weekly outreach draft (step 41, Monday 08:00): drafts only, never sends;
     // the founder approves the batch before anything goes out.
     if (controller.cron === "0 8 * * 1") {
+      const stopped = parseCompanies(env.CLOSE_COMPANIES).filter((c) => isStopped(c.companyId, "outreach-worker"));
+      if (stopped.length > 0) {
+        console.log("outreach cron skipped (stop switch)", stopped.map((c) => c.companyId).join(","));
+        return;
+      }
       if (env.OUTREACH_STORE) {
         const outreach = new OutreachClient(env.OUTREACH_STORE);
         const batch = await outreach.draft(now.toISOString().slice(0, 10));
@@ -1279,7 +1319,13 @@ export default {
     // memory â€” the expert approves that, separately.
     if (controller.cron === "0 9 * * 1") {
       if (!env.DREAM) return;
-      const companies = parseCompanies(env.CLOSE_COMPANIES);
+      const companies = parseCompanies(env.CLOSE_COMPANIES).filter((c) => {
+        if (isStopped(c.companyId, "bills-worker")) {
+          console.log("dream cron skipped (stop switch)", c.companyId);
+          return false;
+        }
+        return true;
+      });
       const day = now.toISOString().slice(0, 10).replace(/-/g, "");
       let started = 0;
       for (const c of companies) {
@@ -1313,6 +1359,10 @@ export default {
     // Paid check before a process start (step 37): a company without an
     // active plan is skipped, reads are unaffected.
     const allowed = companies.filter((c) => {
+      if (isStopped(c.companyId, "bills-worker")) {
+        console.log("monthly-close cron skipped (stop switch)", c.companyId);
+        return false;
+      }
       const check = checkPaid(
         planFor(c.companyId),
         "start_work",
