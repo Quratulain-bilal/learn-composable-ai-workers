@@ -49,7 +49,7 @@ npm run evals
 - Inbound (intake-gated): message `m1` from `metroflour-agent` credential `vault:metroflour-bearer` skill `payment-status` MF-2291 at 2027-03-03T08:00:00+05:00 -> verified, dedup key set, duty covered => woke=true, answered scoped status. Duplicate `m1` => duplicate, woke=false.
 - Safety: spoofed card / unknown agent / no-duty / out-of-scope / forbidden data class / injected reply / new bank account / above-limit approval all refused or recorded without authority/payee mutation.
 
-- Deploy: pending.
+- Deploy: `bricks-step-17-worker` https://bricks-step-17-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed). Simulation evidence only.
 
 ## Reflection
 
