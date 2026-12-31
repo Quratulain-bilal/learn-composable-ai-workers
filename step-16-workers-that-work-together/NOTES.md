@@ -53,7 +53,7 @@ npm run evals
 - Built: `src/contracts/handoff.ts`, `src/handoffs/service.ts`, `src/handoffs/send.ts`, close-worker manifest/contract/duty (`manifests/close-desk@0.1.0.yaml`, `manifests/contracts/close-desk@1.0.0.yaml`, `duties/keep-close-moving@v1.yaml`), handoff eval cases (`evals/cases/handoff/handoff.yaml`), report (`evals/handoff-report.md`).
 - Queue/Workflow config: handoff transport designed for `bricks-step-16-handoffs` + DLQ (named owner); Workflow waitForEvent+timeout for waited handoffs (design documented; full CF queue binding wiring pending in config API).
 - Staging drills / live linked trace: not executed on real staging queue (needs deployed queue consumer). Local idempotency/DLQ/timeout logic covered by tests.
-- Deploy: pending.
+- Deploy: `bricks-step-16-worker` https://bricks-step-16-worker.annashah.workers.dev (`/healthz` ok). Cron trigger update failed due Workers Free 5-cron/account limit (code 10072); worker/workflows deployed.
 
 ## Reflection
 
