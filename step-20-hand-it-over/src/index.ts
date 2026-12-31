@@ -54,6 +54,7 @@ import { handlePlansCheckout, handleStripeWebhook, plansPageHtml } from "./billi
 import { StripeBillingPort } from "./billing/stripe.ts";
 import { ReviewDraftDO } from "./screens/review-draft-do";
 import type { DutyRunDO } from "./triggers/duty-run-do";
+import { StopStoreDO } from "./stop/store-do";
 import type { DraftStore, ReviewDraft } from "./screens/draft";
 import { MemoryTaskStore, type TaskRecord, type TaskStore } from "./long-work/tasks";
 import { MemoryEventLog, MemoryEventQueue, publishCloseEvent, type EventLog } from "./long-work/events";
@@ -84,6 +85,7 @@ export { CoordinatorDO } from "./coordinator-do";
 export { ReviewDraftDO } from "./screens/review-draft-do";
 export { AuthStoreDO } from "./auth/store-do";
 export { DutyRunDO } from "./triggers/duty-run-do";
+export { StopStoreDO } from "./stop/store-do";
 
 type WorkflowBinding = {
   create: (options: { id: string; params?: unknown }) => Promise<{ id: string; status?: string }>;
@@ -111,6 +113,8 @@ type Env = {
   BRIEF_STORE?: DurableObjectNamespace<BriefDO>;
   /** A duty run waiting for an approval on an alarm (step 6): one per run. */
   DUTY_RUN?: DurableObjectNamespace<DutyRunDO>;
+  /** Durable stop switch + held wakes (step 20), survives restart. */
+  STOP_STORE?: DurableObjectNamespace<StopStoreDO>;
   /** WhatsApp Cloud API for delivering the brief (step 42); all optional. */
   WHATSAPP_ACCESS_TOKEN?: string;
   WHATSAPP_PHONE_ID?: string;
@@ -633,7 +637,8 @@ export default {
 
     // Stop/resume control plane (step 20): no redeploy/file edit needed.
     if ((url.pathname === "/api/stop" || url.pathname === "/api/resume") && request.method === "POST") {
-      const { liveStopService } = await import("./live-bricks");
+      const { liveStopService, ensureStopStore } = await import("./live-bricks");
+      await ensureStopStore(env as unknown as Record<string, unknown>);
       const secret = request.headers.get("x-admin-secret") ?? "";
       const expected = env.WEBHOOK_SECRET ?? "";
       if (!expected || secret !== expected) {
@@ -647,17 +652,18 @@ export default {
       const at = new Date().toISOString();
       try {
         if (url.pathname === "/api/stop") {
-          const res = liveStopService.stop(companyId, workerId, by, at, typeof body.reason === "string" ? body.reason : undefined);
+          const res = await liveStopService.stop(companyId, workerId, by, at, typeof body.reason === "string" ? body.reason : undefined);
           return Response.json({ ok: true, ...res });
         }
-        const res = liveStopService.resume(companyId, workerId, by, at);
+        const res = await liveStopService.resume(companyId, workerId, by, at);
         return Response.json({ ok: true, ...res });
       } catch (err) {
         return Response.json({ ok: false, reason: err instanceof Error ? err.message : "stop_error" }, { status: 400 });
       }
     }
     if (url.pathname === "/api/stop/status" && request.method === "GET") {
-      const { liveStopService } = await import("./live-bricks");
+      const { liveStopService, ensureStopStore } = await import("./live-bricks");
+      await ensureStopStore(env as unknown as Record<string, unknown>);
       const companyId = url.searchParams.get("companyId") ?? "";
       const workerId = url.searchParams.get("workerId") ?? "bills-worker";
       return Response.json({ companyId, workerId, stopped: liveStopService.isStopped(companyId, workerId), held: liveStopService.listHeld(companyId, workerId) });
@@ -1222,7 +1228,8 @@ export default {
 
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const now = new Date();
-    const { liveStopService } = await import("./live-bricks");
+    const { liveStopService, ensureStopStore } = await import("./live-bricks");
+    await ensureStopStore(env as unknown as Record<string, unknown>);
     const isStopped = (companyId: string, workerId = "bills-worker") =>
       liveStopService.isStopped(companyId, workerId);
     // Weekly metrics brief (step 42, Monday 07:00): built, stored and delivered
@@ -1417,7 +1424,7 @@ export default {
       // Step 20: check global stop switch before processing any queued source event.
       const { liveStopService } = await import("./live-bricks");
       const qOrg = typeof body?.orgId === "string" ? body.orgId : "org:sunrise-bakery";
-      const wakeCheck = liveStopService.intakeWake({
+      const wakeCheck = await liveStopService.intakeWake({
         id: String(body?.eventId ?? message.id ?? "queue-evt"),
         companyId: qOrg,
         workerId: "bills-worker",

@@ -12,6 +12,7 @@ import { adapterFor } from "./runtime/index";
 import type { TaskWaitStore } from "./runtime/pi-durable/adapter";
 import type { Handoff } from "./contracts/handoff";
 import { verifySignature } from "./webhook-signature";
+import { DurableStopStore } from "./stop/store-do";
 
 /**
  * Live brick wiring: connects the stop switch, autonomy ledger, partner A2A
@@ -137,6 +138,17 @@ export const livePartnerRegistry = loadPartnerRegistry();
 export const livePartnerService = loadPartnerService(); // no secrets: used only for local/test wiring without live env
 export const liveCommerceService = loadCommerceService();
 
+let stopStoreAttached = false;
+export async function ensureStopStore(env: Record<string, unknown> = {}): Promise<void> {
+  if (stopStoreAttached) return;
+  const ns = (env as any).STOP_STORE as DurableObjectNamespace | undefined;
+  if (ns) {
+    liveStopService.attachStore(new DurableStopStore(ns as never));
+    await liveStopService.hydrate();
+  }
+  stopStoreAttached = true;
+}
+
 /**
  * Resolves the expected orgId for an inbound handoff from verified company
  * registration — never blindly echoing an unverified tenant back to itself.
@@ -162,6 +174,7 @@ export async function authorizeLiveHandoff(handoff: {
   handoffId?: string;
   taskId?: string;
 }): Promise<{ allow: boolean; reason?: string }> {
+  await ensureStopStore();
   const orgId = handoff.tenant.orgId;
   const receiverWorker = handoff.toWorker;
   const action = handoff.action ?? handoff.kind;
@@ -173,7 +186,7 @@ export async function authorizeLiveHandoff(handoff: {
   }
   const stopDecision = liveStopService.authorizeAction(orgId, receiverWorker, action);
   if (!stopDecision.allow) {
-    liveStopService.intakeWake({
+    await liveStopService.intakeWake({
       id: handoff.handoffId ?? `handoff-${Date.now()}`,
       companyId: orgId,
       workerId: receiverWorker,
@@ -204,6 +217,7 @@ export async function handleLiveA2A(
   request: Request,
   env: Record<string, string | undefined> = {},
 ): Promise<Response | null> {
+  await ensureStopStore(env as unknown as Record<string, unknown>);
   const url = new URL(request.url);
   if (url.pathname === "/.well-known/agent-card.json") {
     const card = Object.values(agentCardFiles)[0] ?? "{}";
@@ -213,7 +227,7 @@ export async function handleLiveA2A(
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body) return Response.json({ ok: false, reason: "invalid_json" }, { status: 400 });
     const companyId = typeof body.companyId === "string" ? body.companyId : "";
-    const stopCheck = liveStopService.intakeWake({
+    const stopCheck = await liveStopService.intakeWake({
       id: String(body.messageId ?? "a2a-msg"),
       companyId,
       workerId: "bills-worker",
@@ -237,6 +251,7 @@ export async function handleLiveCommerceWebhook(
   request: Request,
   env: Record<string, string | undefined> = {},
 ): Promise<Response | null> {
+  await ensureStopStore(env as unknown as Record<string, unknown>);
   const url = new URL(request.url);
   if (url.pathname !== "/api/commerce/webhook" || request.method !== "POST") return null;
   if (!liveCommerceService) {

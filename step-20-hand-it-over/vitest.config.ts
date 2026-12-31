@@ -40,6 +40,7 @@ export default defineConfig({
           OUTREACH_STORE: { className: "OutreachDO", useSQLite: true },
           BRIEF_STORE: { className: "BriefDO", useSQLite: true },
           DUTY_RUN: { className: "DutyRunDO", useSQLite: true },
+          STOP_STORE: { className: "StopStoreDO", useSQLite: true },
         },
         queueProducers: {
           SOURCE_EVENTS: { queueName: "bricks-step-10-source-events" },
