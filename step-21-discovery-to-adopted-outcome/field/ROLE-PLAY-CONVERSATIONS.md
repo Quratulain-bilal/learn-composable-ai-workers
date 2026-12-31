@@ -1,13 +1,13 @@
 # Role-play Conversations (Simulation evidence)
 
-> Role-played simulation (case-pack based, not real customer interviews). Two people played roles; Claude did not play a stakeholder.
+> Role-played simulation (case-pack based, not real Indus Wholesale customers). Two real participants played the roles using the provided role cards; Claude did not play a stakeholder.
 
 | Item | Value |
 |---|---|
-| Sana role name | Sana (simulated role-play) |
-| Faraz role name | Faraz (simulated role-play) |
-| Date/time | 2026-12-31, 08:15-08:45 AM PKT |
-| Format | Role-play using field case-pack cards; each person read only their own card |
+| Sana role name | Annie (played Sana role) |
+| Faraz role name | Shan (played Faraz role) |
+| Date/time | 2026-12-31 (evening, PKT) |
+| Format | Real people role-play using field case-pack cards (ROLE-PLAY-CARDS.md); each person read only their own card |
 
 ## Key notes
 - Sana: ~3,000 invoices/month; 70% clean (3-4 min), ~900 exceptions (15-25 min), 1/3 need warehouse/buyer. Pain: chasing GRs via WhatsApp; month-end 400 exceptions. Key quote: "Bank details galti se change ho jaye — yeh sabse bada dar hai". Won't allow autonomous bank-detail change or payment release.

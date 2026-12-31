@@ -1,11 +1,11 @@
-# DISCOVERY.md (Simulation evidence)
+# DISCOVERY.md (Role-played simulation on case-pack)
 
-> Role-played simulation (case-pack based, not real customer interviews). Two people played roles; Claude did not play a stakeholder.
-> Role-play evidence: Sana (simulated) + Faraz (simulated), 2026-12-31 08:15-08:45 AM PKT. See `field/ROLE-PLAY-CONVERSATIONS.md`.
+> Role-played simulation (case-pack based, not real Indus Wholesale customers). Two real participants played the roles using the provided role cards; Claude did not play a stakeholder.
+> Role-play evidence: **Sana role = Annie**, **Faraz role = Shan**, 2026-12-31 (evening, PKT). Statements reflect the case-pack role cards as spoken by the participants. See `field/ROLE-PLAY-CONVERSATIONS.md` and `field/ROLE-PLAY-CARDS.md`.
 
 ## Who
-- Sana — Accounts Payable Lead (role-played)
-- Faraz — Finance Director / budget owner (role-played)
+- Sana — Accounts Payable Lead (role-played by **Annie**)
+- Faraz — Finance Director / budget owner (role-played by **Shan**)
 
 ## Work in their words
 - Sana: ~3,000 supplier invoices/month. ~70% clean PO/GR match (3-4 min). ~900 exceptions/month (price diff, short delivery, missing GR, duplicates, changed bank details) 15-25 min; ~1/3 need warehouse/buyer and can take days. Pain: chasing GRs by WhatsApp; month-end 400-exception pile. Fears changed bank detail; calls supplier on known number every time.

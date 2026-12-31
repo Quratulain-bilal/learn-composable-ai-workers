@@ -32,11 +32,11 @@ npx tsx scripts/outcome-report.ts
 - Executive readout recording (10 min): https://drive.google.com/file/d/16BT-44T9aYYcZJlEkUS19MsYs3zHHNnC/view?usp=sharing
 
 ## Role-play evidence
-- Role-played simulation (case-pack based, not real customer interviews). Claude did not play a stakeholder.
-- Sana role: Sana (simulated), Faraz role: Faraz (simulated). Date/time: 2026-12-31, 08:15-08:45 AM PKT.
-- Key quotes: Sana "Bank details galti se change ho jaye — yeh sabse bada dar hai"; Faraz "Pricing per invoice ya per exception — per seat nahi".
+- Role-played by real people on case-pack basis (not real Indus Wholesale customers). Participants used the provided role cards (`field/ROLE-PLAY-CARDS.md`); Claude did not play a stakeholder (interviewer/template only).
+- **Sana role: Annie. Faraz role: Shan.** Date/time: 2026-12-31 (evening, PKT).
+- Statements: participants spoke from the case-pack cards — key lines: Sana "Bank details galti se change ho jaye — yeh sabse bada dar hai"; Faraz "Pricing per invoice ya per exception — per seat nahi".
 - Contradictions kept (not averaged): time allocation; autonomy vs human-only bank-detail/payment release.
-- Evidence file: `field/ROLE-PLAY-CONVERSATIONS.md`.
+- Evidence files: `field/ROLE-PLAY-CONVERSATIONS.md` (transcript notes), `field/ROLE-PLAY-CARDS.md` (cards used).
 
 ## Reflection
 
