@@ -41,7 +41,7 @@ npm run evals
 - Field loop: `evals/FIELD-LOOP.md`.
 - Deploy: `bricks-step-14-worker` https://bricks-step-14-worker.annashah.workers.dev (deployed on annashah account; DNS propagation may take a few minutes for /healthz).
 
-- Milestone 2 defence video: https://drive.google.com/file/d/1VR9ICHarq_3phahlIjvSyPxGg3TmPxud/view?usp=sharing
+- Milestone 2 defence video: https://drive.google.com/file/d/1bMxCgPpgPmIDN9Q0OP7byAAgTnYj31Tp/view?usp=sharing
 
 ## Reflection
 
