@@ -23,6 +23,7 @@ npm run evals
 | Autonomy model (design call) | A) Per-company/per-worker/per-duty/per-action rung ledger; authorize uses min(ledger rung, manifest/contract ceiling); unreadable/missing => observe. Promotion only by named roster person with evidence; demotion immediate by rule. B) Global per-worker trust score. | **Me** | Option A — auditable, least-privilege, fail-closed, and matches README. B leaks across companies/action types. | If company explicitly defines a different governed policy. |
 
 **Design-call details (A):**
+- *Git disclosure (honest):* The Step 18 design call was decided before implementation, but committed together with the autonomy ledger code (`b7a2171`) rather than in a separate prior commit; history was not rewritten.
 - Rungs (lowest->highest): observe, recommend, draft, execute_with_approval, execute.
 - Ledger key: companyId + workerId + dutyId + actionType.
 - `authorize` reads ledger: effective = min(ledger, ceiling). Missing/unreadable/unknown => observe.

@@ -24,7 +24,8 @@ npm run evals
 | Second pair of hands | Zeeshan Shah assembled Shifa Physio from bricks & docs (`ASSEMBLY.md`) | **Me** | README requires a second person to prove the bricks and docs stand on their own; Zeeshan completed assembly and logged B1–B6 findings. | Re-test with another builder after B6 is generalized. |
 | Where people see the work | MCP/App surface consistent with existing dashboard/inbox | **Me** | Reuses the existing inbox & approval page behind `authorize` so clinic approvals follow the exact same revision-bound path. | Change if clinic workflow needs a dedicated panel UI. |
 
-**Design-call details (A):** Industry = physiotherapy clinic billing (Shifa Physio). Standing duties: submit/track claims by 3rd, match remittances, flag short payments. Outside events: panel remittance/claim responses. Record: claims/remittances/payments ledger. Human decision: approve/send claim, write-off short payment (worker drafts only, never sends, never writes off). Data classes: clinical notes never go to outside provider.
+**Design-call details (A):**
+- *Git disclosure (honest):* The Step 15 design call was decided before implementation, but committed together with the initial factory scaffold (`b130967`) rather than in a separate prior commit; history was not rewritten. Industry = physiotherapy clinic billing (Shifa Physio). Standing duties: submit/track claims by 3rd, match remittances, flag short payments. Outside events: panel remittance/claim responses. Record: claims/remittances/payments ledger. Human decision: approve/send claim, write-off short payment (worker drafts only, never sends, never writes off). Data classes: clinical notes never go to outside provider.
 
 ## Challenge (my answer)
 

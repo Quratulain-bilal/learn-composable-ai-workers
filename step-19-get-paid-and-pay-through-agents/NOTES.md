@@ -25,6 +25,7 @@ npm run evals
 | Mandates / caps | A) Closed mandate for supplier payment above routine threshold or changed facts; open mandate only for named payees with per-payment/per-day/per-payee caps, expiry, and balance-floor check. B) open mandate for everything. | **Me** | Option A — prevents draining by many small payments and stale-approval payment. | Tighten to closed-only if incidents occur. |
 
 **Design-call details (A):**
+- *Git disclosure (honest):* The Step 19 design call was decided before implementation, but committed together with the commerce code (`5e26519`) rather than in a separate prior commit; history was not rewritten.
 - Pay switch per company (`off` default). Unset/unreadable => off. Checked by authorize before any money moves.
 - Amounts/payees/ids from records only. Model/buyer/partner cannot set amount/payee/bank account.
 - Mandate bound to exact payment hash + record revision + payee from vendor master. Any new revision (bank event/bill change/payee change) voids mandate.

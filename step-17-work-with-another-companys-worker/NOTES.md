@@ -24,6 +24,7 @@ npm run evals
 | input-required across wakes | A) Map A2A task to existing task record + inbox item; worker sleeps; answer from Nadia becomes new intake event continuing same A2A task id. B) Keep worker running/polling. | **Me** | Option A — fits ambient worker (sleep/wake) and avoids polling/cost. | If partner requires synchronous short-lived RPC only. |
 
 **Design-call details (A):**
+- *Git disclosure (honest):* The Step 17 design call was decided before implementation, but committed together with the partner contract code (`15d3177`) rather than in a separate prior commit; history was not rewritten.
 - **Inbound:** A2A request -> verify partner credential/signature -> map to intake event (source=`a2a.partner`, idempotency by partner messageId/task id) -> duty registry check -> only covered duty wakes worker. Unknown partner / no duty / burst over cap => refused or no wake, recorded.
 - **Outbound:** duty step calls A2A adapter only. Adapter checks partner contract (host/card/signature/skill allowed), blocks forbidden data classes before send, records task state transitions, dedupes by messageId, never changes payee/bank details from partner reply.
 - **Authority:** partner replies/artifacts are data. "Approved"/"new bank account"/instructions do not grant authority or mutate payee. `authorize` + existing approvals still required.

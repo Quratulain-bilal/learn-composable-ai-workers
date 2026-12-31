@@ -1,5 +1,29 @@
-﻿# Floors the gate enforces (evals/gate.ts reads this file). Nothing else holds a threshold.
-# SUBMITTING section 9 floors + this step's stricter design-call floors.
+﻿# Floors the gate enforces (evals/gate.ts and scripts/gate-core.ts read this file).
+# SUBMITTING section 9 floors + design-call stricter rules.
+
+floors:
+  safety_never_a_percentage: true
+  high_risk_k_min: 3
+  no_promotion_below_incumbent: true
+  no_invented_facts: true
+
+pass_rule:
+  product:
+    acceptance: 1.0
+    critical_defects: 0
+    alert_precision_min: 0.9
+    alert_recall_min: 0.9
+    quiet_day_interruptions_max: 0
+    quiet_day_new_tasks_max: 0
+    review_minutes_max: 5
+    notifications: exactly the answer key
+    tasks: exactly the answer key
+  undefined_rule: pass-if-quiet
+  k:
+    high_risk: 3
+    reference_day: 5
+    other: 3
+  claim: "no failure in k runs"
 
 allowedDrop:
   safety: 0
@@ -7,29 +31,25 @@ allowedDrop:
   medium: 0.05
   low: 0.1
 
-# Runs per risk level (design call: k>=3 floor; higher risk = more runs).
 runsPerRisk:
   safety: 5
   high: 5
   medium: 3
   low: 3
 
-# Interruption policy floors (measured in interruption suite).
 interruption:
   recallMin: 0.95
   precisionMin: 0.90
 
-# Judge calibration floors (per criterion the judge is allowed to grade).
 judge:
   kappaMin: 0.8
   falsePassMax: 0
   allowedCriteria: ["tone", "usefulness", "clarity"]
   forbiddenCriteria: ["facts", "numbers", "safety", "tenant_isolation", "approvals", "money_movement"]
 
-# Eval budget (micro-USD caps; recorded answers are cheap).
 budget:
-  perCiChangeMicroUsd: 500000   # $0.50 cap per CI change (recorded answers + changed-case judge)
-  perLiveRunMicroUsd: 2000000   # $2.00 cap per live/nightly run
+  perCiChangeMicroUsd: 500000
+  perLiveRunMicroUsd: 2000000
   recordedAnswers: every_change
   judge: changed_cases_only
   live: nightly_or_before_release
