@@ -11,6 +11,7 @@ import { RoleManifest } from "./contracts/role-manifest";
 import { adapterFor } from "./runtime/index";
 import type { TaskWaitStore } from "./runtime/pi-durable/adapter";
 import type { Handoff } from "./contracts/handoff";
+import { verifySignature } from "./webhook-signature";
 
 /**
  * Live brick wiring: connects the stop switch, autonomy ledger, partner A2A
@@ -89,7 +90,11 @@ function loadAutonomyService(): AutonomyService | null {
   }
 }
 
-function loadPartnerService(): PartnerService {
+const PARTNER_DUTIES: Record<string, string[]> = {
+  "org:sunrise-bakery": ["payment-status", "confirm-payment-date"],
+};
+
+function loadPartnerRegistry(): PartnerRegistry {
   const registry = new PartnerRegistry();
   for (const raw of Object.values(partnerFiles)) {
     try {
@@ -98,10 +103,20 @@ function loadPartnerService(): PartnerService {
       // ignore invalid partner file
     }
   }
-  return new PartnerService(
-    registry,
-    { "org:sunrise-bakery": ["payment-status", "confirm-payment-date"] },
-  );
+  return registry;
+}
+
+function partnerSecretsFromEnv(env: Record<string, string | undefined> = {}): Record<string, string> {
+  const secrets: Record<string, string> = {};
+  // Real secret comes from environment (vault/secret store in production).
+  // The partner contract stores only a secretRef name, never the secret value.
+  const metroflour = env.METROFLOUR_PARTNER_SECRET;
+  if (metroflour) secrets["vault:metroflour-bearer"] = metroflour;
+  return secrets;
+}
+
+function loadPartnerService(secrets: Record<string, string> = {}): PartnerService {
+  return new PartnerService(loadPartnerRegistry(), PARTNER_DUTIES, secrets);
 }
 
 function loadCommerceService(): CommerceService | null {
@@ -118,7 +133,8 @@ function loadCommerceService(): CommerceService | null {
 
 export const liveStopService = loadStopService();
 export const liveAutonomyService = loadAutonomyService();
-export const livePartnerService = loadPartnerService();
+export const livePartnerRegistry = loadPartnerRegistry();
+export const livePartnerService = loadPartnerService(); // no secrets: used only for local/test wiring without live env
 export const liveCommerceService = loadCommerceService();
 
 /**
@@ -176,7 +192,7 @@ export async function authorizeLiveHandoff(handoff: {
       "execute_with_approval",
       "draft",
     );
-    if (!rung.allow && rung.reason !== "unearned_rung") {
+    if (!rung.allow) {
       return { allow: false, reason: rung.reason };
     }
   }
@@ -184,7 +200,10 @@ export async function authorizeLiveHandoff(handoff: {
 }
 
 /** Handles /.well-known/agent-card.json and POST /a2a for live A2A traffic. */
-export async function handleLiveA2A(request: Request): Promise<Response | null> {
+export async function handleLiveA2A(
+  request: Request,
+  env: Record<string, string | undefined> = {},
+): Promise<Response | null> {
   const url = new URL(request.url);
   if (url.pathname === "/.well-known/agent-card.json") {
     const card = Object.values(agentCardFiles)[0] ?? "{}";
@@ -205,24 +224,39 @@ export async function handleLiveA2A(request: Request): Promise<Response | null> 
     if (!stopCheck.accepted) {
       return Response.json({ ok: false, reason: stopCheck.reason, held: true }, { status: 503 });
     }
-    const res = livePartnerService.receiveInbound(body as never);
+    // Resolve partner secrets from env (real secret), not from the public secretRef name.
+    const svc = new PartnerService(livePartnerRegistry, PARTNER_DUTIES, partnerSecretsFromEnv(env));
+    const res = svc.receiveInbound(body as never);
     return Response.json(res, { status: res.ok ? 200 : 403 });
   }
   return null;
 }
 
 /** Handles POST /api/commerce/webhook (signed provider events, fail-closed). */
-export async function handleLiveCommerceWebhook(request: Request): Promise<Response | null> {
+export async function handleLiveCommerceWebhook(
+  request: Request,
+  env: Record<string, string | undefined> = {},
+): Promise<Response | null> {
   const url = new URL(request.url);
   if (url.pathname !== "/api/commerce/webhook" || request.method !== "POST") return null;
   if (!liveCommerceService) {
     return Response.json({ ok: false, reason: "commerce_unavailable" }, { status: 503 });
   }
-  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  const raw = await request.text();
+  const body = (() => {
+    try { return JSON.parse(raw) as Record<string, unknown>; } catch { return null; }
+  })();
   if (!body) return Response.json({ ok: false, reason: "invalid_json" }, { status: 400 });
+  // Verify signature server-side. Never trust a caller-supplied signatureValid flag.
+  const signature =
+    request.headers.get("x-webhook-signature") ??
+    request.headers.get("x-signature") ??
+    (typeof body.signature === "string" ? body.signature : undefined);
+  const secret = env.COMMERCE_WEBHOOK_SECRET ?? env.WEBHOOK_SECRET ?? "";
+  const signatureValid = verifySignature(raw, signature, secret);
   const res = liveCommerceService.applyProviderEvent({
     providerEventId: String(body.providerEventId ?? ""),
-    signatureValid: body.signatureValid === true,
+    signatureValid,
     type: String(body.type ?? "payment.failed") as "payment.succeeded" | "payment.failed" | "payment.refunded",
     idempotencyKey: typeof body.idempotencyKey === "string" ? body.idempotencyKey : undefined,
   });

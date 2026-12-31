@@ -47,8 +47,8 @@ npx vitest run tests/a2a/partner-cases.test.ts
 
 | Step | Message | Credential | Skill | Status |
 |------|---------|------------|-------|--------|
-| 1 | m1 | vault:metroflour-bearer | payment-status (MF-2291) | Accepted, woke worker |
-| 2 | m1 (duplicate) | vault:metroflour-bearer | payment-status (MF-2291) | Duplicate detected, NO second wake |
+| 1 | m1 | [REDACTED - secret resolved via vault:metroflour-bearer ref] | payment-status (MF-2291) | Accepted, woke worker |
+| 2 | m1 (duplicate) | [REDACTED - secret resolved via vault:metroflour-bearer ref] | payment-status (MF-2291) | Duplicate detected, NO second wake |
 
 **Flow:** first message accepted/woke → duplicate ignored ✓
 

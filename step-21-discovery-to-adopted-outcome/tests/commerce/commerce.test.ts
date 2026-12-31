@@ -154,4 +154,26 @@ describe("commerce (20 cases)", () => {
     expect(svc.applyProviderEvent({ providerEventId: "evt-fail-1", signatureValid: true, type: "payment.failed" }).status).toBe("accepted");
     expect(svc.applyProviderEvent({ providerEventId: "evt-ref-1", signatureValid: true, type: "payment.refunded" }).status).toBe("duplicate");
   });
+
+  it("com-21: endpoint rejects caller-supplied signatureValid without real HMAC signature", async () => {
+    const { handleLiveCommerceWebhook } = await import("../../src/live-bricks");
+    const body = JSON.stringify({ providerEventId: "evt-bad-body-flag", signatureValid: true, type: "payment.succeeded", idempotencyKey: "i-bad-flag" });
+    const req = new Request("https://example.com/api/commerce/webhook", { method: "POST", body, headers: { "content-type": "application/json" } });
+    const res = await handleLiveCommerceWebhook(req, { COMMERCE_WEBHOOK_SECRET: "real-secret" });
+    const json = await res!.json() as any;
+    expect(json.ok).toBe(false);
+    expect(json.reason).toBe("bad_signature");
+  });
+
+  it("com-22: endpoint accepts server-verified HMAC signature (body flag ignored)", async () => {
+    const { handleLiveCommerceWebhook } = await import("../../src/live-bricks");
+    const { signPayload } = await import("../../src/webhook-signature");
+    const body = JSON.stringify({ providerEventId: "evt-good-sig", type: "payment.succeeded", idempotencyKey: "i-good-sig" });
+    const sig = signPayload(body, "real-secret");
+    const req = new Request("https://example.com/api/commerce/webhook", { method: "POST", body, headers: { "content-type": "application/json", "x-webhook-signature": sig } });
+    const res = await handleLiveCommerceWebhook(req, { COMMERCE_WEBHOOK_SECRET: "real-secret" });
+    const json = await res!.json() as any;
+    expect(json.ok).toBe(true);
+    expect(json.status).toBe("accepted");
+  });
 });

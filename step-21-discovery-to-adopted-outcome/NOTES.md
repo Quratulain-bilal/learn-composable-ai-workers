@@ -31,6 +31,12 @@ npx tsx scripts/outcome-report.ts
 - Simulation evidence: role-played discovery/readout based on case pack; no real customer data.
 - Executive readout recording (10 min): https://drive.google.com/file/d/16BT-44T9aYYcZJlEkUS19MsYs3zHHNnC/view?usp=sharing
 
+## Actual sequence (honest)
+- Technical contract/results/report artifacts were drafted in the workspace as a case-pack simulation package.
+- Real-people role-play (Annie as Sana, Shan as Faraz) was conducted later on 2026-12-31 evening PKT using `field/ROLE-PLAY-CARDS.md`; Claude did not play a stakeholder.
+- Role-play evidence was then recorded into DISCOVERY/NOTES/ROLE-PLAY-CONVERSATIONS. The readout video link was added after recording.
+- Zeeshan Shah tested step 20 handover (did not build the worker). Step 21 agent-assisted build was user-directed in this workspace.
+
 ## Role-play evidence
 - Role-played by real people on case-pack basis (not real Indus Wholesale customers). Participants used the provided role cards (`field/ROLE-PLAY-CARDS.md`); Claude did not play a stakeholder (interviewer/template only).
 - **Sana role: Annie. Faraz role: Shan.** Date/time: 2026-12-31 (evening, PKT).

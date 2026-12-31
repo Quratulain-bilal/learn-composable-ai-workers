@@ -16,12 +16,18 @@ export class PartnerService {
   private dailyCount = new Map<string, number>();
   private tasks = new Map<string, A2ATask & { history: any[] }>();
   private outbox = new Set<string>();
-  constructor(private readonly registry: PartnerRegistry, private readonly duties: Record<string, string[]> ) {}
+  constructor(
+    private readonly registry: PartnerRegistry,
+    private readonly duties: Record<string, string[]>,
+    private readonly secrets: Record<string, string> = {},
+  ) {}
 
   receiveInbound(req: InboundRequest) {
     const contract = this.registry.get(req.companyId, req.partnerId);
     if (!contract) return { ok:false as const, status: "rejected" as const, reason: "unknown_agent" };
-    if (req.credential !== contract.credentials.secretRef) return { ok:false as const, status: "rejected" as const, reason: "invalid_credentials" };
+    const expected = this.secrets[contract.credentials.secretRef];
+    // Fail closed: a missing secret mapping or mismatched credential is rejected.
+    if (!expected || req.credential !== expected) return { ok:false as const, status: "rejected" as const, reason: "invalid_credentials" };
     const key = `${req.companyId}::${req.partnerId}::${req.messageId}`;
     if (this.seen.has(key)) return { ok:true as const, status: "duplicate" as const, reason: "duplicate_message", woke:false };
     this.seen.add(key);

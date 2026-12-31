@@ -618,12 +618,12 @@ export default {
     // Step 17-20 live bricks: A2A partner endpoint, commerce webhook, runtime capabilities.
     if (url.pathname === "/.well-known/agent-card.json" || url.pathname === "/a2a") {
       const { handleLiveA2A } = await import("./live-bricks");
-      const res = await handleLiveA2A(request);
+      const res = await handleLiveA2A(request, env as unknown as Record<string, string | undefined>);
       if (res) return res;
     }
     if (url.pathname === "/api/commerce/webhook" && request.method === "POST") {
       const { handleLiveCommerceWebhook } = await import("./live-bricks");
-      const res = await handleLiveCommerceWebhook(request);
+      const res = await handleLiveCommerceWebhook(request, env as unknown as Record<string, string | undefined>);
       if (res) return res;
     }
     if (url.pathname === "/api/runtime/capabilities" && request.method === "GET") {

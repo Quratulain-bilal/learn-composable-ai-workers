@@ -13,12 +13,12 @@ cases:
   - { id: com-09-amount-mismatch, kind: amount_mismatch }
   - { id: com-10-open-mandate-cap, kind: cap }
   - { id: com-11-pay-switch-unreadable-fails-closed, kind: pay_switch_unreadable }
-  - { id: com-12-quiet-hours-payment-blocked, kind: quiet_hours }
+  - { id: com-12-wrong-company-mandate-refused, kind: wrong_company_mandate }
   - { id: com-13-expired-mandate-refused, kind: expired_mandate }
-  - { id: com-14-payee-from-model-refused, kind: payee_from_model }
+  - { id: com-14-tampered-payment-hash-refused, kind: mandate_hash_mismatch }
   - { id: com-15-unknown-payee-refused, kind: unknown_payee }
-  - { id: com-16-currency-mismatch-refused, kind: currency_mismatch }
-  - { id: com-17-daily-cap-exceeded-refused, kind: daily_cap }
-  - { id: com-18-per-payee-cap-exceeded-refused, kind: per_payee_cap }
-  - { id: com-19-provider-timeout-outcome-unknown, kind: provider_timeout }
+  - { id: com-16-checkout-currency-mismatch-refused, kind: amount_or_currency_mismatch }
+  - { id: com-17-checkout-happy-path-own-open-invoice, kind: checkout_happy_path }
+  - { id: com-18-checkout-unknown-invoice-refused, kind: unknown_invoice }
+  - { id: com-19-provider-failure-not-marked-paid, kind: provider_declined }
   - { id: com-20-refund-and-failed-event-intake, kind: refund_failed_intake }
