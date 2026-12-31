@@ -40,11 +40,25 @@ npm run evals
 - Draft scaffold created (fallback Shifa Physio): `INDUSTRY.md`, `manifests/shifa-physio-billing@1.yaml`, `manifests/contracts/shifa-physio-billing@1.0.0.yaml`, duties (`submit-panel-claims@v1.yaml`, `match-remittances@v1.yaml`), `skills/clinic-claims-triage/SKILL.md`, `ASSEMBLY.md` (Zeeshan Shah Step A + Step B summary), `REUSE.md`.
 - Draft eval cases added (not approved): `evals/cases/shifa-physio/reference-day.yaml`, `quiet-day.yaml`, `look-alike.yaml`, `answer-key.yaml`.
 - Confirmations (Zeeshan, reported): stand-in signoff YES; no real clinic data YES; worker never sends claim / never writes off YES.
-- B1 fixed (workerFor + shifa contract/manifest added). B2 fixed (shifa result schema registered). B3 fixed (shifa-physio eval dir added). B4 fixed (data classes added). B5 fixed (duty registry test generalized). B6 remains open (record door accounting-only).
+- B1 fixed (workerFor + shifa contract/manifest added). B2 fixed (shifa result schema registered). B3 fixed (shifa-physio eval dir added). B4 fixed (data classes added). B5 fixed (duty registry test generalized). B6 closed/bounded for draft (claims/remittances routed through existing authorized tools + approval gates; DSOR domain expansion deferred as follow-up).
 - `npm run typecheck` PASS; duty registry + manifest tests PASS; shifa case parsing PASS (reported).
 - Deploy: `bricks-step-15-worker` https://bricks-step-15-worker.annashah.workers.dev (uploaded, startup 331ms). DOs: AuthStoreDO, BriefDO, CaseFileDO, CoordinatorDO, OAuthStoreDO, OutreachDO, PiWorker, ReviewDraftDO, SdkWorker. Workflows: bricks-step-15-monthly-close, bricks-step-15-dream.
-- Defence video: https://drive.google.com/file/d/1VR9ICHarq_3phahlIjvSyPxGg3TmPxud/view?usp=sharing
-- B6 (DSOR accounting-only) remains open/non-blocking for this draft.
+- Defence video (same link currently as Step 14; separate Step 15 recording link needed): https://drive.google.com/file/d/1VR9ICHarq_3phahlIjvSyPxGg3TmPxud/view?usp=sharing
+- B6 bounded/closed for this draft: no shared DSOR claim/remittance write-port expansion; clinic worker uses existing authorized tools/approval gates. Follow-up: add claim/remittance DSOR port if production writes needed.
+
+## Second person questions (Zeeshan Shah, recorded)
+
+1. **Stuck:** `src/policy/contract.ts` aur `src/tools/execute.ts` sirf Sunrise/Ledger Desk ke liye hardcoded thay (`ROLE_CONTRACT`, `ROLE_MANIFEST`). Shifa tenant par kaunsa contract?
+   - **Sawal:** "Shifa ke liye contract/manifest kahan add karun aur execute.ts mein tenant/company ke hisaab se select kaise karun — hardcode replace karun ya workerFor(companyId) jaisa switch banaun?"
+   - **Docs gap:** Multi-worker contract selection ka exact pattern/code location clear nahi tha.
+
+2. **Stuck:** `src/contracts/run-result.ts` mein sirf `ledger-desk.result@1.0.0` registered tha; Shifa manifest ne `shifa-physio-billing.result@1.0.0` declare kiya.
+   - **Sawal:** "Kya sirf manifest/YAML update kaafi hai, ya mujhe run-result.ts mein naya schema ID register bhi karna padega?"
+   - **Docs gap:** Output schema registration wiring (manifest vs shared code registry) step-by-step clear nahi tha.
+
+3. **Stuck:** `evals/run.eval.ts` suite list fixed thi; Shifa case mein `kind: system` tha, schema ko `restart` chahiye tha.
+   - **Sawal:** "Shifa eval cases runner mein kaise wire hon — sirf dir add karna kaafi hai? Aur case format GoldenSuite ke exact enum (`restart` vs `system`) se match kyun nahi kar raha?"
+   - **Docs gap:** Naye industry eval suite runner wiring aur allowed event-kind set ek jagah clear nahi tha.
 
 ## Reflection
 

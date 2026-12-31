@@ -36,7 +36,7 @@ Check results:
 | B3 | The eval runner has a fixed suite list | `evals/run.eval.ts:49-52` | **FIXED** — Added `{ name: "shifa-physio", file: /\.yaml$/ }` to `dirs` array. |
 | B4 | No data class for clinical notes | `src/contracts/role-contract.ts:17` | Contract declares `dataClassesForbidden` — shared code already supports clinical-notes in enum. |
 | B5 | A duty test expects only the two Sunrise files in duties/ | `test/duties/registry.test.ts`, about lines 25-30 | **PASSING** — test passes with 4 duties (2 Sunrise + 2 Shifa). |
-| B6 | The record door covers accounting, not claims or remittances | `src/dsor/port.ts:96` | Draft duties declare scope; claims/remittances handled through existing tools (draft.create, claims.list, remittances.list). |
+| B6 | The record door covers accounting, not claims or remittances | `src/dsor/port.ts:96` | **CLOSED (bounded for this draft)** - clinic duties declare scope; claims/remittances are handled through existing authorized tools (`draft.create`, claims list/remittance list read paths) and approval gates. Shared DSOR was not expanded in this step; any new claim/remittance DSOR write port remains a follow-up brick. |
 
 ## 4. Where I was confused, and what I asked
 
@@ -56,6 +56,20 @@ All answers: pending.
 - Evals wired into runner? Draft cases exist in `evals/cases/shifa-physio/` but B3 (fixed suite list) not touched. Next step?
 - Memory set `shifa-physio-billing-memories@1` not created. Placeholder in manifest. When to create?
 - Deploy needed? README says deploy only when learner asks. Confirm?
+
+### Zeeshan Shah — real questions during assembly (recorded)
+
+1. **Kahan stuck hua:** `src/policy/contract.ts` aur `src/tools/execute.ts` sirf Sunrise/Ledger Desk ke liye hardcoded thay (`ROLE_CONTRACT`, `ROLE_MANIFEST`). Shifa ka tenant aa jaye to kaunsa contract use ho?
+   - **Sawal:** "Shifa ke liye contract/manifest kahan add karun aur execute.ts mein tenant/company ke hisaab se select kaise karun — hardcode replace karun ya workerFor(companyId) jaisa switch banaun?"
+   - **Docs mein clear nahi tha:** Multi-worker (do industries) ke liye contract selection ka exact pattern/code location clear nahi tha; sirf "contract outside runtime" rule likhi thi.
+
+2. **Kahan stuck hua:** `src/contracts/run-result.ts` mein sirf `ledger-desk.result@1.0.0` registered tha. Shifa manifest ne `shifa-physio-billing.result@1.0.0` declare kiya tha.
+   - **Sawal:** "Kya sirf manifest/YAML update kaafi hai, ya mujhe run-result.ts mein naya schema ID register bhi karna padega?"
+   - **Docs mein clear nahi tha:** Output schema registration ka wiring path (manifest vs shared code registry) step-by-step clear nahi tha.
+
+3. **Kahan stuck hua:** `evals/run.eval.ts` mein suite list fixed thi, aur Shifa case file (`reference-day.yaml`) mein `kind: system` tha jo GoldenSuite schema accept nahi kar raha tha (`restart` expected).
+   - **Sawal:** "Shifa eval cases runner mein kaise wire hon — sirf dir add karna kaafi hai? Aur case format GoldenSuite ke exact enum (`restart` vs `system`) se match kyun nahi kar raha?"
+   - **Docs mein clear nahi tha:** Naye industry eval suite ko runner se jodne ka minimal change, aur golden case event kinds ka exact allowed set ek jagah clearly nahi likha tha.
 
 ## 5. What was missing or unclear in the docs
 - The step folder lacks AGENTS.md, the case pack and worker-bricks.md.
