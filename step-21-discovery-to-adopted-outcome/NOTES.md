@@ -18,6 +18,8 @@ npx tsx scripts/outcome-report.ts
 
 ## Decisions
 
+Design-call commit: this decision was recorded as the design call for Step 21 (primary measure + guardrails) before pilot measurement/reporting was treated as final. See `field/OUTCOME-CONTRACT.yaml` (contract) and this section (choice + reason).
+
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
 | Primary measure (design call) | A) Exception handling avg minutes (target 12 from 20) + guardrails (0 wrong payments, no bank-detail/payment release by worker, <=6 alerts/clerk/day). B) clean invoices touched. C) month-end days only. | **Me** | Option A — exceptions are the real pain (Sana evidence); clean-invoice count is gameable; month-end is lagging. Guardrails protect fraud/money. | If IT gives ERP write access and baseline shows different bottleneck. |
