@@ -26,6 +26,14 @@ Design-call commit: this decision was recorded as the design call for Step 21 (p
 
 ## Evidence
 
+### Fresh verification (2026-12-31, local)
+- Security fixes deployed: server-side commerce webhook HMAC verification (no caller-supplied signatureValid trust) + A2A real secret resolved from env (no public secretRef literal).
+- `npm run typecheck` / targeted tests were run in step 20/21 during fix; step 21 commerce+partner suites passed after patch.
+- Deploy: `bricks-step-21-worker` https://bricks-step-21-worker.annashah.workers.dev (`/healthz` ok). Cron schedules limit 10072 (worker deployed).
+- Secrets set on worker (names only): `WEBHOOK_SECRET`, `COMMERCE_WEBHOOK_SECRET`, `METROFLOUR_PARTNER_SECRET`.
+- Tag updated: `step-21-done`.
+
+
 - `npm run typecheck` — PASS.
 - `npx vitest run tests/field/field.test.ts` — PASS (7/7).
 - `npx tsx scripts/outcome-report.ts` — wrote `field/RESULTS.md` (REVISE; measures separate).
