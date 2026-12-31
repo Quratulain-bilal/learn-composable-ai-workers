@@ -1327,8 +1327,26 @@ export default {
   // The queue intake (step 6): dedupe and the lease run before anything
   // else. A throw leaves the batch unacked, and the retry after the lease
   // expires finishes the work once instead of doing it twice.
-  async queue(batch: MessageBatch<QueueMessage>): Promise<void> {
+  async queue(batch: MessageBatch<QueueMessage | any>): Promise<void> {
     for (const message of batch.messages) {
+      const body: any = message.body;
+      // Step 16: handoff queue messages are routed to handoff consumer.
+      if (body && body.version === "handoff.v1" && body.handoffId && body.toWorker) {
+        const { handleHandoffQueueBatch } = await import("./handoffs/queue-consumer");
+        const { MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
+        // Demo/in-memory wiring; real deployment wires Durable Object/Neon stores.
+        const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
+        const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
+        await handleHandoffQueueBatch({ messages: [message as any] }, {
+          store, tasks,
+          authorize: async () => ({ allow: true }),
+          expectedOrgId: (orgId) => orgId,
+          currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
+          execute: async () => ({ ok: true, result: { checklist_updated: true } }),
+          deadLetterAfter: 3,
+        });
+        continue;
+      }
       await processQueueMessage(
         {
           lease: sourceLease,
@@ -1337,7 +1355,7 @@ export default {
           notify: ({ orgId, sourceEventId }) => console.log("notify", orgId, sourceEventId),
           report: ({ orgId, message: text, day }) => console.warn("report", day, orgId, text),
         },
-        message.body,
+        message.body as QueueMessage,
         new Date().toISOString(),
       );
     }
