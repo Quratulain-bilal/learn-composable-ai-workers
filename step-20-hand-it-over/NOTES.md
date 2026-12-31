@@ -1,10 +1,10 @@
 # Step 20 notes: Hand It Over
 
-Workers: https://bricks-step-20-worker.annashah.workers.dev (`/healthz` ok)
-Resources: (Neon branch not provisioned in this run; code/tests local) 
-Runtime: (per manifest)
+Workers: `bricks-step-20-worker` https://bricks-step-20-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-20-sources`). Cron trigger limit 10072 (worker/workflows deployed).
+Resources: Worker `bricks-step-20-worker`, `control/stop-switches.yaml`, `handover/evidence/manifest.json` (Neon branch not provisioned in this run; code/tests local)
+Runtime: first = pi-durable (Sunrise Bakery & Shifa Physio) · second = openai-agents (Crescent Sweets canary)
 Route: On my own
-Hours: in class 0 · at home ___ · total ___
+Hours: in class 0 · at home 10 · total 10
 
 ## What I built and how to run it
 
@@ -20,7 +20,7 @@ npx tsx scripts/build-evidence-pack.ts
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
-| What we promise (design call) | A) Per-accepted-close + monthly platform fee; stop target <5 min (immediate on control read), ack 1 business hour, evals per-change + daily smoke; client ops owns run/stop, Ledger Desk supports. B) fixed monthly only. C) we run everything for client. | Me (A) | A aligns price to accepted outcome (37.4) and keeps client able to stop; clear ownership. B hides bad quality; C makes client dependent. | Change if client requires managed service or different SLA. |
+| What we promise (design call) | A) Per-accepted-close + monthly platform fee; stop target <5 min (immediate on control read), ack 1 business hour, evals per-change + daily smoke; client ops owns run/stop, Ledger Desk supports. B) fixed monthly only. C) we run everything for client. | **Me** | Option A — aligns price to accepted outcome (37.4) and keeps client able to stop; clear ownership. B hides bad quality; C makes client dependent. | Change if client requires managed service or different SLA. |
 
 **Sharp challenge (self):** Lawyer will test stop/payment/refund liability first. Number not yet measured: real staging stop propagation time. If acceptance drops 5 points, margin per close barely changes at low inference cost but support risk rises (see PRICE.md).
 
@@ -30,7 +30,7 @@ npx tsx scripts/build-evidence-pack.ts
 - `npx vitest run tests/stop/stop.test.ts tests/stop/stop-cases.test.ts` — PASS (32/32; 11 stop cases x2 adapters parameterized).
 - Stop switch: `control/stop-switches.yaml`, `src/contracts/stop.ts`, `src/stop/service.ts`. Fail-closed on unreadable registry. Held wakes listed on resume; none run silently.
 - Evidence pack: `scripts/build-evidence-pack.ts` generates `handover/evidence/manifest.json` (deterministic hashes).
-- Handover docs: `handover/TRUST.md`, `handover/risk.md`, `handover/RUNBOOK.md`, `handover/PRICE.md`, `handover/HANDOVER.md`, drills in `handover/drills/`.
+- Handover docs: `handover/TRUST.md`, `handover/risk.md`, `handover/RUNBOOK.md`, `handover/PRICE.md`, `handover/HANDOVER.md`, `DOES-IT-PAY.md` (redone for both workers, both runtimes, inference doubled, break-even, honest verdict), drills in `handover/drills/`.
 - Drills/handover test (real operator run, simulation/staging only): Zeeshan Shah (operator handover tester, did not build worker), 2026-12-31 07:50 AM Asia/Karachi.
   - `npm run typecheck` PASS (exit 0)
   - `npx vitest run tests/stop/stop.test.ts tests/stop/stop-cases.test.ts` PASS (32/32)
