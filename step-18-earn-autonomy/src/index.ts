@@ -615,6 +615,13 @@ export default {
     }
 
 
+    // Step 18 live bricks: A2A partner endpoint (secure) + autonomy service loaded.
+    if (url.pathname === "/.well-known/agent-card.json" || url.pathname === "/a2a") {
+      const { handleLiveA2A } = await import("./live-bricks");
+      const res = await handleLiveA2A(request, env as unknown as Record<string, string | undefined>);
+      if (res) return res;
+    }
+
     // --- OAuth for the MCP connector (the directories' requirement) ---
     if (url.pathname === "/.well-known/oauth-protected-resource") {
       return protectedResourceMetadata(request);

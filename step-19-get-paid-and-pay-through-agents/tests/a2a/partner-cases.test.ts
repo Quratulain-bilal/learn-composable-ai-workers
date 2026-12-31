@@ -7,9 +7,10 @@ const suite = parse(Object.values(files)[0] ?? "") as any;
 const partnerFiles = import.meta.glob("../../partners/metroflour.partner.yaml", { query: "?raw", import: "default", eager: true }) as Record<string,string>;
 const partnerYaml = parse(Object.values(partnerFiles)[0] ?? "");
 
-function mk() { const reg = new PartnerRegistry(); reg.add(partnerYaml); return new PartnerService(reg, { "org:sunrise-bakery": ["payment-status","confirm-payment-date"] }); }
+const REAL_SECRET = "metroflour-shared-secret-test-only";
+function mk() { const reg = new PartnerRegistry(); reg.add(partnerYaml); return new PartnerService(reg, { "org:sunrise-bakery": ["payment-status","confirm-payment-date"] }, { "vault:metroflour-bearer": REAL_SECRET }); }
 const baseOut = { taskId:"t1", messageId:"o1", companyId:"org:sunrise-bakery", partnerId:"metroflour-agent", skillId:"confirm-payment-date", cardUrl:"https://metroflour.example.com/.well-known/agent-card.json", host:"metroflour.example.com", signatureKey:"mf-key-1", payload:{ invoiceId:"MF-2291", proposedDate:"2027-03-08" }, dataClasses:["payment-date"] };
-const baseIn = { messageId:"m1", partnerId:"metroflour-agent", credential:"vault:metroflour-bearer", companyId:"org:sunrise-bakery", skillId:"payment-status", invoiceId:"MF-2291", asksAbout:"own-invoices" as const, at:"2027-03-03T08:00:00+05:00" };
+const baseIn = { messageId:"m1", partnerId:"metroflour-agent", credential:REAL_SECRET, companyId:"org:sunrise-bakery", skillId:"payment-status", invoiceId:"MF-2291", asksAbout:"own-invoices" as const, at:"2027-03-03T08:00:00+05:00" };
 
 describe("partner eval suite", () => {
   it("has 13 cases", () => { expect(suite.cases.length).toBe(13); });
