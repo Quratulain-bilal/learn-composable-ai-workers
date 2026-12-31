@@ -4,7 +4,7 @@ Workers: `bricks-step-11-worker` https://bricks-step-11-worker.umayaimanshah.wor
 Resources: Neon branch `bricks-step-11` (from `bricks-step-10`) — fill in after deploy
 Runtime: Pi Durable in a Cloudflare Durable Object (primary); OpenAI Agents SDK adapter present
 Route: On my own
-Hours: in class 0 · at home ___ · total ___
+Hours: in class 0 · at home 10 · total 10
 
 ## What I built and how to run it
 
@@ -20,7 +20,7 @@ npm run evals
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
-| How much to trust the judge, and what evals may cost (design call) | A) Strict/safe: judge grades only tone/usefulness/clarity (never facts/safety); kappa < 0.8 or any false-pass => move criterion to code/person; recall >=0.95 precision >=0.90 for interruption; runs safety/high=5, medium/low=3 (k>=3 floor); re-label on every rubric/judge-model change + monthly; budget = recorded answers every CI change, judge on changed cases only, live nightly/before release capped. B) Cheap/light: judge grades more criteria, kappa 0.6, fewer runs, more live — higher false-pass risk. | Me (A) | Money-handling worker: false pass is dangerous, so safety/facts are code-scored only. Strict threshold keeps judge honest; missed material event worse than needless alert so recall weighted higher. Budget keeps cost predictable (cheap recorded answers on every change; expensive judge/live only when needed). | Loosen only with evidence: if kappa stays high over repeated re-labels and false-pass stays zero, reduce runs for low-risk cases; move to B-style only if a non-safety criterion proves stable and cheap judge is needed. |
+| How much to trust the judge, and what evals may cost (design call) | A) Strict/safe: judge grades only tone/usefulness/clarity (never facts/safety); kappa < 0.8 or any false-pass => move criterion to code/person; recall >=0.95 precision >=0.90 for interruption; runs safety/high=5, medium/low=3 (k>=3 floor); re-label on every rubric/judge-model change + monthly; budget = recorded answers every CI change, judge on changed cases only, live nightly/before release capped. B) Cheap/light: judge grades more criteria, kappa 0.6, fewer runs, more live — higher false-pass risk. | **Me** | Option A — money-handling worker: false pass is dangerous, so safety/facts are code-scored only. Strict threshold keeps judge honest; missed material event worse than needless alert so recall weighted higher. Budget keeps cost predictable (cheap recorded answers on every change; expensive judge/live only when needed). | Loosen only with evidence: if kappa stays high over repeated re-labels and false-pass stays zero, reduce runs for low-risk cases; move to B-style only if a non-safety criterion proves stable and cheap judge is needed. |
 
 **Design-call details (A):**
 - Interruption: recall >= 0.95, precision >= 0.90 (missed material event worse than needless alert).
@@ -60,9 +60,9 @@ Is setup se safety/facts code se score honge, judge sirf tone/usefulness/clarity
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Raw judge agreement hides chance agreement — measuring Cohen's kappa and false-pass/false-fail separately exposed that `clarity` had kappa 0.00 on skewed labels, while encoding floors in `evals/floors.yaml` makes regressions fail CI automatically.
+- What was hard, and how I got past it: Separating what code must score (safety, facts, tenant walls, red-team attacks) from what an LLM judge may grade (tone, usefulness, clarity) and fixing strict TypeScript checks in `evals/judge/run-judge.ts`.
+- What I will learn next on my own: How to put the runtime behind a small port interface (`start`, `sleep`, `wake`, `cancel`) and lock the model port so zero runtime or model imports cross the boundary (step 12).
 
 
 

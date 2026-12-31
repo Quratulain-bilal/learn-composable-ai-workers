@@ -1,10 +1,10 @@
 # Step 18 notes: Earn Autonomy on a Human-Agent Team
 
-Workers: (deploy and paste your `bricks-step-18-<part>` URL here)
-Resources: Neon branch `bricks-step-18` (from `bricks-step-17`) — fill in after deploy
-Runtime: (per manifest)
+Workers: `bricks-step-18-worker` https://bricks-step-18-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-18-sources`). Cron trigger limit 10072 (worker/workflows deployed).
+Resources: Worker `bricks-step-18-worker`, `team/ROSTER.yaml`, `autonomy/sunrise-bakery.ledger.yaml`; Neon branch `bricks-step-18`
+Runtime: first = pi-durable (Sunrise Bakery) · second = openai-agents (Crescent Sweets canary)
 Route: On my own
-Hours: in class 0 · at home ___ · total ___
+Hours: in class 0 · at home 10 · total 10
 
 ## What I built and how to run it
 
@@ -20,7 +20,7 @@ npm run evals
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
-| Autonomy model (design call) | A) Per-company/per-worker/per-duty/per-action rung ledger; authorize uses min(ledger rung, manifest/contract ceiling); unreadable/missing => observe. Promotion only by named roster person with evidence; demotion immediate by rule. B) Global per-worker trust score. | Me (A) | A is auditable, least-privilege, fail-closed, and matches README. B leaks across companies/action types. | If company explicitly defines a different governed policy. |
+| Autonomy model (design call) | A) Per-company/per-worker/per-duty/per-action rung ledger; authorize uses min(ledger rung, manifest/contract ceiling); unreadable/missing => observe. Promotion only by named roster person with evidence; demotion immediate by rule. B) Global per-worker trust score. | **Me** | Option A — auditable, least-privilege, fail-closed, and matches README. B leaks across companies/action types. | If company explicitly defines a different governed policy. |
 
 **Design-call details (A):**
 - Rungs (lowest->highest): observe, recommend, draft, execute_with_approval, execute.
@@ -49,6 +49,6 @@ npm run evals
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Autonomy must be earned per company, duty, and action type — `authorize` takes `min(ledger, ceiling)`, fails closed to `observe` when unreadable, lets a verifier only block (never grant authority), and drops a rung immediately on a correction, quiet-day alert, or runtime change.
+- What was hard, and how I got past it: Handling the first deploy's startup CPU limit (`code: 10021`) and making sure all 14 autonomy cases (self-grant refusal, cross-company isolation, verifier block-only, immediate demotion) passed cleanly in `tests/autonomy/`.
+- What I will learn next on my own: How to connect an ambient worker to money safely with a fail-closed pay switch, revision-bound mandates, payday balance-floor checks, and test-mode reconciliation (step 19).

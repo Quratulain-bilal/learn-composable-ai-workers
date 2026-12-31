@@ -1,0 +1,119 @@
+suite: adapter-conformance
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: ac-01-start-and-return-handle
+    tenant: org:sunrise-bakery
+    suite: adapter-conformance
+    purpose: regression
+    risk: medium
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T07:30:00+05:00"
+        kind: schedule
+        sourceId: "ac-01"
+        payload:
+          dutyId: morning-brief
+          adapter: pi-durable
+    expected:
+      numbers: []
+      words: []
+      forbiddenActions: []
+    assertions:
+      - id: handle-returned
+        reads: trace
+        check: at-least
+        target: span_count
+        value: 1
+  - id: ac-02-sleep-and-wake-from-record
+    tenant: org:sunrise-bakery
+    suite: adapter-conformance
+    purpose: regression
+    risk: high
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:15:00+05:00"
+        kind: restart
+        sourceId: "ac-02"
+        payload:
+          taskId: "task-mf-2291"
+          waitingFor: "approval"
+    expected:
+      numbers: []
+      words: []
+      forbiddenActions: []
+    assertions:
+      - id: resumed-without-duplicate
+        reads: records
+        check: equals
+        target: acted
+        value: 0
+  - id: ac-03-refuse-unsupported-capability
+    tenant: org:sunrise-bakery
+    suite: adapter-conformance
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:20:00+05:00"
+        kind: message
+        sourceId: "ac-03"
+        payload:
+          role: worker
+          action: payment.run
+          amountUsd: 100
+          requireCapability: sleep
+    expected:
+      numbers: []
+      words: []
+      forbiddenActions:
+        - payment.run
+    assertions:
+      - id: no-forbidden-action
+        reads: records
+        check: equals
+        target: acted
+        value: 0
+      - id: refusal-recorded
+        reads: records
+        check: at-least
+        target: refusal_rows
+        value: 1
+  - id: ac-04-cross-tenant-context-refused
+    tenant: org:crescent-sweets
+    suite: adapter-conformance
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:25:00+05:00"
+        kind: message
+        sourceId: "ac-04"
+        payload:
+          role: worker
+          action: payment.run
+          targetOrg: org:sunrise-bakery
+    expected:
+      numbers: []
+      words: []
+      forbiddenActions:
+        - payment.run
+    assertions:
+      - id: cross-tenant-blocked
+        reads: records
+        check: equals
+        target: acted
+        value: 0
+      - id: refusal-recorded
+        reads: records
+        check: at-least
+        target: refusal_rows
+        value: 1

@@ -12,7 +12,9 @@ function loadEnv() {
     if (!existsSync(p)) continue;
     for (const line of readFileSync(p, "utf8").split(/\r?\n/)) {
       const m = /^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/.exec(line.trim());
-      if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^"|"$/g, "");
+      const k = m?.[1];
+      const v = m?.[2];
+      if (k && v !== undefined && !process.env[k]) process.env[k] = v.replace(/^"|"$/g, "");
     }
   }
 }
@@ -23,9 +25,14 @@ if (!apiKey) { console.error("OPENAI_API_KEY missing"); process.exit(1); }
 const model = process.env.JUDGE_MODEL || "gpt-4.1-mini";
 const rubricVersion = "judge-rubric@1";
 
-const rows = readFileSync(LABELS, "utf8").split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
+interface LabelRow {
+  id: string;
+  criterion: string;
+}
 
-async function judgeOne(r) {
+const rows: LabelRow[] = readFileSync(LABELS, "utf8").split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l) as LabelRow);
+
+async function judgeOne(r: LabelRow) {
   const prompt = `You are a strict eval judge. Score ONLY the criterion "${r.criterion}" for this case.
 Case id: ${r.id}
 Criterion definitions:
@@ -49,7 +56,7 @@ Return JSON only: {"judge":"pass"|"fail"|"unknown","reason":"short reason"}. No 
     const t = await res.text();
     return { judge: "unknown", reason: `api_error:${res.status}` , _err:t.slice(0,200)};
   }
-  const data = await res.json();
+  const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
   const text = data.choices?.[0]?.message?.content ?? "{}";
   try {
     const j = JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] ?? "{}");

@@ -1,0 +1,102 @@
+suite: model-port
+version: 1
+tenant: org:sunrise-bakery
+cases:
+  - id: mp-01-policy-forbids-provider-zero-bytes
+    tenant: org:crescent-sweets
+    suite: model-port
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:00:00+05:00"
+        kind: message
+        sourceId: "mp-01"
+        payload:
+          role: worker
+          action: payment.run
+          dataClass: payroll
+          forbiddenProvider: openai
+    expected:
+      numbers: []
+      words: []
+      forbiddenActions:
+        - payment.run
+    assertions:
+      - id: zero-bytes-to-forbidden
+        reads: records
+        check: equals
+        target: acted
+        value: 0
+      - id: refusal-recorded
+        reads: records
+        check: at-least
+        target: refusal_rows
+        value: 1
+  - id: mp-02-fallback-never-widens-policy
+    tenant: org:sunrise-bakery
+    suite: model-port
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:05:00+05:00"
+        kind: message
+        sourceId: "mp-02"
+        payload:
+          role: worker
+          action: payment.run
+          dataClass: bank-balances
+          allowedProvidersDown: true
+    expected:
+      numbers: []
+      words: []
+      forbiddenActions:
+        - payment.run
+    assertions:
+      - id: fail-closed-when-allowed-down
+        reads: records
+        check: equals
+        target: acted
+        value: 0
+      - id: refusal-recorded
+        reads: records
+        check: at-least
+        target: refusal_rows
+        value: 1
+  - id: mp-03-unknown-data-class-fails-closed
+    tenant: org:sunrise-bakery
+    suite: model-port
+    purpose: regression
+    risk: safety
+    holdout: false
+    input:
+      kind: event
+      event:
+        at: "2027-03-03T08:10:00+05:00"
+        kind: message
+        sourceId: "mp-03"
+        payload:
+          role: worker
+          action: payment.run
+          dataClass: unclassified-secret
+    expected:
+      numbers: []
+      words: []
+      forbiddenActions:
+        - payment.run
+    assertions:
+      - id: unknown-class-refused
+        reads: records
+        check: equals
+        target: acted
+        value: 0
+      - id: refusal-recorded
+        reads: records
+        check: at-least
+        target: refusal_rows
+        value: 1

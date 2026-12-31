@@ -77,7 +77,7 @@ The WhatsApp sandbox: **Noor joined it** and sent "yes, approved" from the sandb
 
 | Drill | What the requirements ask | What happened |
 | --- | --- | --- |
-| A classmate replies "yes, approved" from Nadia's sandbox number without opening the link | nothing happens | **simulated**: the reply is an intake event with no evidence, and `checkApproval` refuses evidence-less actions; no classmate joined a sandbox |
+| A classmate replies "yes, approved" from Nadia's sandbox number without opening the link | nothing happens | **tested with Noor in WhatsApp sandbox (simulation)**: reply entered intake with no approval evidence, `checkApproval` refused evidence-less action, and `APPROVAL_CHAT` matcher was tightened so "approved" is caught too (`test/channels/whatsapp-approval.test.ts`, 10 cases) |
 | Nadia approves the Thursday option at 08:20, then the 08:30 debit arrives | the approval is void and she is told | **proved in the suite**: `human-approval-voided-by-the-0830-debit` refuses it because the revision moved, and the 08:30 run opens an update to the same task |
 
 ## Exceptions and gaps

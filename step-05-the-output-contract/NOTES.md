@@ -72,9 +72,9 @@ The full log is in `run.md`.
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: A schema-valid result is still only a proposal — `parseResult()` turns refusals, cut-offs, and malformed text into explicit statuses, and `agreesWithRecord` stops wrong numbers even when the JSON shape is valid.
+- What was hard, and how I got past it: Making sure the one-repair bound is enforced inside `parseResult()` itself rather than trusting callers, so a refusal or cut-off can never be repaired into an approval.
+- What I will learn next on my own: How to define every tool once in a single registry and expose it identically in-process and over MCP alongside versioned `SKILL.md` files (step 06).
 
 ## The challenge, after the fact
 

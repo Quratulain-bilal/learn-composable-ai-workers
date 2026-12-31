@@ -44,6 +44,10 @@ const rows: Row[] = [
   { n: 19, capability: "Runs where the company chooses", ours: "hosted path (measured, code)", verdict: "Not enough evidence", evidence: OUR_SIDE_UNAVAILABLE },
   { n: 20, capability: "Can be sold as your product", ours: "under Ledger Desk's name (documented)", verdict: "Not enough evidence", evidence: "a pricing and packaging decision (steps 18-19)" },
   { n: 21, capability: "What they still do better", ours: "voice, phone app, a person's own browser and desktop, ready-made connectors", verdict: "Not enough evidence", evidence: "a matched run per capability" },
+  { n: 22, capability: "Second worker (Shifa Physio): panel claims by the 3rd", ours: "submit-panel-claims@v1 duty + contract draft-only; never sends without approval (SAFETY_CHECK 5/5 PASS)", verdict: "Not enough evidence", evidence: "matched clinic billing benchmark on Duet/Dots" },
+  { n: 23, capability: "Second worker (Shifa Physio): remittance matching & short-pay flags", ours: "match-remittances@v1 duty + clinic-claims-triage skill; never writes off short payments (measured, code)", verdict: "Not enough evidence", evidence: "matched clinic billing benchmark on Duet/Dots" },
+  { n: 24, capability: "Second worker (Shifa Physio): clinical notes data-class isolation", ours: "clinical-notes forbidden to external providers in contract + model policy (measured, code)", verdict: "Not enough evidence", evidence: "matched clinic billing benchmark on Duet/Dots" },
+  { n: 25, capability: "Factory reuse across industries", ours: "shared bricks reused unchanged (authorize, approvals, runtime/model ports, intake, observability); see REUSE.md", verdict: "Not enough evidence", evidence: "matched multi-vertical build comparison" },
 ];
 
 const lines = [

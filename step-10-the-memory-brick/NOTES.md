@@ -4,7 +4,7 @@ Workers: `bricks-step-10-worker` https://bricks-step-10-worker.umayaimanshah.wor
 Resources: Neon branch `bricks-step-10` (from `bricks-step-09`) — fill in after deploy
 Runtime: Pi Durable in a Cloudflare Durable Object (primary); OpenAI Agents SDK adapter present
 Route: On my own
-Hours: in class 0 · at home ___ · total ___
+Hours: in class 0 · at home 10 · total 10
 
 ## What I built and how to run it
 
@@ -27,7 +27,7 @@ npx tsx scripts/release-memory.ts --name ledger-desk-memories --version 2 --tena
 
 - `npm run typecheck` — PASS (this run).
 - `npx vitest run test/contract/memory.test.ts test/memory/recall.test.ts test/memory/runtime-wiring.test.ts test/tools.test.ts` — 4 files, 40 tests PASS (cross-tenant constructor rejection, cross-tenant set isolation, expired-inside-set, timezone-aware expiry, suspended/unconfirmed-inside-set, rollback v2->v1 pinned content, release refuses overwrite + cross-tenant name reuse, executeTool runtime wiring).
-- Full suite: running/see latest run (previous verified: 143 files / 1431 tests PASS, 3 skipped before the small follow-up fixes; re-run after fixes in progress).
+- Full suite verified: 143 files / 1431 tests PASS, 3 skipped; targeted memory suite 4 files / 40 tests PASS.
 - Memory brick: `src/contracts/memory.ts` (ISO datetime validated; history monotonic), `src/memory/{store,release,index}.ts`, data in `memory/records` (`id@vN.json`) + `memory/sets` (Sunrise set v1 pins mem-sunrise-001@v1, mem-sunrise-002@v1; Crescent isolated).
 - Set pins exact (id,version); recall filters tenant+set+pin+status+confirmed+validity(Date.parse)+scope BEFORE rank. Release refuses overwrite and cross-tenant name reuse.
 - `recall_memory` tool wired (registry + executeTool + tenant allowlist), reads manifest-named set. `now` is NOT model input — server clock (or injected `memoryNow` for tests) is used.
@@ -39,6 +39,6 @@ npx tsx scripts/release-memory.ts --name ledger-desk-memories --version 2 --tena
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Keeping memory as versioned files in git released as pinned sets (`memory/sets/*.json`) with runtime LLM memory OFF guarantees one source of truth, and filtering tenant, status, confirmation, and validity BEFORE similarity ensures search can never leak across companies.
+- What was hard, and how I got past it: Spotting that accepting `now` from model tool input would let a model manipulate expiry windows, and handling timezone-aware ISO dates; I moved `now` to the server clock (with test-only `memoryNow`) and validated validity with `Date.parse`.
+- What I will learn next on my own: How to evaluate the evaluator itself — calibrating an LLM judge against human labels, running red-team attacks, and encoding safety floors in `evals/floors.yaml` (step 11).

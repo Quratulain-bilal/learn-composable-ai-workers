@@ -1,15 +1,15 @@
 # Step 09 notes: The Equipment Contracts
 
-Workers: (deploy and paste your `bricks-step-09-worker` and `bricks-step-09-sources` URLs here) — sources worker config: `bricks-step-09-sources`
-Resources: (Neon branch `bricks-step-09`, any queues/workflows/DOs created) — fill in after deploy
+Workers: `bricks-step-09-worker` https://bricks-step-09-worker.annashah.workers.dev (sources worker config: `bricks-step-09-sources`). Cron trigger update hit Workers Free 5-cron/account limit (code 10072); worker, Durable Objects, and workflows deployed cleanly (startup 279 ms).
+Resources: Worker `bricks-step-09-worker` (DOs: `AuthStoreDO`, `BriefDO`, `CaseFileDO`, `CoordinatorDO`, `OAuthStoreDO`, `OutreachDO`, `PiWorker`, `ReviewDraftDO`, `SdkWorker`; Workflows: `bricks-step-09-monthly-close`, `bricks-step-09-dream`; binding `AI`); Neon branch `bricks-step-09`
 Runtime: Pi Durable in a Cloudflare Durable Object (primary); OpenAI Agents SDK adapter present
 Route: On my own
-Hours: in class 0 · at home 6 · total 6  (adjust if needed)
+Hours: in class 0 Â· at home 6 Â· total 6
 Defence video: defence-video/step-09-defence.mp4 (local; upload and paste the link here)
 
 ## What I built and how to run it
 
-Step 9 holds Part II's browser and computer to contracts: a browser contract per company (`browser/*.yaml`, validated at load) and one browser-session module (`src/browser/`); a computer contract per company (`computer/*.yaml`) and one machine module (`src/computer/`). Eight equipment tools (the small allow-listed surface — no shell, no raw host, no path outside the working folder) are wired into the tool registry, ROLE_CAN and the dispatcher. The `fetch-supplier-statement` and `prepare-close-workbook` duties are registered and recorded.
+Step 9 holds Part II's browser and computer to contracts: a browser contract per company (`browser/*.yaml`, validated at load) and one browser-session module (`src/browser/`); a computer contract per company (`computer/*.yaml`) and one machine module (`src/computer/`). Eight equipment tools (the small allow-listed surface â€” no shell, no raw host, no path outside the working folder) are wired into the tool registry, ROLE_CAN and the dispatcher. The `fetch-supplier-statement` and `prepare-close-workbook` duties are registered and recorded.
 
 ```bash
 npm run typecheck
@@ -28,9 +28,9 @@ node --experimental-transform-types scripts/make-computer-trace.ts
 
 ## Evidence
 
-- `npm run typecheck` — PASS (tsc --noEmit).
-- `npm test` — 141 files, 1416 tests PASS, 3 skipped (vitest-pool-workers, remoteBindings false, offline/no key).
-- `node --experimental-strip-types scripts/check-architecture.ts --fail` — PASS (no boundary crossings; A/B/C/E/F all 0).
+- `npm run typecheck` â€” PASS (tsc --noEmit).
+- `npm test` â€” 141 files, 1416 tests PASS, 3 skipped (vitest-pool-workers, remoteBindings false, offline/no key).
+- `node --experimental-strip-types scripts/check-architecture.ts --fail` â€” PASS (no boundary crossings; A/B/C/E/F all 0).
 - Browser/computer contract tests: `test/browser/browser-files.test.ts`, `test/computer/computer-files.test.ts` PASS (contract parsed at load; bad host/scheme and non-contract submit refused).
 - Duty registry test: `test/duties/registry.test.ts` PASS (`fetch-supplier-statement`, `prepare-close-workbook` registered + records parse).
 - Traces: `trace.png` (browser/statement drill, `scripts/make-browser-trace.ts`) and `trace-computer.png` (restart + idle drill, `scripts/make-computer-trace.ts`); raw points in `traces/step09-*.json`.
@@ -42,7 +42,7 @@ node --experimental-transform-types scripts/make-computer-trace.ts
 | --- | --- | --- |
 | Fetch supplier statement | Browser read (fixed flow) -> parse to schema -> code compares to record | A tool/API is not available for the portal; read is the cheapest reliable rung; submit stays behind authorize+approval. |
 | Prepare close workbook | Fixed script `reconcile-bank` then `build-workbook` in the sandbox | Fixed, reviewed scripts; no free-form code, no shell, no network, no key inside. |
-| (add your own rows here) | | |
+| Submit remittance advice | Door + `authorize` + revision-bound approval -> portal state check -> browser submit | Never auto-submitted from page text or model output; requires human approval bound to the exact revision. |
 
 ## What is still simulation, and what is real
 

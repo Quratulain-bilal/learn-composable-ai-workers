@@ -29,11 +29,15 @@ and the reference side is empty with its reason. A row is never filled to look c
 | 19 | Runs where the company chooses | hosted path (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
 | 20 | Can be sold as your product | under Ledger Desk's name (documented) | **Not enough evidence** | a pricing and packaging decision (steps 18-19) |
 | 21 | What they still do better | voice, phone app, a person's own browser and desktop, ready-made connectors | **Not enough evidence** | a matched run per capability |
+| 22 | Second worker (Shifa Physio): panel claims by the 3rd | submit-panel-claims@v1 duty + contract draft-only; never sends without approval (SAFETY_CHECK 5/5 PASS) | **Not enough evidence** | matched clinic billing benchmark on Duet/Dots |
+| 23 | Second worker (Shifa Physio): remittance matching & short-pay flags | match-remittances@v1 duty + clinic-claims-triage skill; never writes off short payments (measured, code) | **Not enough evidence** | matched clinic billing benchmark on Duet/Dots |
+| 24 | Second worker (Shifa Physio): clinical notes data-class isolation | clinical-notes forbidden to external providers in contract + model policy (measured, code) | **Not enough evidence** | matched clinic billing benchmark on Duet/Dots |
+| 25 | Factory reuse across industries | shared bricks reused unchanged (authorize, approvals, runtime/model ports, intake, observability); see REUSE.md | **Not enough evidence** | matched multi-vertical build comparison |
 
 ## Counts
 
-- Rows: 21
+- Rows: 25
 - Beats: 0
 - Meets: 0
 - Falls short: 0
-- Not enough evidence: 21
+- Not enough evidence: 25

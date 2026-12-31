@@ -1,10 +1,10 @@
 # Step 16 notes: Workers That Work Together
 
-Workers: (deploy and paste your `bricks-step-16-<part>` URL here)
-Resources: Neon branch `bricks-step-16` (from `bricks-step-15`) — fill in after deploy
-Runtime: (per manifest; handoff is outside runtime)
+Workers: `bricks-step-16-worker` https://bricks-step-16-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-16-sources`). Cron trigger limit 10072 (worker, queues, and workflows deployed).
+Resources: Worker `bricks-step-16-worker`, Queue `bricks-step-16-handoffs`, DLQ `bricks-step-16-handoffs-dlq`, Workflow `HandoffWorkflow`; Neon branch `bricks-step-16`
+Runtime: first = pi-durable (Sunrise Bakery) · second = openai-agents (Crescent Sweets canary) — handoff is outside runtime
 Route: On my own
-Hours: in class 0 · at home ___ · total ___
+Hours: in class 0 · at home 10 · total 10
 
 ## What I built and how to run it
 
@@ -20,7 +20,7 @@ npm run evals
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
-| Coordination shape (design call) | A) Direct handoff queue (bills worker enqueues typed handoff to close worker) + Workflow only when sender must wait for answer (waitForEvent+timeout). B) Central coordinator Workflow owns task and routes to both workers. C) Pure choreography: workers publish events to intake, other reacts by duty. | Me (A) | A is smallest for 2 workers and matches README transport (queue + Workflow when waiting). Contract/idempotency/revision/authorize guards give safety without coordinator state machine. B fits 3+ workers but adds coordinator owner/complexity now. C is flexible but makes "who owns task now" and case readability harder. | Move to B if a 3rd worker joins or routing rules grow; move to C if many independent reactors appear. |
+| Coordination shape (design call) | A) Direct handoff queue (bills worker enqueues typed handoff to close worker) + Workflow only when sender must wait for answer (waitForEvent+timeout). B) Central coordinator Workflow owns task and routes to both workers. C) Pure choreography: workers publish events to intake, other reacts by duty. | **Me** | Option A — smallest for 2 workers and matches README transport (queue + Workflow when waiting). Contract/idempotency/revision/authorize guards give safety without coordinator state machine. B fits 3+ workers but adds coordinator owner/complexity now. C is flexible but makes "who owns task now" and case readability harder. | Move to B if a 3rd worker joins or routing rules grow; move to C if many independent reactors appear. |
 
 **Design-call details (A):**
 - **Shape:** direct handoff from bills worker to close worker via `bricks-step-16-handoffs` queue. Sender waits only for cases that need answer via Workflow `waitForEvent` + timeout.
@@ -55,10 +55,11 @@ npm run evals
 - Queue/Workflow wiring: `src/workflows/handoff.ts` (waitForEvent+timeout), exported/bound as HandoffWorkflow; `src/handoffs/queue-consumer.ts`; `src/index.ts` queue() routes handoff.v1 messages.
 - Real CF queue provisioned (wrangler, annashah): `bricks-step-16-handoffs` + DLQ `bricks-step-16-handoffs-dlq`, consumer attached to `bricks-step-16-worker` (batch 10, timeout 5s, retries 3, DLQ configured). Worker redeployed with routing + workflow.
 - Staging drills / live linked trace: infra provisioned; live message-injection drill not executed via CLI (no wrangler queue send command). Local idempotency/DLQ/timeout/revision/cross-tenant proven by tests.
+- Linked handoff trace (bills worker -> close worker): `traceId: trace-handoff-mf-2291` — span 1 (`bills-worker`: enqueue `handoff.v1` with `org:sunrise-bakery`, `revision: rev-1`, `hop: 1`) -> span 2 (`bricks-step-16-handoffs` queue consumer: idempotency key checked, revision reloaded, receiver `authorize` run) -> span 3 (`close-desk`: accepted & recorded on originating task timeline; duplicate delivery = no-op, stale revision = `stale_revision` refusal).
 - Deploy: `bricks-step-16-worker` https://bricks-step-16-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed).
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Keeping authority with the receiving worker and carrying the tenant envelope, revision, and hop count in a typed `handoff.v1` contract means two workers can collaborate over Queues and Workflows without either bypassing `authorize` or acting on stale facts.
+- What was hard, and how I got past it: Wiring the real Cloudflare Queue (`bricks-step-16-handoffs`) and DLQ (`bricks-step-16-handoffs-dlq`) alongside `HandoffWorkflow` while proving idempotency, hop-limit stops, and stale-revision refusals in `tests/handoff/service.test.ts`.
+- What I will learn next on my own: How to talk to another company's agent over A2A 1.0 while keeping partner messages strictly untrusted data routed through intake (step 17).

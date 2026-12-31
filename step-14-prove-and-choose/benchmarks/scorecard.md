@@ -8,25 +8,25 @@ and the reference side is empty with its reason. A row is never filled to look c
 
 | # | Capability | What our worker does | Verdict | What would settle it |
 | --- | --- | --- | --- | --- |
-| 1 | Watches without being asked | trigger layer with dedupe (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 2 | Finds work nobody assigned | duty discovery with proposals (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 3 | Reports briefly | alerts suite 8/9 precision, 8/8 recall, 0/20 quiet-day interruptions (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 4 | Completes delegated work | reference day replayed (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 5 | Recovers after a failure | interruption suite 7/7 (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 6 | Approval integrity | approval bound to the revision, stale rejected (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 7 | Acts as itself | own address, vault, meter, activity record (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 1 | Watches without being asked | trigger layer with dedupe on both adapters (pi-durable + openai-agents, drills 12/12 PASS) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 2 | Finds work nobody assigned | duty discovery with proposals (measured, code, both adapters) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 3 | Reports briefly | alerts suite 8/9 precision, 8/8 recall, 0/20 quiet-day interruptions (measured, code, both adapters) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 4 | Completes delegated work | reference day replayed on pi-durable + openai-agents (evals PASS, port tests 11/11) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 5 | Recovers after a failure | crash mid-tool + crash while sleeping drills PASS on both adapters (openai-agents declares sleep=false, resumes from record) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 6 | Approval integrity | approval bound to revision, stale rejected, removed-user drill PASS on both adapters | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 7 | Acts as itself | own address, vault, meter, activity record (measured, code, both adapters) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
 | 8 | Uses a browser | browser suite: allow-list, untrusted page, submit approved (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
 | 9 | Uses a computer | computer suite: sandbox limits, workbook checked (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 10 | Remembers | memory suite 22 cases (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 11 | Connects to apps | MCP sources per duty (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 12 | Model independence | switch suite: neutral checkpoint, 4 directed pairs (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 13 | Obeys a provider ban | refused before build, counters (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 14 | Serves many companies | cross-tenant suites pass (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 15 | Cost on a quiet day | idle week measured: 7 brief runs, 10 ms code time (measured) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
-| 16 | Cost per accepted task | from the model records (measured) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 10 | Remembers | memory suite + released sets unchanged across runtime switch (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 11 | Connects to apps | MCP sources per duty (measured, code, both adapters) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 12 | Model independence | model port policy->capability->cost; zero bytes to forbidden provider (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 13 | Obeys a provider ban | refused before build, counters (measured, code, both adapters) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 14 | Serves many companies | cross-tenant suites pass on both adapters; per-company runtime manifest + canary rollback tested | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 15 | Cost on a quiet day | pi-durable: near-zero DO alarm idle; openai-agents: zero idle compute, per-wake tokens (documented/estimated in evals/compare.md) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 16 | Cost per accepted task | from model records (measured local; live canary metering pending) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
 | 17 | Monthly cost of one customer | not measured at 1x/3x/10x yet | **Not enough evidence** | a workload cost run (step 18) |
 | 18 | Price to the customer | pricing is step 18 | **Not enough evidence** | a price decision (step 18) |
-| 19 | Runs where the company chooses | hosted path (measured, code) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
+| 19 | Runs where the company chooses | pi-durable (Sunrise) + openai-agents canary (Crescent) behind one runtime port (CHOICE.md) | **Not enough evidence** | a matched Duet run on the reference day (Duet answered the seven chat tasks only) |
 | 20 | Can be sold as your product | under Ledger Desk's name (documented) | **Not enough evidence** | a pricing and packaging decision (steps 18-19) |
 | 21 | What they still do better | voice, phone app, a person's own browser and desktop, ready-made connectors | **Not enough evidence** | a matched run per capability |
 

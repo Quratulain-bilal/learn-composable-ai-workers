@@ -1,0 +1,14 @@
+[
+  {
+    "label": "job run - workbook hash",
+    "value": "70c88d5ab9a3"
+  },
+  {
+    "label": "after restart - workbook hash",
+    "value": "70c88d5ab9a3"
+  },
+  {
+    "label": "idle minutes billed (limit 10)",
+    "value": "10"
+  }
+]

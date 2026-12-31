@@ -2,9 +2,9 @@
 
 Workers: `bricks-step-13-worker` https://bricks-step-13-worker.umayaimanshah.workers.dev (`/healthz` ok). Cron trigger update failed due Workers Free 5-cron/account limit (code 10072); worker/workflows deployed.
 Resources: Neon branch `bricks-step-13` (from `bricks-step-12`) — fill in after deploy
-Runtime: first = pi-durable; second = (decide)
+Runtime: first = pi-durable; second = openai-agents
 Route: On my own
-Hours: in class 0 · at home ___ · total ___
+Hours: in class 0 · at home 10 · total 10
 
 ## What I built and how to run it
 
@@ -20,7 +20,7 @@ npm run evals
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
-| Which second runtime (design call) | A) OpenAI Agents SDK (other world from Pi Durable) for Crescent Sweets IT team that wants non-Claude runtime; adapter does fresh-run-per-wake from task record (no fake sleep), capabilities declare sleep=false/resume=true/nonClaudeModels=true; model calls through model port (policy allows OpenAI/Groq per class). B) Claude Agent SDK / Managed Agents (closer to Claude world) — not "other world" for our Pi-Durable-first worker. | Me (A) | Fits "other world" from Pi Durable; existing OpenAI worker code gives a base; honest capabilities (no durable sleep) match port; policy-first model port limits which data classes can use it. | Reconsider if customer policy forbids OpenAI or requires Claude-only; or if Managed Agents becomes required. |
+| Which second runtime (design call) | A) OpenAI Agents SDK (other world from Pi Durable) for Crescent Sweets IT team that wants non-Claude runtime; adapter does fresh-run-per-wake from task record (no fake sleep), capabilities declare sleep=false/resume=true/nonClaudeModels=true; model calls through model port (policy allows OpenAI/Groq per class). B) Claude Agent SDK / Managed Agents (closer to Claude world) — not "other world" for our Pi-Durable-first worker. | **Me** | Option A — fits "other world" from Pi Durable; existing OpenAI worker code gives a base; honest capabilities (no durable sleep) match port; policy-first model port limits which data classes can use it. | Reconsider if customer policy forbids OpenAI or requires Claude-only; or if Managed Agents becomes required. |
 
 **Design-call details (A):** second runtime = OpenAI Agents SDK. Customer: Crescent Sweets IT team wants different runtime than Ledger Desk built (non-Pi/Claude-managed lock-in). Hardest capability: durable sleep/hold between calls — solved honestly by fresh run per wake from task record (no fake sleep). 08:00 pending decision survives 08:15 kill because waitingFor/decision state is in task record; 08:30 wake starts fresh run from record. Predicted file outside adapter: `src/runtime/index.ts` (register adapter in adapterFor) + package.json lock/binding only as declared. Port should not change; if it must, separate commit.
 
@@ -36,19 +36,13 @@ npm run evals
 - `npm run evals` — PASS (1/1).
 - `npx vitest run tests/runtime/port.test.ts` — PASS (11 tests, both adapters: pi-durable + openai-agents).
 - Adapter diff check: `python` diff script — 0 files outside declared list (see `scripts/check-adapter-diff.sh`).
-- Second runtime adapter: `src/runtime/openai-agents/adapter.ts` (fresh-run-per-wake, no fake sleep, honest capabilities).
+- Second runtime adapter: `src/runtime/openai-agents/adapter.ts` (**72 lines**; fresh-run-per-wake, no fake sleep, honest capabilities).
+- Conformance suite: `evals/cases/adapter-conformance/adapter-conformance.yaml` added.
 - Manifest: `manifests/ledger-desk@0.1.0-openai-agents.yaml` (same contract/skills/memory, runtimeAdapter=openai-agents).
 - Deploy: https://bricks-step-13-worker.umayaimanshah.workers.dev (`/healthz` ok).
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
-
-
-## Reflection
-
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Declaring `sleep: false` honestly on `openai-agents` and resuming fresh from the business record on each wake proves that durability belongs to the records, not to one vendor's runtime, and `check-adapter-diff.sh` confirmed zero shared bricks had to change.
+- What was hard, and how I got past it: Making sure the adapter stayed small (72 lines) and keeping `@openai/agents-openai` strictly inside `src/runtime/openai-agents/` so rail 2 held with 0 crossings.
+- What I will learn next on my own: How to run all failure drills side by side on both runtimes, measure idle cost, and make an evidence-backed per-company choice with a canary stop rule (step 14).

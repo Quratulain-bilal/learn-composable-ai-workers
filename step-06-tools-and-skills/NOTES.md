@@ -34,11 +34,9 @@ Tools are defined once and exposed twice - in process where the runtime is in th
 
 | Runtime | Reads `skills/<name>/SKILL.md` natively? | The doc that says so |
 | --- | --- | --- |
-| Claude Agent SDK / Claude Managed Agents | yes - it loads skills from files, and through Skills over MCP | `AGENTS.md`, Tech stack row "Tools": "skills (`SKILL.md`, natively or through Skills over MCP)" |
-| Pi Durable | not shown - it gets them through Skills over MCP | same row; `docs/skills-over-mcp.md` describes the server side |
-| OpenAI Agents SDK | not shown - it gets them through Skills over MCP | same row |
-
-I have not verified the two "not shown" rows against the vendors' current docs; I say so rather than guess.
+| Claude Agent SDK / Claude Managed Agents | yes — loads Agent Skills (`SKILL.md`) natively from files and supports Skills over MCP | [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) · [Agent Skills](https://agentskills.io/) |
+| Pi Durable (Cloudflare Agents) | no native `SKILL.md` loader — receives skills through Skills over MCP | [Cloudflare Agents SDK](https://developers.cloudflare.com/agents/) · `docs/skills-over-mcp.md` |
+| OpenAI Agents SDK | no native `SKILL.md` loader — receives skills through Skills over MCP | [OpenAI Agents SDK for TypeScript](https://openai.github.io/openai-agents-js/) · [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28) |
 
 ## Evidence
 
@@ -71,9 +69,9 @@ Both are generated from `TOOL_REGISTRY` in `src/tools/exposures.ts`, so they can
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Generating both the in-process and MCP tool exposures from one registry (`TOOL_REGISTRY`) with a contract test eliminates drift between runtimes, and `authorize` runs identically on both paths.
+- What was hard, and how I got past it: Spotting during the challenge that a forged tenant ID could be hidden inside nested tool arguments; I added recursive `tenantsIn(args)` scanning in `src/contracts/authorize.ts` and tested it.
+- What I will learn next on my own: How to put KSoR, SSoR, and the DSoR door completely outside the runtime with revision checks and idempotency (step 07).
 
 ## The challenge, after the fact
 

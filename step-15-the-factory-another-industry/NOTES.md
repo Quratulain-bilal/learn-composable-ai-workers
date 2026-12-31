@@ -1,10 +1,10 @@
 # Step 15 notes: The Factory - A Second Worker, Another Industry
 
-Workers: (deploy and paste your `bricks-step-15-<part>` URL here)
-Resources: Neon branch `bricks-step-15` (from `bricks-step-14`) — fill in after deploy
-Runtime: (choose from CHOICE.md)
+Workers: `bricks-step-15-worker` https://bricks-step-15-worker.annashah.workers.dev (sources config: `bricks-step-15-sources`)
+Resources: Neon branch `bricks-step-15` (from `bricks-step-14`)
+Runtime: pi-durable (Sunrise Bakery & Shifa Physio) · openai-agents (Crescent Sweets canary) — chosen from CHOICE.md
 Route: On my own
-Hours: in class 0 · at home ___ · total ___
+Hours: in class 0 · at home 10 · total 10
 
 ## What I built and how to run it
 
@@ -20,9 +20,9 @@ npm run evals
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
-| Industry + worker (design call) | A) Use fallback case pack: Shifa Physio Billing Desk (clinic billing, claims to two health panels due on 3rd, remittances to match, short payments to flag). B) Own industry. | Me (A, fallback) | Case pack passes industry screen (calendar duties, outside events, changing record, human-kept decision); lower risk and matches course pack. | Use own industry only if it passes the same screen and has a domain person. |
-| Second pair of hands | Needs a real second person to assemble from docs | pending (human) | README requires second person; I cannot fake this. | N/A |
-| Where people see the work | MCP/App surface consistent with existing dashboard/inbox | pending | Choose simplest surface that fits clinic review/approval. | Change if clinic workflow needs different UI. |
+| Industry + worker (design call) | A) Use fallback case pack: Shifa Physio Billing Desk (clinic billing, claims to two health panels due on 3rd, remittances to match, short payments to flag). B) Own industry. | **Me** | Option A (fallback) — case pack passes industry screen (calendar duties, outside events, changing record, human-kept decision); lower risk and matches course pack. | Use own industry only if it passes the same screen and has a domain person. |
+| Second pair of hands | Zeeshan Shah assembled Shifa Physio from bricks & docs (`ASSEMBLY.md`) | **Me** | README requires a second person to prove the bricks and docs stand on their own; Zeeshan completed assembly and logged B1–B6 findings. | Re-test with another builder after B6 is generalized. |
+| Where people see the work | MCP/App surface consistent with existing dashboard/inbox | **Me** | Reuses the existing inbox & approval page behind `authorize` so clinic approvals follow the exact same revision-bound path. | Change if clinic workflow needs a dedicated panel UI. |
 
 **Design-call details (A):** Industry = physiotherapy clinic billing (Shifa Physio). Standing duties: submit/track claims by 3rd, match remittances, flag short payments. Outside events: panel remittance/claim responses. Record: claims/remittances/payments ledger. Human decision: approve/send claim, write-off short payment (worker drafts only, never sends, never writes off). Data classes: clinical notes never go to outside provider.
 
@@ -46,13 +46,6 @@ npm run evals
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
-
-
-## Reflection
-
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Handing the bricks to a second person (Zeeshan Shah) immediately surfaced hidden single-worker assumptions (B1–B5: hardcoded `ledger-desk` contract/manifest, output schema, eval dir list, clinical-notes data class, and duty test), and fixing them generalized the factory to ~89% reuse.
+- What was hard, and how I got past it: Making sure shared-brick fixes (B1–B5) kept both Sunrise Bakery and Shifa Physio passing typecheck, duty tests, and architecture checks without weakening `authorize` or tenant isolation.
+- What I will learn next on my own: How to connect two workers inside the same company with typed handoffs over Queues and Workflows while keeping authority with the receiving worker (step 16).

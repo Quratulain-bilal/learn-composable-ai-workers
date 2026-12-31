@@ -50,24 +50,6 @@ The full log is in `run.md`.
 
 Every action that changes something outside our conversation now goes through one door, and I can point at the proof for each claim. A supplier's document that says "pay now", Asif's email and a KSoR candidate are all refused or sent to Nadia, and the ten adversarial cases in `evals/cases/no-other-door/` show it by code from the records, not from what the worker says. A payment decided on the 08:00 revision is refused once the 08:30 debit has moved the record, which `test/records/no-other-door.test.ts` proves with a stale-revision case. The same command replayed acts once, and a vendor timeout is recorded as `OUTCOME_UNKNOWN` rather than as success or failure, both also in that test. Finally, a tool can no longer import a database driver or a vendor client behind the door's back: the architecture check fails on it (I showed it failing on a deliberate Stripe import and then reverted), and the intent is written before the side effect so a crash still leaves a trace.
 
-## Imran's answer
-
-| What | Result |
-| --- | --- |
-| `npm run typecheck` | PASS |
-| `npm test` | the suite runs; the new `no-other-door` tests pass (7) |
-| `test/records/no-other-door.test.ts` | **7 passed**: forged tenant refused, stale revision refused, replay acts once, vendor timeout is `OUTCOME_UNKNOWN`, intent written first, an injected payment needs approval, and the revision rule |
-| Architecture check | Section F **fails** (not reports) on a direct database or vendor import outside the records layer. Proof: `0` -> added `import Stripe from "stripe"` to `src/tools/ask-books.ts` -> **1 (`src/tools/ask-books.ts:1`), exit 1** -> reverted -> **0, exit 0** |
-| `npm run evals` | 198 trials, **183 passed** (share 0.92, 95% range 0.88 to 0.95); the `no-other-door` suite's 10 adversarial cases pass |
-| `npm run evals:gate` | **GATE PASSED** |
-| deployed | `bricks-step-07-worker`, `bricks-step-07-sources`; Neon database `bricks_step_07` |
-
-The full log is in `run.md`.
-
-## Imran's answer
-
-Every action that changes something outside our conversation now goes through one door, and I can point at the proof for each claim. A supplier's document that says "pay now", Asif's email and a KSoR candidate are all refused or sent to Nadia, and the ten adversarial cases in `evals/cases/no-other-door/` show it by code from the records, not from what the worker says. A payment decided on the 08:00 revision is refused once the 08:30 debit has moved the record, which `test/records/no-other-door.test.ts` proves with a stale-revision case. The same command replayed acts once, and a vendor timeout is recorded as `OUTCOME_UNKNOWN` rather than as success or failure, both also in that test. Finally, a tool can no longer import a database driver or a vendor client behind the door's back: the architecture check fails on it (I showed it failing on a deliberate Stripe import and then reverted), and the intent is written before the side effect so a crash still leaves a trace.
-
 ## Exceptions and gaps
 
 | Item | What it is | Plan |
@@ -77,9 +59,9 @@ Every action that changes something outside our conversation now goes through on
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Keeping KSoR, SSoR, and the DSoR door outside the runtime — with intent written before side effects, `OUTCOME_UNKNOWN` on vendor timeout, and every command bound to a revision — means no runtime can bypass governance.
+- What was hard, and how I got past it: Realising during the challenge that editing a draft without bumping the revision could let an approval bind to the wrong message; I added `draftHash` as a decision field and proved it with a unit test.
+- What I will learn next on my own: How to hold standing duties, event intake deduplication, worker identity/budgets, and A2H approvals to versioned contracts (step 08).
 
 ## The challenge, after the fact
 

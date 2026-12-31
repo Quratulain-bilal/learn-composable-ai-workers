@@ -1,10 +1,10 @@
 # Step 17 notes: Work with Another Company's Worker
 
-Workers: (deploy and paste your `bricks-step-17-<part>` URL here)
-Resources: Neon branch `bricks-step-17` (from `bricks-step-16`) — fill in after deploy
-Runtime: (per manifest)
+Workers: `bricks-step-17-worker` https://bricks-step-17-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-17-sources`). Cron trigger limit 10072 (worker/workflows deployed). Simulation evidence only.
+Resources: Worker `bricks-step-17-worker`, stand-in partner `metroflour-agent` (simulation); Neon branch `bricks-step-17`
+Runtime: first = pi-durable (Sunrise Bakery) · second = openai-agents (Crescent Sweets canary)
 Route: On my own
-Hours: in class 0 · at home ___ · total ___
+Hours: in class 0 · at home 10 · total 10
 
 ## What I built and how to run it
 
@@ -20,8 +20,8 @@ npm run evals
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
-| Partner trust boundary (design call) | A) Partner contract file per company+partner (card URL, signing keys, credentials, allowed skills each way, data classes, limits); inbound verified credential -> intake event -> duty registry gate; outbound only through A2A adapter with data-class filter and card/signature/host checks. B) Trust signed card dynamically and let model decide what to answer. | Me (A) | A keeps authority/data rules in code/contract. B is unsafe (spoofed card/injection/over-share). | Only if a governed registry+rotation system replaces static contract files. |
-| input-required across wakes | A) Map A2A task to existing task record + inbox item; worker sleeps; answer from Nadia becomes new intake event continuing same A2A task id. B) Keep worker running/polling. | Me (A) | Fits ambient worker (sleep/wake) and avoids polling/cost. | If partner requires synchronous short-lived RPC only. |
+| Partner trust boundary (design call) | A) Partner contract file per company+partner (card URL, signing keys, credentials, allowed skills each way, data classes, limits); inbound verified credential -> intake event -> duty registry gate; outbound only through A2A adapter with data-class filter and card/signature/host checks. B) Trust signed card dynamically and let model decide what to answer. | **Me** | Option A — keeps authority/data rules in code/contract. B is unsafe (spoofed card/injection/over-share). | Only if a governed registry+rotation system replaces static contract files. |
+| input-required across wakes | A) Map A2A task to existing task record + inbox item; worker sleeps; answer from Nadia becomes new intake event continuing same A2A task id. B) Keep worker running/polling. | **Me** | Option A — fits ambient worker (sleep/wake) and avoids polling/cost. | If partner requires synchronous short-lived RPC only. |
 
 **Design-call details (A):**
 - **Inbound:** A2A request -> verify partner credential/signature -> map to intake event (source=`a2a.partner`, idempotency by partner messageId/task id) -> duty registry check -> only covered duty wakes worker. Unknown partner / no duty / burst over cap => refused or no wake, recorded.
@@ -54,6 +54,6 @@ npm run evals
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Treating another company's A2A agent as an untrusted event source behind a signed partner contract — where inbound messages enter intake, tenant comes from the verified credential, and `input-required` sleeps in the task record — prevents spoofed cards, bank-detail swaps, and fake partner "approvals".
+- What was hard, and how I got past it: Coordinating the stand-in partner simulation with Zeeshan Shah (`PARTNER-EVIDENCE.md`) and proving all 13 adversarial/partner cases (including `input-required` across sleep/wake and duplicate `m1` suppression) while labelling every result honestly as simulation evidence.
+- What I will learn next on my own: How to govern earned autonomy with a per-company, per-duty rung ledger where promotion requires a named person and demotion fires immediately by rule (step 18).

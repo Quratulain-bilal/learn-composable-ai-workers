@@ -4,7 +4,7 @@ Workers: `bricks-step-12-worker` https://bricks-step-12-worker.umayaimanshah.wor
 Resources: Neon branch `bricks-step-12` (from `bricks-step-11`) — fill in after deploy
 Runtime: Pi Durable in a Cloudflare Durable Object (primary); OpenAI Agents SDK adapter present
 Route: On my own
-Hours: in class 0 · at home ___ · total ___
+Hours: in class 0 · at home 12 · total 12
 
 ## What I built and how to run it
 
@@ -20,7 +20,7 @@ npm run evals
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
-| Port shape + model-port fallback (design call) | A) `start` returns handle immediately; sleeping run wait/state written to task record (business record) and live run held by DO; runtimes that cannot sleep declare capability and resume fresh from record on wake (no fake sleep); explicit capabilities (`sleep`,`resume`,`hold_between_calls`,`non_claude_models`); small port; model fallback only within policy-allowed providers, else wait/fail (never widen policy). B) `start` blocks until end; runtime owns sleep state; fake sleep where unsupported; looser fallback across providers. | Me (A) | Honest + durable: task record is source of truth so 08:15 restart/08:30 wake works across runtimes; handle keeps wakes async; no fake sleep prevents hidden data loss; policy-first means forbidden provider gets zero bytes even on outage. | Reconsider only if a runtime proves native durable sleep with auditable state and same guarantees; allow wider fallback only with explicit owner policy change, never automatic. |
+| Port shape + model-port fallback (design call) | A) `start` returns handle immediately; sleeping run wait/state written to task record (business record) and live run held by DO; runtimes that cannot sleep declare capability and resume fresh from record on wake (no fake sleep); explicit capabilities (`sleep`,`resume`,`hold_between_calls`,`non_claude_models`); small port; model fallback only within policy-allowed providers, else wait/fail (never widen policy). B) `start` blocks until end; runtime owns sleep state; fake sleep where unsupported; looser fallback across providers. | **Me** | Option A — honest + durable: task record is source of truth so 08:15 restart/08:30 wake works across runtimes; handle keeps wakes async; no fake sleep prevents hidden data loss; policy-first means forbidden provider gets zero bytes even on outage. | Reconsider only if a runtime proves native durable sleep with auditable state and same guarantees; allow wider fallback only with explicit owner policy change, never automatic. |
 
 **Design-call details (A):**
 - `start(run)` returns a handle immediately (runId/status); result/events read via port.
@@ -45,14 +45,15 @@ npm run evals
 - `node --experimental-strip-types scripts/check-architecture.ts . --fail` — PASS (no boundary crossings).
 - `npm test` (full) — pre-existing `test/scripts/gate.test.ts` mismatch (6 fail) also fails on step-11; Step-12 deliverable tests PASS.
 - Runtime port: `src/contracts/runtime-port.ts` (small interface + capabilities + schemas).
-- Runtime adapter: `src/runtime/pi-durable/adapter.ts` (start/sleep/wake/cancel/status/events; writes waitingFor to task record before sleep; resumes from record on wake; refuses unsupported capabilities) + `src/runtime/openai-agents/adapter.ts` (honest: no fake sleep, resume-from-record). Single entrypoint `adapterFor()` in `src/runtime/index.ts`.
-- Model port: `src/contracts/model-port.ts` + `src/models/embed.ts` (Workers AI call behind model boundary); router wired through model port (`src/routing/router.ts` uses resolveModel, policy first -> capability -> cost, no policy widening).
-- Architecture: runtime package imports moved behind `src/runtime/` (pi-worker/sdk-worker/mcp wrappers); check-architecture exempts src/runtime and fails on crossings.
+- Runtime adapter: `src/runtime/pi-durable/adapter.ts` (**167 lines**; start/sleep/wake/cancel/status/events; writes waitingFor to task record before sleep; resumes from record on wake; refuses unsupported capabilities) + `src/runtime/openai-agents/adapter.ts` (**72 lines**; honest: no fake sleep, resume-from-record). Single entrypoint `adapterFor()` in `src/runtime/index.ts`.
+- Model port & zero-bytes proof: `src/contracts/model-port.ts` + `src/models/embed.ts` (Workers AI call behind model boundary); router wired through model port (`src/routing/router.ts` uses `resolveModel`, policy first -> capability -> cost, no policy widening; `tests/runtime/model-port.test.ts` proves zero bytes sent to forbidden providers).
+- Eval suites: `evals/cases/adapter-conformance/adapter-conformance.yaml` and `evals/cases/model-port/model-port.yaml` added.
+- Architecture: all runtime package imports moved behind `src/runtime/` (including moving `@openai/agents-openai` out of `src/models/openai-compatible.ts` into `src/runtime/openai-agents/worker.ts`); `check-architecture.ts . --fail` passes with 0 crossings.
 - Holdout: scored by evals/gate when `HOLDOUT_KEY` is provided (key not in repo).
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: Keeping the runtime port small (167 lines for `pi-durable`) and persisting `waitingFor` in the business record before sleeping means the runtime becomes genuinely swappable, and strict rail-2 enforcement caught even a subtle `@openai/agents-openai` import hiding in `src/models/`.
+- What was hard, and how I got past it: Separating the OpenAI client factory (`src/models/openai-compatible.ts`) from the OpenAI Agents SDK wrapper (`src/runtime/openai-agents/worker.ts`) so neither `src/models/` nor `src/runtime/` crossed the other's boundary.
+- What I will learn next on my own: How to add a second runtime from the other world (`openai-agents`) without touching shared bricks, and prove it with `scripts/check-adapter-diff.sh` (step 13).
 
