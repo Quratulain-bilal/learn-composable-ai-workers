@@ -41,6 +41,8 @@ npm run evals
 - Field loop: `evals/FIELD-LOOP.md`.
 - Deploy: `bricks-step-14-worker` https://bricks-step-14-worker.annashah.workers.dev (deployed on annashah account; DNS propagation may take a few minutes for /healthz).
 
+- Milestone 2 defence video: https://drive.google.com/file/d/1VR9ICHarq_3phahlIjvSyPxGg3TmPxud/view?usp=sharing
+
 ## Reflection
 
 - What I learned: Running the same 6 failure drills on both adapters exposed a real integration bug (wake idempotency on `openai-agents`) that looked like a runtime quirk until fixed inside the adapter, and per-company manifests make canary rollout and one-line rollback practical.
