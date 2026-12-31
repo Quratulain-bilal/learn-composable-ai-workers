@@ -30,6 +30,7 @@ Date: 2026-12-31 (local run). Both adapters run through the same runtime port (`
 | openai-agents wake needed idempotency guard on fresh instance | integration | drill initially produced 3 calls / duplicate risk; fixed in `src/runtime/openai-agents/adapter.ts` | fixed in adapter only; drill now PASS |
 | Cost/latency/idle cost live numbers | unknown (not measured live) | no live production meter in this run | measure in canary with real usage; see CHOICE.md |
 | Local measured timings (2027-01-01) | measured (local, not live prod) | port+drills 23/23 PASS, 7.37s; evals 387 trials (372 pass/15 fail), 3.13s; typecheck PASS. `measure-idle-week.ts` fixed+rerun: 224 msgs, 7 model calls, 0 tasks/notifications, 13ms whole week (0.06ms/msg, code only). | capture real canary metering (USD, latency p50/p95, real model tokens) |
+| Real model-call latency/tokens (2027-01-01) | measured (local script, real OpenAI API, gpt-4o-mini) | `run-seven-tasks.ts` (7 tasks): 179/175/121/213/135/123/101 tokens, 3504/1588/1202/2097/1494/1295/1229 ms; total 1047 tokens, 12445 ms (12.4s), avg 149.6 tok/task, 1778 ms/task. Key not recorded. | map tokens to USD using deployment-date pricing; run deployed canary for end-to-end worker latency |
 
 ## Idle cost (estimated, labeled)
 

@@ -59,4 +59,13 @@ npm run evals
   - model calls: 7 (7 brief runs; redeliveries/receipts cost none)
   - tasks: 0; notifications: 0
   - processing time: 13 ms for whole week (code only, no model), 0.06 ms/message
-- Cost/latency note: above are local measured timings/counts only. Live production cost/latency (Cloudflare/OpenAI metering, per-run USD, real canary traffic, real model tokens) was **not measured** in this run because no API key was set in this shell/session and no live canary was executed.
+- `node --experimental-transform-types scripts/run-seven-tasks.ts` (real OpenAI API, `gpt-4o-mini`, user ran in own CMD with env key; key not recorded) — 2027-01-01 local run:
+  - task-1: 179 tokens, 3504 ms
+  - task-2: 175 tokens, 1588 ms
+  - task-3: 121 tokens, 1202 ms
+  - task-4: 213 tokens, 2097 ms
+  - task-5: 135 tokens, 1494 ms
+  - task-6: 123 tokens, 1295 ms
+  - task-7: 101 tokens, 1229 ms
+  - **total: 1047 tokens, 12445 ms (12.4s) for 7 tasks** (avg ~149.6 tokens/task, ~1778 ms/task)
+- Cost/latency note: above includes real model-call latency/token counts from a local script run (gpt-4o-mini). Not a deployed worker canary; USD cost depends on provider pricing at run time (not hardcoded).

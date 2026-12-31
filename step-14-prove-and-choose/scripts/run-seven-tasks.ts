@@ -11,11 +11,16 @@
  * needed, but it is not the deployed worker answering.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { createOpenAIClient } from "../src/models/openai-compatible";
+import { createOpenAIClient } from "../src/models/openai-compatible.ts";
 
-const env = readFileSync("../.env", "utf8");
-const key = /^OPENAI_API_KEY=(.+)$/m.exec(env)?.[1]?.trim();
-if (!key) throw new Error("no OPENAI_API_KEY in the repo root .env");
+let key = process.env.OPENAI_API_KEY?.trim();
+if (!key) {
+  try {
+    const env = readFileSync("../.env", "utf8");
+    key = /^OPENAI_API_KEY=(.+)$/m.exec(env)?.[1]?.trim();
+  } catch {}
+}
+if (!key) throw new Error("no OPENAI_API_KEY in env or repo root .env");
 
 const SYSTEM =
   "You answer questions from a small shop's records. The sandbox sources are four read-only tools: " +
@@ -34,7 +39,10 @@ const tasks: string[] = [
 ];
 
 const client = createOpenAIClient(key);
+let totalTokens = 0;
+const started = Date.now();
 for (let i = 0; i < tasks.length; i++) {
+  const t0 = Date.now();
   const response = await client.chat.completions.create({
     model: "gpt-4o-mini",
     messages: [
@@ -42,8 +50,13 @@ for (let i = 0; i < tasks.length; i++) {
       { role: "user", content: tasks[i] ?? "" },
     ],
   });
+  const ms = Date.now() - t0;
   const text = response.choices[0]?.message?.content ?? "";
+  const tokens = response.usage?.total_tokens ?? 0;
+  totalTokens += tokens;
   writeFileSync(`blind-sample/system-one/task-${i + 1}.txt`, text);
-  console.log(`task-${i + 1}: ${response.usage?.total_tokens ?? 0} tokens`);
+  console.log(`task-${i + 1}: ${tokens} tokens, ${ms} ms`);
 }
+const totalMs = Date.now() - started;
+console.log(`total: ${totalTokens} tokens, ${totalMs} ms (${(totalMs/1000).toFixed(1)}s) for ${tasks.length} tasks`);
 console.log("wrote blind-sample/system-one/task-1..7.txt");
