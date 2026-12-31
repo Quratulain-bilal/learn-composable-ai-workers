@@ -52,8 +52,10 @@ npm run evals
 - `npx vitest run tests/handoff/cases.test.ts` — PASS (12/12) covering 11 handoff suite cases.
 - Built: `src/contracts/handoff.ts`, `src/handoffs/service.ts`, `src/handoffs/send.ts`, close-worker manifest/contract/duty (`manifests/close-desk@0.1.0.yaml`, `manifests/contracts/close-desk@1.0.0.yaml`, `duties/keep-close-moving@v1.yaml`), handoff eval cases (`evals/cases/handoff/handoff.yaml`), report (`evals/handoff-report.md`).
 - Queue/Workflow config: handoff transport designed for `bricks-step-16-handoffs` + DLQ (named owner); Workflow waitForEvent+timeout for waited handoffs (design documented; full CF queue binding wiring pending in config API).
-- Staging drills / live linked trace: not executed on real staging queue (needs deployed queue consumer). Local idempotency/DLQ/timeout logic covered by tests.
-- Deploy: `bricks-step-16-worker` https://bricks-step-16-worker.annashah.workers.dev (`/healthz` ok). Cron trigger update failed due Workers Free 5-cron/account limit (code 10072); worker/workflows deployed.
+- Queue/Workflow wiring: `src/workflows/handoff.ts` (waitForEvent+timeout), exported/bound as HandoffWorkflow; `src/handoffs/queue-consumer.ts`; `src/index.ts` queue() routes handoff.v1 messages.
+- Real CF queue provisioned (wrangler, annashah): `bricks-step-16-handoffs` + DLQ `bricks-step-16-handoffs-dlq`, consumer attached to `bricks-step-16-worker` (batch 10, timeout 5s, retries 3, DLQ configured). Worker redeployed with routing + workflow.
+- Staging drills / live linked trace: infra provisioned; live message-injection drill not executed via CLI (no wrangler queue send command). Local idempotency/DLQ/timeout/revision/cross-tenant proven by tests.
+- Deploy: `bricks-step-16-worker` https://bricks-step-16-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed).
 
 ## Reflection
 
