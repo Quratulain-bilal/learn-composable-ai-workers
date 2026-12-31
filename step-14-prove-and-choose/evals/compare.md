@@ -29,6 +29,7 @@ Date: 2026-12-31 (local run). Both adapters run through the same runtime port (`
 | openai-agents cannot hold durable sleep | integration/capability (honest) | `sleep()` throws "lacks capability sleep"; drill shows refusal + resume-from-record | declared in capabilities; manifests needing sleep refused |
 | openai-agents wake needed idempotency guard on fresh instance | integration | drill initially produced 3 calls / duplicate risk; fixed in `src/runtime/openai-agents/adapter.ts` | fixed in adapter only; drill now PASS |
 | Cost/latency/idle cost live numbers | unknown (not measured live) | no live production meter in this run | measure in canary with real usage; see CHOICE.md |
+| Local measured timings (2027-01-01) | measured (local, not live prod) | port+drills 23/23 PASS, 7.37s; evals 387 trials (372 pass/15 fail), 3.13s; typecheck PASS. `measure-idle-week.ts` failed (TypeError in intake.ts:310) so idle-week model-call/cost count not produced. | fix measure-idle-week.ts and/or capture real canary metering (USD, latency p50/p95) |
 
 ## Idle cost (estimated, labeled)
 

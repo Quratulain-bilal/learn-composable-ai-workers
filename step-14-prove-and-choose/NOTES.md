@@ -48,3 +48,11 @@ npm run evals
 - What I learned: Running the same 6 failure drills on both adapters exposed a real integration bug (wake idempotency on `openai-agents`) that looked like a runtime quirk until fixed inside the adapter, and per-company manifests make canary rollout and one-line rollback practical.
 - What was hard, and how I got past it: Separating honest capability gaps (`openai-agents` `sleep: false`) from safety invariants (which must pass 100% on both adapters), and ensuring `benchmarks/scorecard.md` and `evals/compare.md` report gaps honestly without guessing live numbers.
 - What I will learn next on my own: How to assemble a completely new vertical worker in another industry (Shifa Physio clinic billing) from the same bricks and measure reuse honestly (step 15).
+
+
+## Fresh local measurement (2027-01-01, local machine — not live production metering)
+- `npm run typecheck` — PASS.
+- `npx vitest run tests/runtime/port.test.ts tests/drills/drills.test.ts --reporter=verbose` — **23/23 PASS** (2 files). Duration 7.37s (transform 2.12s, import 4.20s, tests 69ms).
+- `npm run evals` — **1/1 PASS** (387 trials: 372 passed, 15 failed). Duration 3.13s (tests 1.18s). This is the local eval run; not a deployed canary.
+- `node --experimental-transform-types scripts/measure-idle-week.ts` — **FAILED** (real run): `TypeError: Cannot read properties of undefined (reading 'find')` at `src/triggers/intake.ts:310` inside `processQueueMessage` (called from `measure-idle-week.ts:76`). Recorded honestly; script needs repair before it can produce idle-week cost numbers.
+- Cost/latency note: above are local measured timings/counts only. Live production cost/latency (Cloudflare/OpenAI metering, per-run USD, real canary traffic) was **not measured** in this run.
