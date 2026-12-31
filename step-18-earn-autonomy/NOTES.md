@@ -45,7 +45,7 @@ npm run evals
 - Built: `team/ROSTER.yaml`, `autonomy/sunrise-bakery.ledger.yaml`, `src/contracts/roster.ts`, `src/contracts/autonomy.ts`, `src/autonomy/service.ts`, `scripts/weekly-report.ts`, `team/weekly/2027-W10.json`, `evals/cases/autonomy/autonomy.yaml`, `evals/autonomy-report.md`.
 - Promotion evidence (sample): supplier.reminder draft -> execute_with_approval, granted by user-nadia, evidence "4 weeks no correction" (one rung, roster-allowed, within ceiling).
 - Demotion: correction/runtime_change/safety_failure/quiet_day_alert/duty_version_change drop rung immediately and record reason.
-- Deploy: pending.
+- Deploy: attempted `npx cf deploy` to `bricks-step-18-worker` (annashah). Build/upload started but failed with Cloudflare startup CPU time limit [10021] ("Script startup exceeded CPU time limit"). Typecheck/tests pass locally.
 
 ## Reflection
 
