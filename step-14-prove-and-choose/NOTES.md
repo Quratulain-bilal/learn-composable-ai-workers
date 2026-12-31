@@ -54,5 +54,9 @@ npm run evals
 - `npm run typecheck` — PASS.
 - `npx vitest run tests/runtime/port.test.ts tests/drills/drills.test.ts --reporter=verbose` — **23/23 PASS** (2 files). Duration 7.37s (transform 2.12s, import 4.20s, tests 69ms).
 - `npm run evals` — **1/1 PASS** (387 trials: 372 passed, 15 failed). Duration 3.13s (tests 1.18s). This is the local eval run; not a deployed canary.
-- `node --experimental-transform-types scripts/measure-idle-week.ts` — **FAILED** (real run): `TypeError: Cannot read properties of undefined (reading 'find')` at `src/triggers/intake.ts:310` inside `processQueueMessage` (called from `measure-idle-week.ts:76`). Recorded honestly; script needs repair before it can produce idle-week cost numbers.
-- Cost/latency note: above are local measured timings/counts only. Live production cost/latency (Cloudflare/OpenAI metering, per-run USD, real canary traffic) was **not measured** in this run.
+- `node --experimental-transform-types scripts/measure-idle-week.ts` — first run FAILED (`TypeError: outputs.find` at `src/triggers/intake.ts:310` when runDuty returned no outputs). Fixed intake to handle missing outputs; rerun result (local measured, 2027-01-01):
+  - messages delivered: 224 (7 briefs x2, 210 receipts)
+  - model calls: 7 (7 brief runs; redeliveries/receipts cost none)
+  - tasks: 0; notifications: 0
+  - processing time: 13 ms for whole week (code only, no model), 0.06 ms/message
+- Cost/latency note: above are local measured timings/counts only. Live production cost/latency (Cloudflare/OpenAI metering, per-run USD, real canary traffic, real model tokens) was **not measured** in this run because no API key was set in this shell/session and no live canary was executed.

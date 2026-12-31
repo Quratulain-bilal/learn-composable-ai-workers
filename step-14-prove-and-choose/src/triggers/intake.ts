@@ -307,7 +307,7 @@ export async function processQueueMessage(
       at: now,
     });
     for (const p of prepared) {
-      const out = outputs.find((o) => o.taskId === p.taskId);
+      const out = Array.isArray(outputs) ? outputs.find((o) => o.taskId === p.taskId) : undefined;
       if (!out) continue;
       if (out.draft.revision !== p.nextRevision || out.entry.revision !== p.nextRevision) {
         throw new Error("the duty run's alert must belong to the revision it is opening");
