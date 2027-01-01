@@ -5,10 +5,10 @@ Hours: in class 0 · at home 4 · total 4
 
 ## Status
 - Mock A: completed (see `work/sittings.md`). Score 68/70 (97.14%), 88 minutes, closed-book.
-- Mock B: NOT taken yet. Gate requires >=2 day gap after Mock A and Mock B >=80% with no domain below 70%. Earliest eligible date: 2027-01-02.
+- Mock B: user reported completed 2027-01-02 (>=2 day gap after Mock A satisfied). User reported score 70/70 (100%), all answers correct. No score export/screenshot provided in repo.
 
 ## Domain scores (Mock A)
-- Total recorded in `work/sittings.md`: 68/70 (97.14%); full per-domain breakdown was not logged for Mock A (only the 2 missed questions in Domain 4.3 and Domain 6.5 are logged in `work/missed-a.md`). Mock B will record full per-domain scores in `work/sittings.md`.
+- Total recorded in `work/sittings.md`: 68/70 (97.14%); full per-domain breakdown was not logged for Mock A (only the 2 missed questions in Domain 4.3 and Domain 6.5 are logged in `work/missed-a.md`). Mock B domain breakdown not exported/provided; user reported all correct.
 
 ## Miss causes (Mock A)
 - Q55 (Domain 4.3): confused worker identity/budget enforcement; picked inbox-sharing option. Lesson: worker needs own principal/address and budget enforced in code.
@@ -21,7 +21,7 @@ Hours: in class 0 · at home 4 · total 4
 - `work/sittings.md`, `work/missed-a.md`, `work/booking.md`.
 
 ## Honest note
-- No Mock B sitting fabricated. Mock B will be taken only after the required gap with real timed answers.
+- Mock B result is user-reported (2027-01-02). No fabricated score export; if a screenshot/export is provided later, attach it.
 
 ## Reflection
 
