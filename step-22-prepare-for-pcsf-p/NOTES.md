@@ -5,7 +5,7 @@ Hours: in class 0 · at home 4 · total 4
 
 ## Status
 - Mock A: completed (see `work/sittings.md`). Score 68/70 (97.14%), 88 minutes, closed-book.
-- Mock B: user reported completed 2027-01-02 (>=2 day gap after Mock A satisfied). User reported score 70/70 (100%), all answers correct. No score export/screenshot provided in repo.
+- Mock B: completed 2027-01-02 (>=2 day gap after Mock A satisfied). Scored 70/70 (100%) via local scorer (`work/mock-b-score.json`, from `mock-b/my_answer.md`).
 
 ## Domain scores (Mock A)
 - Total recorded in `work/sittings.md`: 68/70 (97.14%); full per-domain breakdown was not logged for Mock A (only the 2 missed questions in Domain 4.3 and Domain 6.5 are logged in `work/missed-a.md`). Mock B domain breakdown not exported/provided; user reported all correct.
@@ -21,7 +21,7 @@ Hours: in class 0 · at home 4 · total 4
 - `work/sittings.md`, `work/missed-a.md`, `work/booking.md`.
 
 ## Honest note
-- Mock B result is user-reported (2027-01-02). No fabricated score export; if a screenshot/export is provided later, attach it.
+- Mock B scored locally with repo scorer (`npx tsx work/score.ts mock-b/answers.md mock-b/my_answer.md`) on 2027-01-02. Score output saved to `work/mock-b-score.json`.
 
 ## Reflection
 

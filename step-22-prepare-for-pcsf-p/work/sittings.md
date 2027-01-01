@@ -9,6 +9,6 @@
 ## Mock B (>=2 days after Mock A)
 - Date/time: 2027-01-02 (user reported)
 - Timed (2h): yes (user reported)
-- Score: 70/70 (100%) (user reported: "all answers correct")
-- Domain scores (no domain <70%): user reported all correct; per-domain breakdown not exported/provided
-- Gate: >=80% and no domain <70% ? YES (user reported; no score export screenshot in repo)
+- Score: 70/70 (100%) (scored by `npx tsx work/score.ts mock-b/answers.md mock-b/my_answer.md`)
+- Domain scores (no domain <70%): all 7 domains 100% (see `work/mock-b-score.json`)
+- Gate: >=80% and no domain <70% ? YES
