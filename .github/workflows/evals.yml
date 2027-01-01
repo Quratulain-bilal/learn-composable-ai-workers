@@ -46,7 +46,7 @@ jobs:
           cache: npm
           cache-dependency-path: ${{ matrix.step }}/package-lock.json
 
-      - run: npm ci --prefer-offline
+      - run: npm ci --prefer-offline --legacy-peer-deps
 
       - name: run the golden cases from recorded answers
         run: npm run evals

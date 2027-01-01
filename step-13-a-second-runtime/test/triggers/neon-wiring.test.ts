@@ -80,27 +80,56 @@ describe("NeonLeaseStore", () => {
   });
 });
 
+import { neonHttpQuery } from "../../src/neon/http-sql";
+
 describe("neonTenantSql", () => {
-  it("passes a statement through when its first parameter is the tenant", async () => {
-    const { sql, calls } = recorder([[{ n: 1 }]]);
+  it("sends set_config(..., true) and the query in ONE Neon HTTP transaction request", async () => {
+    const requests: Array<{ url: string; body: unknown }> = [];
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requests.push({ url: String(input), body: JSON.parse(String(init?.body ?? "{}")) });
+      return new Response(
+        JSON.stringify({ results: [{ rows: [{ set_config: "org:sunrise-bakery" }] }, { rows: [{ n: 1 }] }] }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    }) as typeof fetch;
+    try {
+      const tenant = neonTenantSql(neonHttpQuery("postgres://ep-demo.example.test/neondb"));
+      const rows = await tenant("org:sunrise-bakery", (query) =>
+        query("select count(*) as n from event_keys where org_id = $1", ["org:sunrise-bakery"]),
+      );
+      expect(rows).toEqual([{ n: 1 }]);
+      expect(requests).toHaveLength(1);
+      expect(requests[0]?.body).toEqual({
+        queries: [
+          { query: "SELECT set_config('app.current_company_id', $1, true)", params: ["org:sunrise-bakery"] },
+          { query: "select count(*) as n from event_keys where org_id = $1", params: ["org:sunrise-bakery"] },
+        ],
+      });
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("passes a statement through when its first parameter is the tenant (fake executor)", async () => {
+    const { sql, calls } = recorder([[], [{ n: 1 }]]);
     const tenant = neonTenantSql(sql);
     const rows = await tenant("org:sunrise-bakery", (query) =>
       query("select count(*) as n from event_keys where org_id = $1", ["org:sunrise-bakery"]),
     );
     expect(rows).toEqual([{ n: 1 }]);
     expect(calls).toHaveLength(2);
-    // The company is set for the transaction before any row is read.
-    expect(calls[0]?.text).toBe("SELECT set_config('app.current_company_id', $1, true)");
+    expect(calls[0]?.text).toContain("set_config('app.current_company_id', $1, true)");
     expect(calls[0]?.params).toEqual(["org:sunrise-bakery"]);
-    expect(calls[1]?.params).toEqual(["org:sunrise-bakery"]);
   });
 
   it("fails closed when a statement arrives unscoped", async () => {
-    const { sql } = recorder([[]]);
+    const { sql, calls } = recorder([[]]);
     const tenant = neonTenantSql(sql);
     await expect(
       tenant("org:sunrise-bakery", (query) => query("delete from tasks", [])),
     ).rejects.toThrow("statement not scoped to the tenant");
+    expect(calls).toHaveLength(0);
   });
 
   it("refuses a tenant that is not an org from identity", async () => {
