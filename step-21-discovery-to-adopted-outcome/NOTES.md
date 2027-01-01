@@ -44,6 +44,7 @@ Design-call commit: *Git disclosure (honest):* the Step 21 design call (primary 
 ## Actual sequence (honest)
 - Technical contract/results/report artifacts were drafted in the workspace as a case-pack simulation package.
 - Real-people role-play (Annie as Sana, Shan as Faraz) was conducted later on 2026-12-31 evening PKT using `field/ROLE-PLAY-CARDS.md`; Claude did not play a stakeholder.
+- Honest sequence: contract/results artifact files carry earlier simulation-package timestamps (2026-12-31T02:00:00Z/02:30:00Z) from the drafted package; the real Annie/Shan role-play happened later that evening PKT. We did not backdate or rewrite artifacts to pretend interviews happened before those timestamps.
 - Role-play evidence was then recorded into DISCOVERY/NOTES/ROLE-PLAY-CONVERSATIONS. The readout video link was added after recording.
 - Zeeshan Shah tested step 20 handover (did not build the worker). Step 21 agent-assisted build was user-directed in this workspace.
 
