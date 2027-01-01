@@ -1,5 +1,8 @@
 # NOTES - Step 22
 
+Route: On my own
+Hours: in class 0 · at home 4 · total 4
+
 ## Status
 - Mock A: completed (see `work/sittings.md`). Score 68/70 (97.14%), 88 minutes, closed-book.
 - Mock B: NOT taken yet. Gate requires >=2 day gap after Mock A and Mock B >=80% with no domain below 70%. Earliest eligible date: 2027-01-02.
@@ -19,3 +22,9 @@
 
 ## Honest note
 - No Mock B sitting fabricated. Mock B will be taken only after the required gap with real timed answers.
+
+## Reflection
+
+- What I learned: Mapping all 38 PCSF-P objectives back to real code and evidence in my fork made the boundary rules concrete — especially that a worker needs its own principal and code-enforced budget (Domain 4.3), and that a browser allow-list only restricts destinations while every submit still requires `authorize` plus a revision-bound approval (Domain 6.5).
+- What was hard, and how I got past it: Spotting subtle traps under timed closed-book conditions (like Q55 and Q68 in Mock A) where an option sounds operationally convenient but weakens a code rail; writing my own miss causes and revision explanations without AI helped lock in the exact mechanism behind each rule.
+- What I will learn next on my own: After sitting Mock B on or after 2027-01-02 (respecting the required spacing gap), I will review any remaining weak domains, finalize the booking decision in `work/booking.md`, and keep drilling real-world failure modes before the PCSF-P exam.
