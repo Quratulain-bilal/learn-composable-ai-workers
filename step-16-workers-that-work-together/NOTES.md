@@ -62,7 +62,7 @@ npm run evals
   - span 2 (`bricks-step-16-handoffs` queue consumer): load durable handoff/task record; verify tenant + receiver allowlist; reload current revision; run receiver `authorize`
   - span 3 (`close-desk`, receiver): execute real action -> task record updated (status:"handoff:close-desk:completed", ownerWorker:"close-desk", recordRevision:"rev-1"); handoff record marked completed
   - duplicate delivery of same handoffId => idempotent no-op; stale revision => stale_revision refusal; cross-tenant => refusal
-- Deploy: `bricks-step-16-worker` https://bricks-step-16-worker.annashah.workers.dev (`/healthz` ok). Cron trigger limit 10072 (worker/workflows deployed).
+- Deploy (2027-01-01): `npm run deploy` (cf deploy) PASS. Uploaded/deployed `bricks-step-16-worker` with `HANDOFF_STORE` (HandoffStoreDO, created) + HandoffWorkflow. `https://bricks-step-16-worker.annashah.workers.dev/healthz` => `{"ok":true}`. Cron schedules partial fail due account limit 10072 (worker/workflows deployed).
 
 ## Reflection
 
