@@ -1,6 +1,7 @@
 # Step 19 notes: Get Paid and Pay Through Agents
 
-Workers: `bricks-step-19-worker` https://bricks-step-19-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-19-sources`). Cron trigger limit 10072 (worker/workflows deployed). Test mode / simulation only.
+Workers: `bricks-step-19-worker` https://bricks-step-19-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-19-sources`). Cron trigger limit 10072 (worker/workflows deployed).
+- 2027-01-01 redeploy: typecheck PASS, deploy PASS (worker uploaded), `/healthz` => {"ok":true}. Wiring fix deployed (partner/commerce routes + server-side verification). Cron schedule limit 10072 unchanged. Test mode / simulation only.
 Resources: Worker `bricks-step-19-worker`, `commerce/sunrise-bakery.yaml`, stand-in test payment rail; Neon branch `bricks-step-19`
 Runtime: first = pi-durable (Sunrise Bakery) · second = openai-agents (Crescent Sweets canary)
 Route: On my own
