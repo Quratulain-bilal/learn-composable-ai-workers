@@ -25,6 +25,10 @@ npx tsx scripts/release-memory.ts --name ledger-desk-memories --version 2 --tena
 
 ## Evidence
 
+- 2027-01-01: `npm test` PASS (Test Files 144 passed | 3 skipped (147); Tests 1445 passed | 3 skipped (1448), 299.99s).
+- 2027-01-01: `npm run deploy` blocked by Cloudflare free-account DO namespace limit 10067 (100 per account). No fake live URL.
+
+
 - `npm run typecheck` — PASS (this run).
 - `npx vitest run test/contract/memory.test.ts test/memory/recall.test.ts test/memory/runtime-wiring.test.ts test/tools.test.ts` — 4 files, 40 tests PASS (cross-tenant constructor rejection, cross-tenant set isolation, expired-inside-set, timezone-aware expiry, suspended/unconfirmed-inside-set, rollback v2->v1 pinned content, release refuses overwrite + cross-tenant name reuse, executeTool runtime wiring).
 - Full suite verified: 143 files / 1431 tests PASS, 3 skipped; targeted memory suite 4 files / 40 tests PASS.
