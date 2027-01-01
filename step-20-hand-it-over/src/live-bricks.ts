@@ -140,13 +140,13 @@ export const liveCommerceService = loadCommerceService();
 
 let stopStoreAttached = false;
 export async function ensureStopStore(env: Record<string, unknown> = {}): Promise<void> {
-  if (stopStoreAttached) return;
-  const ns = (env as any).STOP_STORE as DurableObjectNamespace | undefined;
-  if (ns) {
+  const ns = (env as { STOP_STORE?: DurableObjectNamespace }).STOP_STORE;
+  if (ns && !stopStoreAttached) {
     liveStopService.attachStore(new DurableStopStore(ns as never));
-    await liveStopService.hydrate();
+    stopStoreAttached = true;
   }
-  stopStoreAttached = true;
+  // Always hydrate from StopStoreDO so every Worker isolate sees the latest stop state.
+  await liveStopService.hydrate();
 }
 
 /**
@@ -166,15 +166,18 @@ export function resolveVerifiedHandoffOrg(
  * switch (fail-closed), verified tenant, allowed receiver worker, and autonomy
  * ledger before any handoff executes.
  */
-export async function authorizeLiveHandoff(handoff: {
-  tenant: { orgId: string; dutyId?: string };
-  toWorker: string;
-  kind: string;
-  action?: string;
-  handoffId?: string;
-  taskId?: string;
-}): Promise<{ allow: boolean; reason?: string }> {
-  await ensureStopStore();
+export async function authorizeLiveHandoff(
+  handoff: {
+    tenant: { orgId: string; dutyId?: string };
+    toWorker: string;
+    kind: string;
+    action?: string;
+    handoffId?: string;
+    taskId?: string;
+  },
+  env: Record<string, unknown> = {},
+): Promise<{ allow: boolean; reason?: string }> {
+  await ensureStopStore(env);
   const orgId = handoff.tenant.orgId;
   const receiverWorker = handoff.toWorker;
   const action = handoff.action ?? handoff.kind;
@@ -239,8 +242,9 @@ export async function handleLiveA2A(
       return Response.json({ ok: false, reason: stopCheck.reason, held: true }, { status: 503 });
     }
     // Resolve partner secrets from env (real secret), not from the public secretRef name.
-    const svc = new PartnerService(livePartnerRegistry, PARTNER_DUTIES, partnerSecretsFromEnv(env));
-    const res = svc.receiveInbound(body as never);
+    // Reuse singleton livePartnerService so duplicate checks and daily rate limits persist.
+    livePartnerService.setSecrets(partnerSecretsFromEnv(env));
+    const res = livePartnerService.receiveInbound(body as never);
     return Response.json(res, { status: res.ok ? 200 : 403 });
   }
   return null;

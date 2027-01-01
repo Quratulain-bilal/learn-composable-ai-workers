@@ -8,7 +8,7 @@ Hours: in class 0 · at home 4 · total 4
 - Mock B: NOT taken yet. Gate requires >=2 day gap after Mock A and Mock B >=80% with no domain below 70%. Earliest eligible date: 2027-01-02.
 
 ## Domain scores (Mock A)
-- See `work/sittings.md` domain table (filled from mock-a/answers.md domain mapping).
+- Total recorded in `work/sittings.md`: 68/70 (97.14%); full per-domain breakdown was not logged for Mock A (only the 2 missed questions in Domain 4.3 and Domain 6.5 are logged in `work/missed-a.md`). Mock B will record full per-domain scores in `work/sittings.md`.
 
 ## Miss causes (Mock A)
 - Q55 (Domain 4.3): confused worker identity/budget enforcement; picked inbox-sharing option. Lesson: worker needs own principal/address and budget enforced in code.

@@ -1,7 +1,7 @@
 # Step 13 notes: A Second Runtime
 
-Workers: `bricks-step-13-worker` https://bricks-step-13-worker.umayaimanshah.workers.dev (`/healthz` ok). Cron trigger update failed due Workers Free 5-cron/account limit (code 10072); worker/workflows deployed.
-Resources: Neon branch `bricks-step-13` (from `bricks-step-12`) — fill in after deploy
+Workers: `bricks-step-13-worker` https://bricks-step-13-worker.nimratrimzi.workers.dev (live — deployed 2027-01-01 with 9 Durable Objects and 2 Workflows; startup 281 ms; cron schedule update hit Workers Free 5-cron/account limit code 10072)
+Resources: Worker `bricks-step-13-worker` (9 DOs, 2 Workflows, binding `AI`); Neon branch `bricks-step-13` (from `bricks-step-12`)
 Runtime: first = pi-durable; second = openai-agents
 Route: On my own
 Hours: in class 0 · at home 10 · total 10

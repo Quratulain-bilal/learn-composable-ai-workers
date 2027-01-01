@@ -19,8 +19,12 @@ export class PartnerService {
   constructor(
     private readonly registry: PartnerRegistry,
     private readonly duties: Record<string, string[]>,
-    private readonly secrets: Record<string, string> = {},
+    private secrets: Record<string, string> = {},
   ) {}
+
+  setSecrets(secrets: Record<string, string>): void {
+    this.secrets = secrets;
+  }
 
   receiveInbound(req: InboundRequest) {
     const contract = this.registry.get(req.companyId, req.partnerId);

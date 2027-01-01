@@ -619,6 +619,45 @@ export default {
     }
 
 
+    // Step 16: authenticated live handoff sender + receiver route (fail-closed).
+    if (url.pathname === "/api/handoff" && request.method === "POST") {
+      const expectedSecret = env.WEBHOOK_SECRET;
+      const auth = request.headers.get("authorization") ?? "";
+      if (!expectedSecret || auth !== `Bearer ${expectedSecret}`) {
+        return Response.json({ ok: false, reason: "unauthorized" }, { status: 401 });
+      }
+      const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+      if (!body) return Response.json({ ok: false, reason: "invalid_json" }, { status: 400 });
+      const { HandoffService, MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
+      const VERIFIED_ORGS = new Set(["org:sunrise-bakery", "org:crescent-sweets", "org:shifa-physio"]);
+      const ALLOWED_WORKERS = new Set(["bills-worker", "close-desk", "verifier-worker"]);
+      const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
+      const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
+      const svc = new HandoffService(
+        store,
+        tasks,
+        async (h) => {
+          if (!VERIFIED_ORGS.has(h.tenant.orgId)) return { allow: false, reason: "unverified_tenant" };
+          if (!ALLOWED_WORKERS.has(h.toWorker)) return { allow: false, reason: "unknown_receiver_worker" };
+          return { allow: true };
+        },
+        () => new Date().toISOString(),
+      );
+      try {
+        const sent = await svc.send(body as never, { knownWorkers: [...ALLOWED_WORKERS] });
+        const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
+        const received = await svc.receive(body as never, {
+          expectedOrgId: existingTask?.orgId ?? (VERIFIED_ORGS.has(String((body.tenant as any)?.orgId ?? "")) ? String((body.tenant as any).orgId) : "__UNVERIFIED_ORG__"),
+          receiverWorker: String(body.toWorker ?? ""),
+          currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
+          execute: async () => ({ ok: true, result: { checklist_updated: true } }),
+        });
+        return Response.json({ ok: true, sent: sent.record.status, received }, { status: 200 });
+      } catch (err) {
+        return Response.json({ ok: false, reason: err instanceof Error ? err.message : "handoff_failed" }, { status: 400 });
+      }
+    }
+
     // --- OAuth for the MCP connector (the directories' requirement) ---
     if (url.pathname === "/.well-known/oauth-protected-resource") {
       return protectedResourceMetadata(request);

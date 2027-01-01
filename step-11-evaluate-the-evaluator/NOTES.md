@@ -1,7 +1,7 @@
 ﻿# Step 11 notes: Evaluate the Evaluator
 
-Workers: `bricks-step-11-worker` https://bricks-step-11-worker.umayaimanshah.workers.dev (`/healthz` ok). Cron trigger update failed due to Workers Free 5-cron/account limit (code 10072); worker code/workflows deployed.
-Resources: Neon branch `bricks-step-11` (from `bricks-step-10`) — fill in after deploy
+Workers: `bricks-step-11-worker` https://bricks-step-11-worker.nimratrimzi.workers.dev (live — deployed 2027-01-01 with 9 Durable Objects and 2 Workflows; startup 268 ms; cron schedule update hit Workers Free 5-cron/account limit code 10072)
+Resources: Worker `bricks-step-11-worker` (9 DOs, 2 Workflows, binding `AI`); Neon branch `bricks-step-11` (from `bricks-step-10`)
 Runtime: Pi Durable in a Cloudflare Durable Object (primary); OpenAI Agents SDK adapter present
 Route: On my own
 Hours: in class 0 · at home 10 · total 10

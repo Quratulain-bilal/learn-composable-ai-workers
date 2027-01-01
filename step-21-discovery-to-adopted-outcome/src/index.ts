@@ -54,6 +54,7 @@ import { handlePlansCheckout, handleStripeWebhook, plansPageHtml } from "./billi
 import { StripeBillingPort } from "./billing/stripe.ts";
 import { ReviewDraftDO } from "./screens/review-draft-do";
 import type { DutyRunDO } from "./triggers/duty-run-do";
+import { StopStoreDO } from "./stop/store-do";
 import type { DraftStore, ReviewDraft } from "./screens/draft";
 import { MemoryTaskStore, type TaskRecord, type TaskStore } from "./long-work/tasks";
 import { MemoryEventLog, MemoryEventQueue, publishCloseEvent, type EventLog } from "./long-work/events";
@@ -84,6 +85,7 @@ export { CoordinatorDO } from "./coordinator-do";
 export { ReviewDraftDO } from "./screens/review-draft-do";
 export { AuthStoreDO } from "./auth/store-do";
 export { DutyRunDO } from "./triggers/duty-run-do";
+export { StopStoreDO } from "./stop/store-do";
 
 type WorkflowBinding = {
   create: (options: { id: string; params?: unknown }) => Promise<{ id: string; status?: string }>;
@@ -111,6 +113,8 @@ type Env = {
   BRIEF_STORE?: DurableObjectNamespace<BriefDO>;
   /** A duty run waiting for an approval on an alarm (step 6): one per run. */
   DUTY_RUN?: DurableObjectNamespace<DutyRunDO>;
+  /** Durable stop switch + held wakes (step 20), survives restart. */
+  STOP_STORE?: DurableObjectNamespace<StopStoreDO>;
   /** WhatsApp Cloud API for delivering the brief (step 42); all optional. */
   WHATSAPP_ACCESS_TOKEN?: string;
   WHATSAPP_PHONE_ID?: string;
@@ -615,7 +619,7 @@ export default {
     }
 
 
-    // Step 17-21 live bricks: A2A partner endpoint, commerce webhook, runtime capabilities.
+    // Step 17-20 live bricks: A2A partner endpoint, commerce webhook, runtime capabilities.
     if (url.pathname === "/.well-known/agent-card.json" || url.pathname === "/a2a") {
       const { handleLiveA2A } = await import("./live-bricks");
       const res = await handleLiveA2A(request, env as unknown as Record<string, string | undefined>);
@@ -629,6 +633,40 @@ export default {
     if (url.pathname === "/api/runtime/capabilities" && request.method === "GET") {
       const { liveRuntimeCapabilities } = await import("./live-bricks");
       return liveRuntimeCapabilities();
+    }
+
+    // Stop/resume control plane (step 20): no redeploy/file edit needed.
+    if ((url.pathname === "/api/stop" || url.pathname === "/api/resume") && request.method === "POST") {
+      const { liveStopService, ensureStopStore } = await import("./live-bricks");
+      await ensureStopStore(env as unknown as Record<string, unknown>);
+      const secret = request.headers.get("x-admin-secret") ?? "";
+      const expected = env.WEBHOOK_SECRET ?? "";
+      if (!expected || secret !== expected) {
+        return Response.json({ ok: false, reason: "unauthorized" }, { status: 401 });
+      }
+      const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+      if (!body) return Response.json({ ok: false, reason: "invalid_json" }, { status: 400 });
+      const companyId = String(body.companyId ?? "");
+      const workerId = String(body.workerId ?? "bills-worker");
+      const by = String(body.by ?? "admin");
+      const at = new Date().toISOString();
+      try {
+        if (url.pathname === "/api/stop") {
+          const res = await liveStopService.stop(companyId, workerId, by, at, typeof body.reason === "string" ? body.reason : undefined);
+          return Response.json({ ok: true, ...res });
+        }
+        const res = await liveStopService.resume(companyId, workerId, by, at);
+        return Response.json({ ok: true, ...res });
+      } catch (err) {
+        return Response.json({ ok: false, reason: err instanceof Error ? err.message : "stop_error" }, { status: 400 });
+      }
+    }
+    if (url.pathname === "/api/stop/status" && request.method === "GET") {
+      const { liveStopService, ensureStopStore } = await import("./live-bricks");
+      await ensureStopStore(env as unknown as Record<string, unknown>);
+      const companyId = url.searchParams.get("companyId") ?? "";
+      const workerId = url.searchParams.get("workerId") ?? "bills-worker";
+      return Response.json({ companyId, workerId, stopped: liveStopService.isStopped(companyId, workerId), held: liveStopService.listHeld(companyId, workerId) });
     }
 
     // --- OAuth for the MCP connector (the directories' requirement) ---
@@ -1190,6 +1228,10 @@ export default {
 
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const now = new Date();
+    const { liveStopService, ensureStopStore } = await import("./live-bricks");
+    await ensureStopStore(env as unknown as Record<string, unknown>);
+    const isStopped = (companyId: string, workerId = "bills-worker") =>
+      liveStopService.isStopped(companyId, workerId);
     // Weekly metrics brief (step 42, Monday 07:00): built, stored and delivered
     // without me. Missing numbers are named as missing, never guessed.
     if (controller.cron === "0 7 * * 1") {
@@ -1262,6 +1304,11 @@ export default {
     // Weekly outreach draft (step 41, Monday 08:00): drafts only, never sends;
     // the founder approves the batch before anything goes out.
     if (controller.cron === "0 8 * * 1") {
+      const stopped = parseCompanies(env.CLOSE_COMPANIES).filter((c) => isStopped(c.companyId, "outreach-worker"));
+      if (stopped.length > 0) {
+        console.log("outreach cron skipped (stop switch)", stopped.map((c) => c.companyId).join(","));
+        return;
+      }
       if (env.OUTREACH_STORE) {
         const outreach = new OutreachClient(env.OUTREACH_STORE);
         const batch = await outreach.draft(now.toISOString().slice(0, 10));
@@ -1279,7 +1326,13 @@ export default {
     // memory â€” the expert approves that, separately.
     if (controller.cron === "0 9 * * 1") {
       if (!env.DREAM) return;
-      const companies = parseCompanies(env.CLOSE_COMPANIES);
+      const companies = parseCompanies(env.CLOSE_COMPANIES).filter((c) => {
+        if (isStopped(c.companyId, "bills-worker")) {
+          console.log("dream cron skipped (stop switch)", c.companyId);
+          return false;
+        }
+        return true;
+      });
       const day = now.toISOString().slice(0, 10).replace(/-/g, "");
       let started = 0;
       for (const c of companies) {
@@ -1313,6 +1366,10 @@ export default {
     // Paid check before a process start (step 37): a company without an
     // active plan is skipped, reads are unaffected.
     const allowed = companies.filter((c) => {
+      if (isStopped(c.companyId, "bills-worker")) {
+        console.log("monthly-close cron skipped (stop switch)", c.companyId);
+        return false;
+      }
       const check = checkPaid(
         planFor(c.companyId),
         "start_work",
@@ -1343,20 +1400,22 @@ export default {
   // The queue intake (step 6): dedupe and the lease run before anything
   // else. A throw leaves the batch unacked, and the retry after the lease
   // expires finishes the work once instead of doing it twice.
-  async queue(batch: MessageBatch<QueueMessage | any>): Promise<void> {
+  async queue(batch: MessageBatch<QueueMessage | any>, env?: Env): Promise<void> {
+    const envRecord = (env ?? {}) as unknown as Record<string, unknown>;
+    const { ensureStopStore, liveStopService, authorizeLiveHandoff, resolveVerifiedHandoffOrg } = await import("./live-bricks");
+    await ensureStopStore(envRecord);
     for (const message of batch.messages) {
       const body: any = message.body;
-      // Step 16-21: handoff queue messages routed with real authorization, verified tenant, and stop switch.
+      // Step 16-20: handoff queue messages routed with real authorization, verified tenant, and stop switch.
       if (body && body.version === "handoff.v1" && body.handoffId && body.toWorker) {
         const { handleHandoffQueueBatch } = await import("./handoffs/queue-consumer");
         const { MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
-        const { authorizeLiveHandoff, resolveVerifiedHandoffOrg } = await import("./live-bricks");
         const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
         const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
         const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
         await handleHandoffQueueBatch({ messages: [message as any] }, {
           store, tasks,
-          authorize: (h) => authorizeLiveHandoff(h),
+          authorize: (h) => authorizeLiveHandoff(h, envRecord),
           expectedOrgId: (orgId) => resolveVerifiedHandoffOrg(orgId, existingTask?.orgId),
           currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
           execute: async () => ({ ok: true, result: { checklist_updated: true } }),
@@ -1364,10 +1423,9 @@ export default {
         });
         continue;
       }
-      // Step 20-21: check global stop switch before processing any queued source event.
-      const { liveStopService } = await import("./live-bricks");
+      // Step 20: check global stop switch before processing any queued source event.
       const qOrg = typeof body?.orgId === "string" ? body.orgId : "org:sunrise-bakery";
-      const wakeCheck = liveStopService.intakeWake({
+      const wakeCheck = await liveStopService.intakeWake({
         id: String(body?.eventId ?? message.id ?? "queue-evt"),
         companyId: qOrg,
         workerId: "bills-worker",

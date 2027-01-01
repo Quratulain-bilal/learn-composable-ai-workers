@@ -42,7 +42,7 @@ describe("computer eval suite", () => {
             reg.stop({ orgId:"org:sunrise-bakery", now:"2027-03-03T10:15:00Z", reason:"duty-end" });
             const res = reg.reconcile({ orgId:"org:sunrise-bakery", billedMinutesFromProvider:20 });
             expect(res.ok).toBe(false);
-            expect(String(res.item ?? "")).toContain ? true : expect(String(res.item ?? "")).toBeTruthy();
+            expect(String(res.item ?? "")).toBeTruthy();
             // message should indicate difference
             expect((res.ours !== res.theirs)).toBe(true);
           } else throw new Error("unknown machine scenario " + c.scenario);

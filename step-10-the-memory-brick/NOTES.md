@@ -1,7 +1,7 @@
 # Step 10 notes: The Memory Brick
 
-Workers: `bricks-step-10-worker` https://bricks-step-10-worker.umayaimanshah.workers.dev (`/healthz` ok). `bricks-step-10-sources` not deployed in this pass. Cron trigger update failed due to Workers Free 5-cron/account limit (code 10072); worker code/workflows deployed.
-Resources: Neon branch `bricks-step-10` (from `bricks-step-09`); deploy hit Cloudflare free-plan DO namespace limit 10067 (see Evidence)
+Workers: `bricks-step-10-worker` https://bricks-step-10-worker.nimratrimzi.workers.dev (live — deployed cleanly with 9 Durable Objects, 2 Workflows, and all 5 cron triggers; startup 431 ms)
+Resources: Worker `bricks-step-10-worker` (DOs: `AuthStoreDO`, `BriefDO`, `CaseFileDO`, `CoordinatorDO`, `OAuthStoreDO`, `OutreachDO`, `PiWorker`, `ReviewDraftDO`, `SdkWorker`; Workflows: `bricks-step-10-monthly-close`, `bricks-step-10-dream`; binding `AI`); Neon branch `bricks-step-10` (from `bricks-step-09`)
 Runtime: Pi Durable in a Cloudflare Durable Object (primary); OpenAI Agents SDK adapter present
 Route: On my own
 Hours: in class 0 · at home 10 · total 10
@@ -26,7 +26,7 @@ npx tsx scripts/release-memory.ts --name ledger-desk-memories --version 2 --tena
 ## Evidence
 
 - 2027-01-01: `npm test` PASS (Test Files 144 passed | 3 skipped (147); Tests 1445 passed | 3 skipped (1448), 299.99s).
-- 2027-01-01: `npm run deploy` blocked by Cloudflare free-account DO namespace limit 10067 (100 per account). No fake live URL.
+- 2027-01-01: Deployed live to `https://bricks-step-10-worker.nimratrimzi.workers.dev` (Version ID `d809e595-f361-46ca-9300-6787912e2ce0`, 9 DOs, 2 Workflows, 5 cron triggers).
 
 
 - `npm run typecheck` — PASS (this run).

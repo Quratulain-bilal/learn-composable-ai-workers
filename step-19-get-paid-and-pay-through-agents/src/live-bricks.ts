@@ -64,6 +64,7 @@ function loadCommerceService(): CommerceService | null {
 }
 
 export const livePartnerRegistry = loadPartnerRegistry();
+export const livePartnerService = new PartnerService(livePartnerRegistry, PARTNER_DUTIES);
 export const liveCommerceService = loadCommerceService();
 
 export async function handleLiveA2A(
@@ -78,8 +79,8 @@ export async function handleLiveA2A(
   if (url.pathname === "/a2a" && request.method === "POST") {
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body) return Response.json({ ok: false, reason: "invalid_json" }, { status: 400 });
-    const svc = new PartnerService(livePartnerRegistry, PARTNER_DUTIES, partnerSecretsFromEnv(env));
-    const res = svc.receiveInbound(body as never);
+    livePartnerService.setSecrets(partnerSecretsFromEnv(env));
+    const res = livePartnerService.receiveInbound(body as never);
     return Response.json(res, { status: res.ok ? 200 : 403 });
   }
   return null;

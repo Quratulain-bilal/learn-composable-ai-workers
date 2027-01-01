@@ -1400,20 +1400,22 @@ export default {
   // The queue intake (step 6): dedupe and the lease run before anything
   // else. A throw leaves the batch unacked, and the retry after the lease
   // expires finishes the work once instead of doing it twice.
-  async queue(batch: MessageBatch<QueueMessage | any>): Promise<void> {
+  async queue(batch: MessageBatch<QueueMessage | any>, env?: Env): Promise<void> {
+    const envRecord = (env ?? {}) as unknown as Record<string, unknown>;
+    const { ensureStopStore, liveStopService, authorizeLiveHandoff, resolveVerifiedHandoffOrg } = await import("./live-bricks");
+    await ensureStopStore(envRecord);
     for (const message of batch.messages) {
       const body: any = message.body;
       // Step 16-20: handoff queue messages routed with real authorization, verified tenant, and stop switch.
       if (body && body.version === "handoff.v1" && body.handoffId && body.toWorker) {
         const { handleHandoffQueueBatch } = await import("./handoffs/queue-consumer");
         const { MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
-        const { authorizeLiveHandoff, resolveVerifiedHandoffOrg } = await import("./live-bricks");
         const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
         const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
         const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
         await handleHandoffQueueBatch({ messages: [message as any] }, {
           store, tasks,
-          authorize: (h) => authorizeLiveHandoff(h),
+          authorize: (h) => authorizeLiveHandoff(h, envRecord),
           expectedOrgId: (orgId) => resolveVerifiedHandoffOrg(orgId, existingTask?.orgId),
           currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
           execute: async () => ({ ok: true, result: { checklist_updated: true } }),
@@ -1422,7 +1424,6 @@ export default {
         continue;
       }
       // Step 20: check global stop switch before processing any queued source event.
-      const { liveStopService } = await import("./live-bricks");
       const qOrg = typeof body?.orgId === "string" ? body.orgId : "org:sunrise-bakery";
       const wakeCheck = await liveStopService.intakeWake({
         id: String(body?.eventId ?? message.id ?? "queue-evt"),

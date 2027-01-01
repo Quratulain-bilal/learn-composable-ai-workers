@@ -4,7 +4,18 @@ const store = new MemoryHandoffStore();
 const tasks = new MemoryTaskStore();
 await tasks.seed({ taskId:"task-mf2291", orgId:"org:sunrise-bakery", recordRevision:"rev-1", ownerWorker:"bills-worker", budgetRemainingUsd: 1 });
 
-const svc = new HandoffService(store, tasks, async () => ({ allow: true }), () => "2027-03-03T10:30:05Z");
+const VERIFIED_ORGS = new Set(["org:sunrise-bakery", "org:crescent-sweets", "org:shifa-physio"]);
+const ALLOWED_WORKERS = new Set(["bills-worker", "close-desk", "verifier-worker"]);
+const svc = new HandoffService(
+  store,
+  tasks,
+  async (h) => {
+    if (!VERIFIED_ORGS.has(h.tenant.orgId)) return { allow: false, reason: "unverified_tenant" };
+    if (!ALLOWED_WORKERS.has(h.toWorker)) return { allow: false, reason: "unknown_receiver_worker" };
+    return { allow: true };
+  },
+  () => "2027-03-03T10:30:05Z",
+);
 const handoff = {
   version:"handoff.v1" as const,
   handoffId:"h-mf2291-001",

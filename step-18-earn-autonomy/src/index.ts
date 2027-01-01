@@ -1351,6 +1351,18 @@ export default {
           authorize: async (h) => {
             if (!VERIFIED_ORGS.has(h.tenant.orgId)) return { allow: false, reason: "unverified_tenant" };
             if (!ALLOWED_WORKERS.has(h.toWorker)) return { allow: false, reason: "unknown_receiver_worker" };
+            const { liveAutonomyService } = await import("./live-bricks");
+            if (liveAutonomyService && h.tenant.orgId === "org:sunrise-bakery") {
+              const rung = liveAutonomyService.authorize(
+                h.tenant.orgId,
+                h.toWorker,
+                h.tenant.dutyId ?? "keep-close-moving",
+                h.action ?? h.kind,
+                "execute_with_approval",
+                "draft",
+              );
+              if (!rung.allow) return { allow: false, reason: rung.reason };
+            }
             return { allow: true };
           },
           expectedOrgId: (orgId) => existingTask?.orgId ?? (VERIFIED_ORGS.has(orgId) ? orgId : "__UNVERIFIED_ORG__"),

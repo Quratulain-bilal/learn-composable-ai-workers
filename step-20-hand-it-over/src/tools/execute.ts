@@ -205,8 +205,16 @@ async function runToolCall(
 
   // Tenant wall: no tool argument may name a company. The company is only
   // ctx.companyId from the session-resolved TenantContext (step 20).
-  // Step 20: global stop switch (fail-closed) checked before every tool action.
-  const { liveStopService } = await import("../live-bricks");
+  // Step 20: global stop switch (fail-closed) hydrated from StopStoreDO before every tool action.
+  const { liveStopService, ensureStopStore } = await import("../live-bricks");
+  let cfEnv: Record<string, unknown> = {};
+  try {
+    const cw = await import("cloudflare:workers");
+    cfEnv = (cw.env ?? {}) as Record<string, unknown>;
+  } catch {
+    // non-worker unit test environment
+  }
+  await ensureStopStore(cfEnv);
   const stopDecision = liveStopService.authorizeAction(ctx.companyId, "bills-worker", name);
   if (!stopDecision.allow) {
     return {
