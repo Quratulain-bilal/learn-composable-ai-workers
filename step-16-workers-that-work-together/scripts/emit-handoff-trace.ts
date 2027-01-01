@@ -1,4 +1,5 @@
 import { HandoffService, MemoryHandoffStore, MemoryTaskStore } from "../src/handoffs/service";
+import { executeRealHandoff } from "../src/durable-brick-stores";
 
 const store = new MemoryHandoffStore();
 const tasks = new MemoryTaskStore();
@@ -40,9 +41,6 @@ const received = await svc.receive(handoff, {
   expectedOrgId:"org:sunrise-bakery",
   receiverWorker:"close-desk",
   currentRevision: async () => "rev-1",
-  execute: async (h:any) => {
-    await tasks.put(h.taskId, { status:`handoff:${h.toWorker}:completed`, ownerWorker:h.toWorker, recordRevision:h.recordRevision, orgId:h.tenant.orgId });
-    return { ok:true, result:{ checklist_updated:true, taskId:h.taskId, toWorker:h.toWorker } };
-  },
+  execute: (h) => executeRealHandoff(h, tasks, () => "2027-03-03T10:30:05Z"),
 });
 console.log(JSON.stringify({ traceparent: handoff.traceparent, sent: sent.record.status, received: received.status, task: await tasks.get("task-mf2291"), handoff: await store.get("h-mf2291-001") }, null, 2));

@@ -90,4 +90,30 @@ export class CoordinatorDO extends DurableObject<CoordinatorDOEnv> {
     const c = await this.load();
     return c.snapshot(companyId, period);
   }
+
+  /**
+   * Durable SQLite KV surface for brick state (`brick-durable-store` instance):
+   * persists handoff records, handoff task checklists, and A2A partner dedupe /
+   * daily rate-limit counters across Worker restarts.
+   */
+  override async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/kv") {
+      const key = url.searchParams.get("key") ?? "";
+      const val = (await this.ctx.storage.get(key)) ?? null;
+      return Response.json({ value: val });
+    }
+    if (request.method === "PUT" && url.pathname === "/kv") {
+      const key = url.searchParams.get("key") ?? "";
+      const body = (await request.json()) as { value: unknown };
+      await this.ctx.storage.put(key, body.value);
+      return Response.json({ ok: true });
+    }
+    if (request.method === "GET" && url.pathname === "/kv-list") {
+      const prefix = url.searchParams.get("prefix") ?? "";
+      const entries = await this.ctx.storage.list({ prefix });
+      return Response.json({ values: [...entries.values()] });
+    }
+    return new Response("not found", { status: 404 });
+  }
 }

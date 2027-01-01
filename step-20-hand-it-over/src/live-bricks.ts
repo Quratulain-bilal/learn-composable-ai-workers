@@ -242,9 +242,13 @@ export async function handleLiveA2A(
       return Response.json({ ok: false, reason: stopCheck.reason, held: true }, { status: 503 });
     }
     // Resolve partner secrets from env (real secret), not from the public secretRef name.
-    // Reuse singleton livePartnerService so duplicate checks and daily rate limits persist.
+    // Hydrate and persist seen message IDs and daily counts in Durable Object storage across restarts.
+    const { loadDurablePartnerState, saveDurablePartnerState } = await import("./durable-brick-stores");
+    const envObj = env as unknown as Record<string, unknown>;
+    livePartnerService.importState(await loadDurablePartnerState(envObj));
     livePartnerService.setSecrets(partnerSecretsFromEnv(env));
     const res = livePartnerService.receiveInbound(body as never);
+    await saveDurablePartnerState(envObj, livePartnerService.exportState());
     return Response.json(res, { status: res.ok ? 200 : 403 });
   }
   return null;

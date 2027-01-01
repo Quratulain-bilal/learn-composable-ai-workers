@@ -1343,17 +1343,18 @@ export default {
   // The queue intake (step 6): dedupe and the lease run before anything
   // else. A throw leaves the batch unacked, and the retry after the lease
   // expires finishes the work once instead of doing it twice.
-  async queue(batch: MessageBatch<QueueMessage | any>): Promise<void> {
+  async queue(batch: MessageBatch<QueueMessage | any>, env?: Env): Promise<void> {
+    const envRecord = (env ?? {}) as unknown as Record<string, unknown>;
     for (const message of batch.messages) {
       const body: any = message.body;
-      // Step 16-19: handoff queue messages routed with verified tenant and real receiver authorization.
+      // Step 16-19: handoff queue messages routed with durable store, verified tenant, and real receiver authorization.
       if (body && body.version === "handoff.v1" && body.handoffId && body.toWorker) {
         const { handleHandoffQueueBatch } = await import("./handoffs/queue-consumer");
-        const { MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
+        const { handoffStoresFor, executeRealHandoff } = await import("./durable-brick-stores");
         const VERIFIED_ORGS = new Set(["org:sunrise-bakery", "org:crescent-sweets", "org:shifa-physio"]);
         const ALLOWED_WORKERS = new Set(["bills-worker", "close-desk", "verifier-worker"]);
-        const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
-        const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
+        const claimedOrg = typeof body.tenant?.orgId === "string" ? body.tenant.orgId : "global";
+        const { store, tasks } = await handoffStoresFor(envRecord, claimedOrg);
         const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
         await handleHandoffQueueBatch({ messages: [message as any] }, {
           store, tasks,
@@ -1364,7 +1365,7 @@ export default {
           },
           expectedOrgId: (orgId) => existingTask?.orgId ?? (VERIFIED_ORGS.has(orgId) ? orgId : "__UNVERIFIED_ORG__"),
           currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
-          execute: async () => ({ ok: true, result: { checklist_updated: true } }),
+          execute: (h) => executeRealHandoff(h, tasks),
           deadLetterAfter: 3,
         });
         continue;

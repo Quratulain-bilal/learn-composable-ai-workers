@@ -26,6 +26,26 @@ export class PartnerService {
     this.secrets = secrets;
   }
 
+  importState(state: { seen?: string[]; dailyCount?: Record<string, number> } | null): void {
+    if (!state) return;
+    if (Array.isArray(state.seen)) {
+      for (const k of state.seen) this.seen.add(k);
+    }
+    if (state.dailyCount && typeof state.dailyCount === "object") {
+      for (const [k, v] of Object.entries(state.dailyCount)) {
+        const cur = this.dailyCount.get(k) ?? 0;
+        if (typeof v === "number" && v > cur) this.dailyCount.set(k, v);
+      }
+    }
+  }
+
+  exportState(): { seen: string[]; dailyCount: Record<string, number> } {
+    return {
+      seen: [...this.seen],
+      dailyCount: Object.fromEntries(this.dailyCount.entries()),
+    };
+  }
+
   receiveInbound(req: InboundRequest) {
     const contract = this.registry.get(req.companyId, req.partnerId);
     if (!contract) return { ok:false as const, status: "rejected" as const, reason: "unknown_agent" };

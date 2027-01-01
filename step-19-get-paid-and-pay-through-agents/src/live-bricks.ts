@@ -79,8 +79,12 @@ export async function handleLiveA2A(
   if (url.pathname === "/a2a" && request.method === "POST") {
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body) return Response.json({ ok: false, reason: "invalid_json" }, { status: 400 });
+    const { loadDurablePartnerState, saveDurablePartnerState } = await import("./durable-brick-stores");
+    const envObj = env as unknown as Record<string, unknown>;
+    livePartnerService.importState(await loadDurablePartnerState(envObj));
     livePartnerService.setSecrets(partnerSecretsFromEnv(env));
     const res = livePartnerService.receiveInbound(body as never);
+    await saveDurablePartnerState(envObj, livePartnerService.exportState());
     return Response.json(res, { status: res.ok ? 200 : 403 });
   }
   return null;

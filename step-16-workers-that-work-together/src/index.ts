@@ -619,7 +619,7 @@ export default {
     }
 
 
-    // Step 16: authenticated live handoff sender + receiver route (fail-closed).
+    // Step 16: authenticated live handoff sender + receiver route backed by Durable Object storage.
     if (url.pathname === "/api/handoff" && request.method === "POST") {
       const expectedSecret = env.WEBHOOK_SECRET;
       const auth = request.headers.get("authorization") ?? "";
@@ -628,11 +628,23 @@ export default {
       }
       const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
       if (!body) return Response.json({ ok: false, reason: "invalid_json" }, { status: 400 });
-      const { HandoffService, MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
+      const { HandoffService } = await import("./handoffs/service");
+      const { handoffStoresFor, executeRealHandoff } = await import("./durable-brick-stores");
       const VERIFIED_ORGS = new Set(["org:sunrise-bakery", "org:crescent-sweets", "org:shifa-physio"]);
       const ALLOWED_WORKERS = new Set(["bills-worker", "close-desk", "verifier-worker"]);
-      const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
-      const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
+      const claimedOrg = String((body.tenant as Record<string, unknown> | undefined)?.orgId ?? "");
+      const { store, tasks, durable } = await handoffStoresFor(env as unknown as Record<string, unknown>, claimedOrg || "global");
+      // Seed task when caller sends initial seedTask (or first handoff for an existing verified org)
+      if (body.seedTask && typeof body.seedTask === "object") {
+        const st = body.seedTask as Record<string, unknown>;
+        await tasks.put(String(st.taskId ?? body.taskId), {
+          taskId: String(st.taskId ?? body.taskId),
+          orgId: String(st.orgId ?? claimedOrg),
+          recordRevision: String(st.recordRevision ?? body.recordRevision ?? "rev-1"),
+          ownerWorker: String(st.ownerWorker ?? body.fromWorker ?? "bills-worker"),
+          budgetRemainingUsd: Number(st.budgetRemainingUsd ?? 1),
+        });
+      }
       const svc = new HandoffService(
         store,
         tasks,
@@ -647,12 +659,15 @@ export default {
         const sent = await svc.send(body as never, { knownWorkers: [...ALLOWED_WORKERS] });
         const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
         const received = await svc.receive(body as never, {
-          expectedOrgId: existingTask?.orgId ?? (VERIFIED_ORGS.has(String((body.tenant as any)?.orgId ?? "")) ? String((body.tenant as any).orgId) : "__UNVERIFIED_ORG__"),
+          expectedOrgId: existingTask?.orgId ?? (VERIFIED_ORGS.has(claimedOrg) ? claimedOrg : "__UNVERIFIED_ORG__"),
           receiverWorker: String(body.toWorker ?? ""),
           currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
-          execute: async () => ({ ok: true, result: { checklist_updated: true } }),
+          execute: (h) => executeRealHandoff(h, tasks),
         });
-        return Response.json({ ok: true, sent: sent.record.status, received }, { status: 200 });
+        return Response.json(
+          { ok: true, durable, sent: sent.record.status, received, task: body.taskId ? await tasks.get(String(body.taskId)) : null },
+          { status: 200 },
+        );
       } catch (err) {
         return Response.json({ ok: false, reason: err instanceof Error ? err.message : "handoff_failed" }, { status: 400 });
       }
@@ -1407,14 +1422,8 @@ export default {
           expectedOrgId: (orgId) => existingTask?.orgId ?? (VERIFIED_ORGS.has(orgId) ? orgId : "__UNVERIFIED_ORG__"),
           currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
           execute: async (handoff) => {
-            // Real receiver action: record checklist/progress on the task record (not a no-op stub).
-            await tasks.put(handoff.taskId, {
-              status: `handoff:${handoff.toWorker}:completed`,
-              ownerWorker: handoff.toWorker,
-              recordRevision: handoff.recordRevision,
-              orgId: handoff.tenant.orgId,
-            });
-            return { ok: true, result: { checklist_updated: true, taskId: handoff.taskId, toWorker: handoff.toWorker } };
+            const { executeRealHandoff } = await import("./durable-brick-stores");
+            return executeRealHandoff(handoff, tasks);
           },
           deadLetterAfter: 3,
         });

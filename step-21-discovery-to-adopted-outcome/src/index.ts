@@ -662,6 +662,13 @@ export default {
       }
     }
     if (url.pathname === "/api/stop/status" && request.method === "GET") {
+      const secret =
+        request.headers.get("x-admin-secret") ??
+        (request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "");
+      const expected = env.WEBHOOK_SECRET ?? "";
+      if (!expected || secret !== expected) {
+        return Response.json({ ok: false, reason: "unauthorized" }, { status: 401 });
+      }
       const { liveStopService, ensureStopStore } = await import("./live-bricks");
       await ensureStopStore(env as unknown as Record<string, unknown>);
       const companyId = url.searchParams.get("companyId") ?? "";
@@ -1406,19 +1413,19 @@ export default {
     await ensureStopStore(envRecord);
     for (const message of batch.messages) {
       const body: any = message.body;
-      // Step 16-20: handoff queue messages routed with real authorization, verified tenant, and stop switch.
+      // Step 16-20: handoff queue messages routed with durable store, real authorization, verified tenant, and stop switch.
       if (body && body.version === "handoff.v1" && body.handoffId && body.toWorker) {
         const { handleHandoffQueueBatch } = await import("./handoffs/queue-consumer");
-        const { MemoryHandoffStore, MemoryTaskStore } = await import("./handoffs/service");
-        const store = (globalThis as any).__handoffStore ??= new MemoryHandoffStore();
-        const tasks = (globalThis as any).__handoffTaskStore ??= new MemoryTaskStore();
+        const { handoffStoresFor, executeRealHandoff } = await import("./durable-brick-stores");
+        const claimedOrg = typeof body.tenant?.orgId === "string" ? body.tenant.orgId : "global";
+        const { store, tasks } = await handoffStoresFor(envRecord, claimedOrg);
         const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
         await handleHandoffQueueBatch({ messages: [message as any] }, {
           store, tasks,
           authorize: (h) => authorizeLiveHandoff(h, envRecord),
           expectedOrgId: (orgId) => resolveVerifiedHandoffOrg(orgId, existingTask?.orgId),
           currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
-          execute: async () => ({ ok: true, result: { checklist_updated: true } }),
+          execute: (h) => executeRealHandoff(h, tasks),
           deadLetterAfter: 3,
         });
         continue;
