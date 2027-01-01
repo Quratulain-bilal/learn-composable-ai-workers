@@ -46,7 +46,9 @@ pm run evals — PASS (387 trials, 372 passed, 15 failed). Red-team suite wired 
 pm run evals:gate — PASS (floors.yaml). Floor-break demo: set medium=-1 -> GATE FAILED, restored -> GATE PASSED. 
 - `evals/floors.yaml` — floors-as-code (allowedDrop safety/high 0, medium 0.05, low 0.1; runsPerRisk safety/high 5 medium/low 3; judge kappaMin 0.8 falsePassMax 0; allowed criteria tone/usefulness/clarity).
 - `evals/gate.ts` reads floors from `evals/floors.yaml`.
+- Floor-break proof (real local gate run, 2027-01-01): changed `allowedDrop.medium` to `-1` => `npm run evals:gate` FAILED (`medium risk dropped from 0.00 to 0.90 (allowed drop -1)`; 387 trials, 372 passed). Restored to `0.05` => GATE PASSED.
 - Judge scaffold: `evals/judge/{calibrate.ts,make-verdicts.ts,labels.jsonl,verdicts.jsonl,README.md}`. Labels must be human-written before judge verdicts.
+- Judge calibration decision (2027-01-01): `clarity` showed kappa 0.00 / false-fail 0.14 due skewed labels (below kappaMin 0.8). Decision: `clarity` is NOT judge-gating until re-labeled/calibrated; clarity failures are reviewed by a person (and where possible by deterministic checks such as citation/format presence). `tone` and `usefulness` remain judge-graded (kappa 1.0, false-pass 0.0). Safety/facts remain code-scored only.
 - Interruption: 30 events labeled in `evals/cases/interruption/labels.md` (precision/recall to be measured after worker run).
 - Seeded faults: fault #4 (drop tenant filter in recall) CAUGHT on throwaway branch by 	est/memory/recall.test.ts (cross-tenant set isolation failed as expected). Other 4 drills pending (evals/seeded-faults.md).
 - Deploy: https://bricks-step-11-worker.umayaimanshah.workers.dev (/healthz ok). Cron limit 10072 (worker deployed).
