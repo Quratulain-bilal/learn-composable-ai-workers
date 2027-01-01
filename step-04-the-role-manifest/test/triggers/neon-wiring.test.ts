@@ -82,23 +82,26 @@ describe("NeonLeaseStore", () => {
 
 describe("neonTenantSql", () => {
   it("passes a statement through when its first parameter is the tenant", async () => {
-    const { sql, calls } = recorder([[], [{ n: 1 }]]);
+    const { sql, calls } = recorder([[], [], [{ n: 1 }], []]);
     const tenant = neonTenantSql(sql);
     const rows = await tenant("org:sunrise-bakery", (query) =>
       query("select count(*) as n from event_keys where org_id = $1", ["org:sunrise-bakery"]),
     );
     expect(rows).toEqual([{ n: 1 }]);
-    expect(calls).toHaveLength(2);
-    expect(calls[0]?.text).toContain("set_config('app.current_company_id'");
-    expect(calls[0]?.params).toEqual(["org:sunrise-bakery"]);
+    expect(calls).toHaveLength(4);
+    expect(calls[0]?.text).toBe("begin");
+    expect(calls[1]?.text).toContain("set_config('app.current_company_id', $1, true)");
+    expect(calls[1]?.params).toEqual(["org:sunrise-bakery"]);
+    expect(calls[3]?.text).toBe("commit");
   });
 
   it("fails closed when a statement arrives unscoped", async () => {
-    const { sql } = recorder([[]]);
+    const { sql, calls } = recorder([[], [], []]);
     const tenant = neonTenantSql(sql);
     await expect(
       tenant("org:sunrise-bakery", (query) => query("delete from tasks", [])),
     ).rejects.toThrow("statement not scoped to the tenant");
+    expect(calls[calls.length - 1]?.text).toBe("rollback");
   });
 
   it("refuses a tenant that is not an org from identity", async () => {

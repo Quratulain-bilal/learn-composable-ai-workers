@@ -18,7 +18,7 @@ npx tsx scripts/outcome-report.ts
 
 ## Decisions
 
-Design-call commit: this decision was recorded as the design call for Step 21 (primary measure + guardrails) before pilot measurement/reporting was treated as final. See `field/OUTCOME-CONTRACT.yaml` (contract) and this section (choice + reason).
+Design-call commit: *Git disclosure (honest):* the Step 21 design call (primary measure + guardrails) was committed after the initial case-pack simulation results were generated in this workspace rather than in an earlier separate commit; git history was not rewritten. See `field/OUTCOME-CONTRACT.yaml` (contract) and this section (choice + reason).
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
