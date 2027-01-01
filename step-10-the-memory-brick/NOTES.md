@@ -1,7 +1,7 @@
 # Step 10 notes: The Memory Brick
 
 Workers: `bricks-step-10-worker` https://bricks-step-10-worker.umayaimanshah.workers.dev (`/healthz` ok). `bricks-step-10-sources` not deployed in this pass. Cron trigger update failed due to Workers Free 5-cron/account limit (code 10072); worker code/workflows deployed.
-Resources: Neon branch `bricks-step-10` (from `bricks-step-09`) — fill in after deploy
+Resources: Neon branch `bricks-step-10` (from `bricks-step-09`); deploy hit Cloudflare free-plan DO namespace limit 10067 (see Evidence)
 Runtime: Pi Durable in a Cloudflare Durable Object (primary); OpenAI Agents SDK adapter present
 Route: On my own
 Hours: in class 0 · at home 10 · total 10
