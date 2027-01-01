@@ -46,7 +46,7 @@ Design-call commit: *Git disclosure (honest):* the Step 21 design call (primary 
 - Real-people role-play (Annie as Sana, Shan as Faraz) was conducted later on 2026-12-31 evening PKT using `field/ROLE-PLAY-CARDS.md`; Claude did not play a stakeholder.
 - Honest sequence: contract/results artifact files carry earlier simulation-package timestamps (2026-12-31T02:00:00Z/02:30:00Z) from the drafted package; the real Annie/Shan role-play happened later that evening PKT. We did not backdate or rewrite artifacts to pretend interviews happened before those timestamps.
 - Role-play evidence was then recorded into DISCOVERY/NOTES/ROLE-PLAY-CONVERSATIONS. The readout video link was added after recording.
-- Zeeshan Shah tested step 20 handover (did not build the worker). Step 21 agent-assisted build was user-directed in this workspace.
+- Zeeshan Shah tested step 20 handover and also gave design/build-direction input (both roles). Step 21 agent-assisted build was user-directed in this workspace with Zeeshan input.
 
 ## Role-play evidence
 - Role-played by real people on case-pack basis (not real Indus Wholesale customers). Participants used the provided role cards (`field/ROLE-PLAY-CARDS.md`); Claude did not play a stakeholder (interviewer/template only).
