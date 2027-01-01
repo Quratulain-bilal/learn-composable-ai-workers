@@ -676,6 +676,60 @@ export default {
       return Response.json({ companyId, workerId, stopped: liveStopService.isStopped(companyId, workerId), held: liveStopService.listHeld(companyId, workerId) });
     }
 
+    // Step 16: authenticated live handoff sender + receiver route backed by Durable Object storage.
+    if (url.pathname === "/api/handoff" && request.method === "POST") {
+      const expectedSecret = env.WEBHOOK_SECRET;
+      const auth = request.headers.get("authorization") ?? "";
+      if (!expectedSecret || auth !== `Bearer ${expectedSecret}`) {
+        return Response.json({ ok: false, reason: "unauthorized" }, { status: 401 });
+      }
+      const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+      if (!body) return Response.json({ ok: false, reason: "invalid_json" }, { status: 400 });
+      const { HandoffService } = await import("./handoffs/service");
+      const { handoffStoresFor, executeRealHandoff } = await import("./durable-brick-stores");
+      const VERIFIED_ORGS = new Set(["org:sunrise-bakery", "org:crescent-sweets", "org:shifa-physio"]);
+      const ALLOWED_WORKERS = new Set(["bills-worker", "close-desk", "verifier-worker"]);
+      const claimedOrg = String((body.tenant as Record<string, unknown> | undefined)?.orgId ?? "");
+      const { store, tasks, durable } = await handoffStoresFor(env as unknown as Record<string, unknown>, claimedOrg || "global");
+      // Seed task when caller sends initial seedTask (or first handoff for an existing verified org)
+      if (body.seedTask && typeof body.seedTask === "object") {
+        const st = body.seedTask as Record<string, unknown>;
+        await tasks.put(String(st.taskId ?? body.taskId), {
+          taskId: String(st.taskId ?? body.taskId),
+          orgId: String(st.orgId ?? claimedOrg),
+          recordRevision: String(st.recordRevision ?? body.recordRevision ?? "rev-1"),
+          ownerWorker: String(st.ownerWorker ?? body.fromWorker ?? "bills-worker"),
+          budgetRemainingUsd: Number(st.budgetRemainingUsd ?? 1),
+        });
+      }
+      const svc = new HandoffService(
+        store,
+        tasks,
+        async (h) => {
+          if (!VERIFIED_ORGS.has(h.tenant.orgId)) return { allow: false, reason: "unverified_tenant" };
+          if (!ALLOWED_WORKERS.has(h.toWorker)) return { allow: false, reason: "unknown_receiver_worker" };
+          return { allow: true };
+        },
+        () => new Date().toISOString(),
+      );
+      try {
+        const sent = await svc.send(body as never, { knownWorkers: [...ALLOWED_WORKERS] });
+        const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
+        const received = await svc.receive(body as never, {
+          expectedOrgId: existingTask?.orgId ?? (VERIFIED_ORGS.has(claimedOrg) ? claimedOrg : "__UNVERIFIED_ORG__"),
+          receiverWorker: String(body.toWorker ?? ""),
+          currentRevision: async (taskId) => (await tasks.get(taskId))?.recordRevision ?? null,
+          execute: (h) => executeRealHandoff(h, tasks),
+        });
+        return Response.json(
+          { ok: true, durable, sent: sent.record.status, received, task: body.taskId ? await tasks.get(String(body.taskId)) : null },
+          { status: 200 },
+        );
+      } catch (err) {
+        return Response.json({ ok: false, reason: err instanceof Error ? err.message : "handoff_failed" }, { status: 400 });
+      }
+    }
+
     // --- OAuth for the MCP connector (the directories' requirement) ---
     if (url.pathname === "/.well-known/oauth-protected-resource") {
       return protectedResourceMetadata(request);
@@ -1202,6 +1256,12 @@ export default {
       }
     }
 
+
+    if (url.pathname === "/api/runtime/run" && request.method === "POST") {
+      const { handleRuntimeRun } = await import("./live-runtime");
+      const res = await handleRuntimeRun(request, env as unknown as Record<string, string | undefined>);
+      if (res) return res;
+    }
     if (request.method === "GET" && url.pathname === "/healthz") {
       return json(200, { ok: true });
     }

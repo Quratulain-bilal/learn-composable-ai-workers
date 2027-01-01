@@ -1199,6 +1199,12 @@ export default {
       }
     }
 
+
+    if (url.pathname === "/api/runtime/run" && request.method === "POST") {
+      const { handleRuntimeRun } = await import("./live-runtime");
+      const res = await handleRuntimeRun(request, env as unknown as Record<string, string | undefined>);
+      if (res) return res;
+    }
     if (request.method === "GET" && url.pathname === "/healthz") {
       return json(200, { ok: true });
     }
