@@ -31,3 +31,12 @@
 - Status: `200`
 - CF-RAY (request id): `a734d6870c8ef9f4-MCT`
 - Body: `{"ok":true}`
+
+
+## Local handoff proof (real code-path run)
+- Date: 2027-01-02
+- Command: `npx tsx _proof16.ts` (temporary local script using real `HandoffService` + `MemoryHandoffStore`/`MemoryTaskStore`; script deleted after run)
+- Request IDs: `requestId=req-local-1`, `handoffId=h-local-1`
+- Result: sent=`completed`, received=`completed`, task revision advanced `rev-1 -> rev-2`, owner `close-desk`
+- Evidence file: `handoff-proof.json`
+- Note: local real service-path proof (not deployed queue injection). Deployed authenticated handoff/queue proof still requires user-run command with secret.

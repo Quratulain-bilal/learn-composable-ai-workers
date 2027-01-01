@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "requestId": "req-local-1",
+  "handoffId": "h-local-1",
+  "sent": "completed",
+  "receivedStatus": "completed",
+  "task": {
+    "taskId": "task-1",
+    "orgId": "org:sunrise-bakery",
+    "recordRevision": "rev-2",
+    "ownerWorker": "close-desk",
+    "budgetRemainingUsd": 1,
+    "status": "done:close.update_from_bills"
+  }
+}
