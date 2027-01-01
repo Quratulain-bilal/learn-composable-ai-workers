@@ -1,6 +1,7 @@
 # Step 18 notes: Earn Autonomy on a Human-Agent Team
 
 Workers: `bricks-step-18-worker` https://bricks-step-18-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-18-sources`). Cron trigger limit 10072 (worker/workflows deployed).
+- 2027-01-01 redeploy: typecheck PASS, deploy PASS, `/healthz` => {"ok":true}. A2A/autonomy wiring fix deployed. Cron schedule limit 10072 unchanged.
 Resources: Worker `bricks-step-18-worker`, `team/ROSTER.yaml`, `autonomy/sunrise-bakery.ledger.yaml`; Neon branch `bricks-step-18`
 Runtime: first = pi-durable (Sunrise Bakery) · second = openai-agents (Crescent Sweets canary)
 Route: On my own
