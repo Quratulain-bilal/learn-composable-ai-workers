@@ -702,14 +702,11 @@ export default {
           budgetRemainingUsd: Number(st.budgetRemainingUsd ?? 1),
         });
       }
+      const { authorizeLiveHandoff } = await import("./live-bricks");
       const svc = new HandoffService(
         store,
         tasks,
-        async (h) => {
-          if (!VERIFIED_ORGS.has(h.tenant.orgId)) return { allow: false, reason: "unverified_tenant" };
-          if (!ALLOWED_WORKERS.has(h.toWorker)) return { allow: false, reason: "unknown_receiver_worker" };
-          return { allow: true };
-        },
+        (h) => authorizeLiveHandoff(h as never, env as unknown as Record<string, unknown>),
         () => new Date().toISOString(),
       );
       try {
