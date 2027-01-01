@@ -82,13 +82,15 @@ describe("NeonLeaseStore", () => {
 
 describe("neonTenantSql", () => {
   it("passes a statement through when its first parameter is the tenant", async () => {
-    const { sql, calls } = recorder([[{ n: 1 }]]);
+    const { sql, calls } = recorder([[], [{ n: 1 }]]);
     const tenant = neonTenantSql(sql);
     const rows = await tenant("org:sunrise-bakery", (query) =>
       query("select count(*) as n from event_keys where org_id = $1", ["org:sunrise-bakery"]),
     );
     expect(rows).toEqual([{ n: 1 }]);
-    expect(calls).toHaveLength(1);
+    expect(calls).toHaveLength(2);
+    expect(calls[0]?.text).toContain("set_config('app.current_company_id'");
+    expect(calls[0]?.params).toEqual(["org:sunrise-bakery"]);
   });
 
   it("fails closed when a statement arrives unscoped", async () => {

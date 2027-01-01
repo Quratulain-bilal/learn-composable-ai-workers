@@ -11,9 +11,16 @@
 import { assertTenant, type TenantQuery, type TenantSql } from "./tenant-sql.ts";
 import type { SqlQuery } from "../dsor/adapters/native-neon";
 
+/** Real helper: set the tenant GUC for RLS policies (`app.current_company_id`). */
+export async function setTenantConfig(sql: SqlQuery, orgId: string): Promise<void> {
+  assertTenant(orgId);
+  await sql("select set_config('app.current_company_id', $1, false)", [orgId]);
+}
+
 export function neonTenantSql(sql: SqlQuery): TenantSql {
   return async <T>(orgId: string, work: (query: TenantQuery) => Promise<T>): Promise<T> => {
     assertTenant(orgId);
+    await setTenantConfig(sql, orgId);
     const query = (async (text: string, params: unknown[] = []) => {
       if (params[0] !== orgId) {
         throw new Error(
