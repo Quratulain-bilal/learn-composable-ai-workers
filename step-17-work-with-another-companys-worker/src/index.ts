@@ -637,12 +637,23 @@ export default {
       const ALLOWED_WORKERS = new Set(["bills-worker", "close-desk", "verifier-worker"]);
       const claimedOrg = String((body.tenant as Record<string, unknown> | undefined)?.orgId ?? "");
       const { store, tasks, durable } = await handoffStoresFor(env as unknown as Record<string, unknown>, claimedOrg || "global");
-      // Seed task when caller sends initial seedTask (or first handoff for an existing verified org)
-      if (body.seedTask && typeof body.seedTask === "object") {
+      const taskId = typeof body.taskId === "string" ? body.taskId : "";
+      const existingTaskBefore = taskId ? await tasks.get(taskId) : null;
+      // Seed task only once (first handoff). Never overwrite an existing task record,
+      // otherwise a caller could reset recordRevision and bypass stale-revision checks.
+      if (!existingTaskBefore && body.seedTask && typeof body.seedTask === "object") {
+        if (!VERIFIED_ORGS.has(claimedOrg)) {
+          return Response.json({ ok: false, reason: "unverified_tenant" }, { status: 403 });
+        }
         const st = body.seedTask as Record<string, unknown>;
-        await tasks.put(String(st.taskId ?? body.taskId), {
-          taskId: String(st.taskId ?? body.taskId),
-          orgId: String(st.orgId ?? claimedOrg),
+        const seedTaskId = String(st.taskId ?? taskId);
+        const seedOrg = String(st.orgId ?? claimedOrg);
+        if (!taskId || seedTaskId !== taskId || seedOrg !== claimedOrg) {
+          return Response.json({ ok: false, reason: "seed_task_mismatch" }, { status: 400 });
+        }
+        await tasks.put(seedTaskId, {
+          taskId: seedTaskId,
+          orgId: claimedOrg,
           recordRevision: String(st.recordRevision ?? body.recordRevision ?? "rev-1"),
           ownerWorker: String(st.ownerWorker ?? body.fromWorker ?? "bills-worker"),
           budgetRemainingUsd: Number(st.budgetRemainingUsd ?? 1),
@@ -660,7 +671,7 @@ export default {
       );
       try {
         const sent = await svc.send(body as never, { knownWorkers: [...ALLOWED_WORKERS] });
-        const existingTask = body.taskId ? await tasks.get(String(body.taskId)) : null;
+        const existingTask = taskId ? await tasks.get(taskId) : existingTaskBefore;
         const received = await svc.receive(body as never, {
           expectedOrgId: existingTask?.orgId ?? (VERIFIED_ORGS.has(claimedOrg) ? claimedOrg : "__UNVERIFIED_ORG__"),
           receiverWorker: String(body.toWorker ?? ""),
