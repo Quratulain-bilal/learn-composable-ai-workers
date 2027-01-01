@@ -1,6 +1,7 @@
 # Step 17 notes: Work with Another Company's Worker
 
-Workers: `bricks-step-17-worker` https://bricks-step-17-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-17-sources`). Cron trigger limit 10072 (worker/workflows deployed). Simulation evidence only.
+Workers: `bricks-step-17-worker` https://bricks-step-17-worker.annashah.workers.dev (`/healthz` ok; sources config: `bricks-step-17-sources`). Cron trigger limit 10072 (worker/workflows deployed).
+- 2027-01-01 redeploy: typecheck PASS, deploy PASS, `/healthz` => {"ok":true}. A2A wiring/security fix deployed. Cron schedule limit 10072 unchanged. Simulation evidence only.
 Resources: Worker `bricks-step-17-worker`, stand-in partner `metroflour-agent` (simulation); Neon branch `bricks-step-17`
 Runtime: first = pi-durable (Sunrise Bakery) · second = openai-agents (Crescent Sweets canary)
 Route: On my own
