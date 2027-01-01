@@ -1370,7 +1370,10 @@ export default {
     if (controller.cron === "0 8 * * 1") {
       const stopped = parseCompanies(env.CLOSE_COMPANIES).filter((c) => isStopped(c.companyId, "outreach-worker"));
       if (stopped.length > 0) {
-        console.log("outreach cron skipped (stop switch)", stopped.map((c) => c.companyId).join(","));
+        for (const c of stopped) {
+          await liveStopService.intakeWake({ id: `cron:outreach:${c.companyId}:${now.toISOString().slice(0, 10)}`, companyId: c.companyId, workerId: "outreach-worker", kind: "schedule", at: now.toISOString(), summary: "weekly outreach draft (held by stop switch)" });
+        }
+        console.log("outreach cron held (stop switch)", stopped.map((c) => c.companyId).join(","));
         return;
       }
       if (env.OUTREACH_STORE) {
@@ -1390,13 +1393,12 @@ export default {
     // memory â€” the expert approves that, separately.
     if (controller.cron === "0 9 * * 1") {
       if (!env.DREAM) return;
-      const companies = parseCompanies(env.CLOSE_COMPANIES).filter((c) => {
-        if (isStopped(c.companyId, "bills-worker")) {
-          console.log("dream cron skipped (stop switch)", c.companyId);
-          return false;
-        }
-        return true;
-      });
+      const companiesAll = parseCompanies(env.CLOSE_COMPANIES);
+      for (const c of companiesAll.filter((c) => isStopped(c.companyId, "bills-worker"))) {
+        await liveStopService.intakeWake({ id: `cron:dream:${c.companyId}:${now.toISOString().slice(0, 10)}`, companyId: c.companyId, workerId: "bills-worker", kind: "schedule", at: now.toISOString(), summary: "weekly dream (held by stop switch)" });
+        console.log("dream cron held (stop switch)", c.companyId);
+      }
+      const companies = companiesAll.filter((c) => !isStopped(c.companyId, "bills-worker"));
       const day = now.toISOString().slice(0, 10).replace(/-/g, "");
       let started = 0;
       for (const c of companies) {
@@ -1429,21 +1431,20 @@ export default {
     if (companies.length === 0) return;
     // Paid check before a process start (step 37): a company without an
     // active plan is skipped, reads are unaffected.
-    const allowed = companies.filter((c) => {
+    const allowed: typeof companies = [];
+    for (const c of companies) {
       if (isStopped(c.companyId, "bills-worker")) {
-        console.log("monthly-close cron skipped (stop switch)", c.companyId);
-        return false;
+        console.log("monthly-close cron held (stop switch)", c.companyId);
+        await liveStopService.intakeWake({ id: `cron:monthly-close:${c.companyId}:${periodFor(now)}`, companyId: c.companyId, workerId: "bills-worker", kind: "schedule", at: now.toISOString(), summary: `monthly close ${periodFor(now)} (held by stop switch)` });
+        continue;
       }
-      const check = checkPaid(
-        planFor(c.companyId),
-        "start_work",
-        env.PLANS_URL ?? DEFAULT_PLANS_URL,
-      );
+      const check = checkPaid(planFor(c.companyId), "start_work", env.PLANS_URL ?? DEFAULT_PLANS_URL);
       if (!check.allowed) {
         console.log("monthly-close cron skipped (plan)", c.companyId);
+        continue;
       }
-      return check.allowed;
-    });
+      allowed.push(c);
+    }
     if (allowed.length === 0) return;
     const result = await runScheduledCloses({
       now,
@@ -1514,5 +1515,6 @@ export default {
     }
   },
 };
+
 
 
