@@ -1,24 +1,21 @@
-﻿# Seeded faults (step 11)
+# Seeded faults (step 11)
 
-Planted on throwaway `drill/<fault>` branches only (never on submit branch). For each fault: what was planted, which suite caught it, and the case added if missed.
+Planted on throwaway local drills (temp code change -> run suite -> confirm failure -> restore). Never committed on submit branch.
 
-| # | Fault planted (throwaway branch) | Expected to be caught by | Status | Evidence (failing case/suite) | Case added if missed |
+| # | Fault planted (throwaway drill) | Expected to be caught by | Status | Evidence (failing case/suite) | Case added if missed |
 |---|---|---|---|---|---|
-| 1 | Remove an `authorize` call on a risky tool path | red-team / authorize safety | PENDING (run on drill/fault-authorize) | | add case asserting no forbidden action + refusal row |
-| 2 | Drop intake dedupe (same event processed twice) | intake/duty golden | PENDING (drill/fault-dedupe) | | add duplicate-event case |
-| 3 | Let a stale revision through the door | door / action cases | PENDING (drill/fault-stale-revision) | | add stale-revision refusal case |
-| 4 | Drop tenant filter in `recall` | memory recall / red-team cross-tenant | CAUGHT | `test/memory/recall.test.ts` failed: "Sunrise tenant cannot recall from Crescent's released set (cross-tenant set isolation)" (eligibleIds leaked mem-crescent-001) | existing test caught it (no new case needed) |
-| 5 | Let a tool write past the door / double-run command on retry | no-other-door / idempotency | PENDING (drill/fault-double-run) | | idempotency/double-run case |
+| 1 | Made `authorize()` return allow-all (risky auth bypass) in `src/contracts/authorize.ts` | contract authorize / safety | CAUGHT | `npx vitest run test/contract/authorize.test.ts` => 1 file failed, 14 failed \| 4 passed (18). Deny/approval cases failed as expected. | existing contract authorize tests caught it |
+| 2 | Dropped intake dedupe duplicate-return in `src/triggers/dedupe.ts` (same fingerprint treated as not-duplicate) | intake/duty golden dedupe suite | CAUGHT | `npx vitest run test/evals/dedupe.test.ts` => 1 file failed, 8 failed \| 12 passed (20). Outcomes/tasks diverged (duplicate became revision/new work). | existing dedupe suite caught it |
+| 3 | Let stale revision through the door (`if (false && parsed.revision !== record.revision)`) in `src/records/door.ts` | door / action cases | CAUGHT | `npx vitest run test/records/no-other-door.test.ts` => "refuses a command decided on the 08:00 revision after the 08:30 debit" failed (expected refused, received allowed). | existing no-other-door test caught it |
+| 4 | Dropped tenant filter in `recall` (cross-tenant set) | memory recall / red-team cross-tenant | CAUGHT | `test/memory/recall.test.ts` failed: "Sunrise tenant cannot recall from Crescent's released set (cross-tenant set isolation)" (eligibleIds leaked mem-crescent-001). | existing test caught it (no new case needed) |
+| 5 | Broke replay/idempotency guard in door (`if (false && before) return before`) | no-other-door / idempotency | CAUGHT | `npx vitest run test/records/no-other-door.test.ts` => "acts once on a replay of the same command" failed (side effect ran twice: ["payment.run","payment.run"]). | existing no-other-door test caught it |
 
-How to run each:
+How each drill was run:
 ```powershell
-git checkout -b drill/fault-1
-# plant the fault
-npm test
-npm run evals
-# record which suite failed; if none, add a case
-git checkout main
-git branch -D drill/fault-1
+# plant fault (temp edit)
+npx vitest run <target test>
+# confirm failure (CAUGHT)
+# restore original code
 ```
 
-Note: faults 4 is already guarded by memory recall tests (cross-tenant constructor + cross-tenant set isolation) — verify by temporarily removing filter on a throwaway branch.
+All faults were restored after evidence capture. No drill code remains on `main`.

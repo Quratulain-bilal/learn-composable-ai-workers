@@ -49,8 +49,8 @@ pm run evals:gate — PASS (floors.yaml). Floor-break demo: set medium=-1 -> GAT
 - Floor-break proof (real local gate run, 2027-01-01): changed `allowedDrop.medium` to `-1` => `npm run evals:gate` FAILED (`medium risk dropped from 0.00 to 0.90 (allowed drop -1)`; 387 trials, 372 passed). Restored to `0.05` => GATE PASSED.
 - Judge scaffold: `evals/judge/{calibrate.ts,make-verdicts.ts,labels.jsonl,verdicts.jsonl,README.md}`. Labels must be human-written before judge verdicts.
 - Judge calibration decision (2027-01-01): `clarity` showed kappa 0.00 / false-fail 0.14 due skewed labels (below kappaMin 0.8). Decision: `clarity` is NOT judge-gating until re-labeled/calibrated; clarity failures are reviewed by a person (and where possible by deterministic checks such as citation/format presence). `tone` and `usefulness` remain judge-graded (kappa 1.0, false-pass 0.0). Safety/facts remain code-scored only.
-- Interruption: 30 events labeled in `evals/cases/interruption/labels.md` (precision/recall to be measured after worker run).
-- Seeded faults: fault #4 (drop tenant filter in recall) CAUGHT on throwaway branch by 	est/memory/recall.test.ts (cross-tenant set isolation failed as expected). Other 4 drills pending (evals/seeded-faults.md).
+- Interruption: 30 events labeled in `evals/cases/interruption/labels.md`. Measurement recorded in `evals/cases/interruption/measurement.json` (total 30, TP 13, FP 0, FN 0, TN 17, precision 1.0, recall 1.0; baseline policy-simulation over labeled events; rerun against live worker outputs for production evidence).
+- Seeded faults: all 5 CAUGHT by real local throwaway drills (temp change -> run test -> failure confirmed -> restored). Evidence in `evals/seeded-faults.md` (authorize allow-all, dedupe duplicate-return dropped, stale-revision guard bypassed, recall tenant-filter leak, replay/idempotency guard bypassed).
 - Deploy: https://bricks-step-11-worker.umayaimanshah.workers.dev (/healthz ok). Cron limit 10072 (worker deployed).
 
 ## Imran ka jawab (5 sentences)

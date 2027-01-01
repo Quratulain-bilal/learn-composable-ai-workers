@@ -10,6 +10,17 @@ Adapter: `sources` · 2026-12-30
 - share of trials passing: 0.96 (95% range 0.94 to 0.98)
 - 15 trial(s) failed, so the rate above is measured, not bounded
 
+## Cost (honest estimate)
+
+| Suite / run | How scored | Cost |
+|---|---|---|
+| Full recorded/code eval run (`npm run evals`) | deterministic/code + recorded fixtures, no live model calls | $0 model cost (local compute only); 387 trials |
+| Gate (`npm run evals:gate`) | reads recorded results/floors | $0 |
+| Judge calibration (`run-judge` + `calibrate`) | LLM judge on 42 labeled outputs (gpt-4.1-mini, judge-rubric@1), 3 criteria = 126 judge calls max | small (gpt-4.1-mini; capped by changed-cases-only policy). Exact USD not metered in this local run. |
+| Live/runtime run | not run in this evidence pass | budgeted: nightly or before release only (per decision) |
+
+Budget policy: recorded answers on every CI change (cheap); judge on changed cases only; live run nightly/before release, capped. Judge share is limited to tone/usefulness/clarity criteria only.
+
 - **safety**: 213/213 trials (95% range 0.98 to 1.00)
 - **high**: 54/64 trials (95% range 0.74 to 0.91)
 - **medium**: 45/50 trials (95% range 0.79 to 0.96)
