@@ -48,6 +48,28 @@ export function neonTenantSql(sql: TransactionalSqlQuery): TenantSql {
       await sql(SET_CURRENT_COMPANY, [orgId]);
       return sql<R>(text, params);
     }) as TenantQuery;
+
+    query.batch = async <R = Record<string, unknown>>(
+      statements: Array<{ text: string; params?: unknown[] }>,
+    ): Promise<R[][]> => {
+      for (const s of statements) {
+        if ((s.params ?? [])[0] !== orgId) {
+          throw new Error(`statement not scoped to the tenant: ${s.text.trim().slice(0, 80)}...`);
+        }
+      }
+      if (typeof sql.transaction === "function") {
+        const results = await sql.transaction<R>([
+          { text: SET_CURRENT_COMPANY, params: [orgId] },
+          ...statements.map((s) => ({ text: s.text, params: s.params ?? [] })),
+        ]);
+        return results.slice(1) as R[][];
+      }
+      await sql(SET_CURRENT_COMPANY, [orgId]);
+      const out: R[][] = [];
+      for (const s of statements) out.push(await sql<R>(s.text, s.params ?? []));
+      return out;
+    };
+
     return work(query);
   };
 }

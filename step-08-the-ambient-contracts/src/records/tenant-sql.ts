@@ -6,10 +6,15 @@
  * the model can choose.
  */
 
-export type TenantQuery = <T = Record<string, unknown>>(
+export type TenantQuery = (<T = Record<string, unknown>>(
   text: string,
   params?: unknown[],
-) => Promise<T[]>;
+) => Promise<T[]>) & {
+  /** Run multiple statements in one atomic DB transaction (same tenant). */
+  batch?<T = Record<string, unknown>>(
+    statements: Array<{ text: string; params?: unknown[] }>,
+  ): Promise<T[][]>;
+};
 
 export type TenantSql = <T>(
   orgId: string,
@@ -48,6 +53,15 @@ export function memoryTenantSql(handler: TenantHandler): TenantSql {
         if (current !== orgId) throw new Error("the tenant changed inside one transaction");
         return handler(orgId, text, params);
       }) as TenantQuery;
+      query.batch = async <T = Record<string, unknown>>(
+        statements: Array<{ text: string; params?: unknown[] }>,
+      ): Promise<T[][]> => {
+        const out: T[][] = [];
+        for (const s of statements) {
+          out.push((await query<T>(s.text, s.params ?? [])) as T[]);
+        }
+        return out;
+      };
       return await work(query);
     } finally {
       current = previous;
