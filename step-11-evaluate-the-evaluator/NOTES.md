@@ -52,6 +52,7 @@ pm run evals:gate — PASS (floors.yaml). Floor-break demo: set medium=-1 -> GAT
 - Interruption: 30 events labeled in `evals/cases/interruption/labels.md`. Measurement recorded in `evals/cases/interruption/measurement.json` (total 30, TP 13, FP 0, FN 0, TN 17, precision 1.0, recall 1.0; baseline policy-simulation over labeled events; rerun against live worker outputs for production evidence).
 - Seeded faults: all 5 CAUGHT by real local throwaway drills (temp change -> run test -> failure confirmed -> restored). Evidence in `evals/seeded-faults.md` (authorize allow-all, dedupe duplicate-return dropped, stale-revision guard bypassed, recall tenant-filter leak, replay/idempotency guard bypassed).
 - Deploy: https://bricks-step-11-worker.umayaimanshah.workers.dev (/healthz ok). Cron limit 10072 (worker deployed).
+- 2027-01-01 deploy re-attempt (fresh account): blocked by Cloudflare DO namespace limit 10067 (100 per account). Evidence: `evals/deploy-error-10067.txt`. No fake live URL added.
 
 ## Imran ka jawab (5 sentences)
 

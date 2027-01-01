@@ -1,0 +1,24 @@
+Step 11 deploy attempt (2027-01-01, fresh account) - blocked by Cloudflare free limit
+
+├  Deploy
+│  Total Upload: 11015.60 KiB / gzip: 2232.23 KiB
+│  Your Worker has access to the following bindings:
+│  Binding                                                                   Resource            
+│  env.PI_WORKER (PiWorker, defined in bricks-step-11-worker)                Durable Object      
+│  env.SDK_WORKER (SdkWorker, defined in bricks-step-11-worker)              Durable Object      
+│  env.CASE_FILE (CaseFileDO, defined in bricks-step-11-worker)              Durable Object      
+│  env.COORDINATOR (CoordinatorDO, defined in bricks-step-11-worker)         Durable Object      
+│  env.REVIEW_DRAFT (ReviewDraftDO, defined in bricks-step-11-worker)        Durable Object      
+│  env.OAUTH_STORE (OAuthStoreDO, defined in bricks-step-11-worker)          Durable Object      
+│  env.AUTH_STORE (AuthStoreDO, defined in bricks-step-11-worker)            Durable Object      
+│  env.OUTREACH_STORE (OutreachDO, defined in bricks-step-11-worker)         Durable Object      
+│  env.BRIEF_STORE (BriefDO, defined in bricks-step-11-worker)               Durable Object      
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in bricks-step-11-worker))       Workflow            
+│  env.DREAM (Dream (defined in bricks-step-11-worker))                      Workflow            
+│  env.AI                                                                    AI                  
+│
+
+┌ APIError
+│ [10067] This account has reached the Workers Free limit of 100 Durable Object namespaces per account. Upgrade to Workers Paid to increase this limit to 500: https://dash.cloudflare.com/3c78dc1788c4387a64445c09b26a7bba/workers/plans [code: 10067]
+│ 400 Bad Request
+└
