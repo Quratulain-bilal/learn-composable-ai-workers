@@ -23,3 +23,11 @@
 | `npx vitest run tests/handoff/contract.test.ts tests/handoff/service.test.ts tests/handoff/cases.test.ts` | PASS (22/22 across 3 files, 11 handoff suite cases) |
 | `node --experimental-strip-types scripts/check-architecture.ts . --fail` | PASS (exit 0, 0 boundary crossings) |
 | Cloudflare Queues provisioned | `bricks-step-16-handoffs` + DLQ `bricks-step-16-handoffs-dlq` attached to `bricks-step-16-worker` |
+
+
+## Live probe (real)
+- Date: 2027-01-02 (real HTTP probe)
+- Request: `GET https://bricks-step-16-worker.annashah.workers.dev/healthz`
+- Status: `200`
+- CF-RAY (request id): `a734d6870c8ef9f4-MCT`
+- Body: `{"ok":true}`

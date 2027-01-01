@@ -20,3 +20,11 @@
 | `node --experimental-strip-types scripts/check-architecture.ts . --fail` | PASS (exit 0, 0 boundary crossings) |
 | `scripts/check-adapter-diff.sh` | PASS (0 unplanned files changed outside adapter) |
 | `npm run evals` | PASS |
+
+
+## Live probe (real)
+- Date: 2027-01-02 (real HTTP probe)
+- Request: `GET https://bricks-step-13-worker.umayaimanshah.workers.dev/healthz`
+- Status: `200`
+- CF-RAY (request id): `a734d6808a7fd1e8-MCT`
+- Body: `{"ok":true}`

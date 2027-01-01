@@ -17,3 +17,11 @@
 | `npx vitest run tests/runtime/port.test.ts tests/runtime/model-port.test.ts` | PASS (2 files, 14 tests) |
 | `node --experimental-strip-types scripts/check-architecture.ts . --fail` | PASS (exit 0, 0 boundary crossings) |
 | `evals/cases/adapter-conformance/` & `evals/cases/model-port/` | Present and schema-valid |
+
+
+## Live probe (real)
+- Date: 2027-01-02 (real HTTP probe)
+- Request: `GET https://bricks-step-12-worker.umayaimanshah.workers.dev/healthz`
+- Status: `200`
+- CF-RAY (request id): `a734d67dcfc3d1f8-MCT`
+- Body: `{"ok":true}`

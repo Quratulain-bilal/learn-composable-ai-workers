@@ -17,3 +17,11 @@
 | `node --experimental-strip-types scripts/check-architecture.ts . --fail` | PASS (exit 0, 0 boundary crossings) |
 | `npx vitest run tests/field/field.test.ts` | PASS (7/7) |
 | `npx tsx scripts/outcome-report.ts` | PASS (wrote `field/RESULTS.md`, verdict `REVISE`) |
+
+
+## Live probe (real)
+- Date: 2027-01-02 (real HTTP probe)
+- Request: `GET https://bricks-step-21-worker.annashah.workers.dev/healthz`
+- Status: `200`
+- CF-RAY (request id): `a734d68b2cc7d1d4-MCT`
+- Body: `{"ok":true}`
