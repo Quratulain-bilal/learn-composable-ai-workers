@@ -1,0 +1,29 @@
+{
+  "afterStop": {
+    "allow": false,
+    "reason": "stopped:handoff:verify",
+    "stopped": true
+  },
+  "wake": {
+    "accepted": false,
+    "held": true,
+    "reason": "worker_stopped"
+  },
+  "heldCount": 1,
+  "held": [
+    {
+      "id": "wake-1",
+      "companyId": "org:sunrise-bakery",
+      "workerId": "bills-worker",
+      "kind": "handoff",
+      "at": "2027-01-02T00:02:00Z",
+      "summary": "held handoff verify"
+    }
+  ],
+  "resumedHeld": 1,
+  "afterResume": {
+    "allow": true,
+    "reason": "running",
+    "stopped": false
+  }
+}

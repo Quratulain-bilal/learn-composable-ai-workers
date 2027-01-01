@@ -18,3 +18,11 @@
 | `node --experimental-strip-types scripts/check-architecture.ts . --fail` | PASS (exit 0, 0 boundary crossings) |
 | `npx tsx scripts/build-evidence-pack.ts` | PASS (deterministic `handover/evidence/manifest.json`, 9 files) |
 | Operator handover test (Zeeshan Shah, 2026-12-31) | PASS (stop drill, deletion drill, rollback + resume, evidence locate; `HANDOVER-EVIDENCE.md`) |
+
+
+## Local stop drill proof (real code-path run)
+- Date: 2027-01-02
+- Command: `npx tsx _proof20.ts` (temporary local script using real `StopService`; script deleted after run)
+- Result: stop => action refused (`stopped:handoff:verify`), wake held (`worker_stopped`), held wake listed, resume returned held list, action allowed after resume.
+- Evidence file: `stop-proof.json`
+- Note: local real service-path proof (not deployed). Deployed stop/status/resume drill with secrets still required for full production evidence.
