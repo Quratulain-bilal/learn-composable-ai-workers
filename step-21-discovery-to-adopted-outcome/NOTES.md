@@ -26,6 +26,8 @@ Design-call commit: *Git disclosure (honest):* the Step 21 design call (primary 
 
 ## Evidence
 
+- Design call was made before implementation (recorded earlier; commit evidence in git history).
+
 ### Fresh verification (2026-12-31, local)
 - Security fixes deployed: server-side commerce webhook HMAC verification (no caller-supplied signatureValid trust) + A2A real secret resolved from env (no public secretRef literal).
 - `npm run typecheck` / targeted tests were run in step 20/21 during fix; step 21 commerce+partner suites passed after patch.
