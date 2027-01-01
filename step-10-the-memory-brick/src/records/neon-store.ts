@@ -318,12 +318,41 @@ export class NeonRecordStore implements RecordStore {
   }
 
   async saveAlert(input: SaveAlertInput): Promise<SaveAlertResult> {
-    // One transaction for the whole alert: the task (opened or revised), its
-    // revision, the draft and the inbox entry commit together or not at all.
+    // Atomic per-branch: all writes for the alert commit together in one DB
+    // transaction (Neon HTTP batch) or not at all.
     return this.run(input.draft.orgId, async (query) => {
-      let created = false;
-      let taskRow: Row | undefined;
-      let revisionRow: Row | undefined;
+      const draft = input.draft;
+      const entry = input.entry;
+      const draftInboxTail = [
+        {
+          text: `insert into drafts
+           (org_id, draft_id, task_id, revision, recipient, body, status, created_at, updated_at)
+         values ($1, $2, $3, $4, $5, $6, $7, $8::timestamptz, $9::timestamptz)
+         on conflict (org_id, task_id, revision) do nothing`,
+          params: [draft.orgId, draft.draftId, draft.taskId, draft.revision, draft.recipient, draft.body, draft.status, draft.createdAt, draft.updatedAt],
+        },
+        {
+          text: `insert into inbox_entries (org_id, entry_id, task_id, revision, created_at)
+         values ($1, $2, $3, $4, $5::timestamptz)
+         on conflict (org_id, task_id, revision) do nothing`,
+          params: [entry.orgId, entry.entryId, entry.taskId, entry.revision, entry.createdAt],
+        },
+        {
+          text: `select ${DRAFT_COLUMNS} from drafts where org_id = $1 and task_id = $2 and revision = $3`,
+          params: [draft.orgId, draft.taskId, draft.revision],
+        },
+        {
+          text: `select org_id, entry_id, task_id, revision, created_at from inbox_entries where org_id = $1 and task_id = $2 and revision = $3`,
+          params: [entry.orgId, entry.taskId, entry.revision],
+        },
+      ];
+
+      const runBatch = async (statements: Array<{ text: string; params?: unknown[] }>): Promise<Row[][]> => {
+        if (typeof query.batch === "function") return query.batch<Row>(statements);
+        const out: Row[][] = [];
+        for (const st of statements) out.push(await query<Row>(st.text, st.params ?? []));
+        return out;
+      };
 
       if (input.open) {
         const claimed = await query<Row>(
@@ -333,157 +362,82 @@ export class NeonRecordStore implements RecordStore {
            returning task_id`,
           [input.open.orgId, input.open.dutyId, input.open.sourceEventId, input.open.taskId, input.open.at],
         );
+
         if (claimed.length === 0) {
-          const existing = await query<Row>(
-            `select task_id from event_keys
-              where org_id = $1 and duty_id = $2 and source_event_id = $3`,
-            [input.open.orgId, input.open.dutyId, input.open.sourceEventId],
-          );
-          const taskId = existing[0]?.task_id;
-          if (taskId == null) throw new Error("the event key exists without a task");
-          taskRow = (
-            await query<Row>(`select ${TASK_COLUMNS} from tasks where org_id = $1 and task_id = $2`, [
-              input.open.orgId,
-              String(taskId),
-            ])
-          )[0];
-          revisionRow = (
-            await query<Row>(
-              `select ${REVISION_COLUMNS} from task_revisions
-                where org_id = $1 and task_id = $2 order by revision desc limit 1`,
-              [input.open.orgId, String(taskId)],
-            )
-          )[0];
-        } else {
-          created = true;
-          taskRow = (
-            await query<Row>(
-              `insert into tasks
-                 (org_id, task_id, duty_id, duty_version, event_key, status, summary,
-                  opened_at, updated_at, restarts)
-               values ($1, $2, $3, $4, $5, 'awaiting_decision', $6,
-                       $7::timestamptz, $7::timestamptz, 0)
+          const results = await runBatch([
+            { text: `select ${TASK_COLUMNS} from tasks where org_id = $1 and task_id = (select task_id from event_keys where org_id = $1 and duty_id = $2 and source_event_id = $3)`, params: [input.open.orgId, input.open.dutyId, input.open.sourceEventId] },
+            { text: `select ${REVISION_COLUMNS} from task_revisions where org_id = $1 and task_id = (select task_id from event_keys where org_id = $1 and duty_id = $2 and source_event_id = $3) order by revision desc limit 1`, params: [input.open.orgId, input.open.dutyId, input.open.sourceEventId] },
+            ...draftInboxTail,
+          ]);
+          const taskRow = results[0]?.[0];
+          const revisionRow = results[1]?.[0];
+          const drafts = results[4] ?? [];
+          const entries = results[5] ?? [];
+          const savedEntry = entries[0];
+          if (!savedEntry) throw new Error("the inbox insert returned no row");
+          if (!taskRow || !revisionRow) throw new Error("the alert rows were not saved");
+          return { created: false, task: toTask(taskRow), revision: toRevision(revisionRow), draft: toDraft(drafts[0]), entry: { orgId: String(savedEntry.org_id), entryId: String(savedEntry.entry_id), taskId: String(savedEntry.task_id), revision: Number(savedEntry.revision), createdAt: String(savedEntry.created_at) } };
+        }
+
+        const results = await runBatch([
+          {
+            text: `insert into tasks
+                 (org_id, task_id, duty_id, duty_version, event_key, status, summary, opened_at, updated_at, restarts)
+               values ($1, $2, $3, $4, $5, 'awaiting_decision', $6, $7::timestamptz, $7::timestamptz, 0)
                returning ${TASK_COLUMNS}`,
-              [
-                input.open.orgId,
-                input.open.taskId,
-                input.open.dutyId,
-                input.open.dutyVersion,
-                `${input.open.dutyId}|${input.open.sourceEventId}`,
-                input.open.summary,
-                input.open.at,
-              ],
-            )
-          )[0];
-          revisionRow = (
-            await query<Row>(
-              `insert into task_revisions
+            params: [input.open.orgId, input.open.taskId, input.open.dutyId, input.open.dutyVersion, `${input.open.dutyId}|${input.open.sourceEventId}`, input.open.summary, input.open.at],
+          },
+          {
+            text: `insert into task_revisions
                  (org_id, task_id, revision, options, rejected, reason, created_at)
                values ($1, $2, 1, $3::jsonb, $4::jsonb, $5, $6::timestamptz)
                returning ${REVISION_COLUMNS}`,
-              [
-                input.open.orgId,
-                input.open.taskId,
-                JSON.stringify(input.open.options),
-                JSON.stringify(input.open.rejected),
-                input.open.reason,
-                input.open.at,
-              ],
-            )
-          )[0];
-        }
-      } else if (input.revision) {
+            params: [input.open.orgId, input.open.taskId, JSON.stringify(input.open.options), JSON.stringify(input.open.rejected), input.open.reason, input.open.at],
+          },
+          ...draftInboxTail,
+        ]);
+        const taskRow = results[0]?.[0];
+        const revisionRow = results[1]?.[0];
+        const drafts = results[4] ?? [];
+        const entries = results[5] ?? [];
+        const savedEntry = entries[0];
+        if (!savedEntry) throw new Error("the inbox insert returned no row");
+        if (!taskRow || !revisionRow) throw new Error("the alert rows were not saved");
+        return { created: true, task: toTask(taskRow), revision: toRevision(revisionRow), draft: toDraft(drafts[0]), entry: { orgId: String(savedEntry.org_id), entryId: String(savedEntry.entry_id), taskId: String(savedEntry.task_id), revision: Number(savedEntry.revision), createdAt: String(savedEntry.created_at) } };
+      }
+
+      if (input.revision) {
         const rev = input.revision;
         const locked = await query<Row>(
           `select ${TASK_COLUMNS} from tasks where org_id = $1 and task_id = $2 for update`,
           [rev.orgId, rev.taskId],
         );
         if (locked.length === 0) throw new Error("no task with that ID for this tenant");
-        taskRow = locked[0];
-        const next = await query<Row>(
-          `select coalesce(max(revision), 0) + 1 as next from task_revisions
-            where org_id = $1 and task_id = $2`,
-          [rev.orgId, rev.taskId],
-        );
-        const number = Number(next[0]?.next ?? 1);
-        revisionRow = (
-          await query<Row>(
-            `insert into task_revisions
+        const results = await runBatch([
+          {
+            text: `insert into task_revisions
                (org_id, task_id, revision, options, rejected, draft_id, reason, created_at)
-             values ($1, $2, $3, $4::jsonb, $5::jsonb, $6, $7, $8::timestamptz)
+             values ($1, $2, (select coalesce(max(revision), 0) + 1 from task_revisions where org_id = $1 and task_id = $2), $3::jsonb, $4::jsonb, $5, $6, $7::timestamptz)
              returning ${REVISION_COLUMNS}`,
-            [
-              rev.orgId,
-              rev.taskId,
-              number,
-              JSON.stringify(rev.options),
-              JSON.stringify(rev.rejected),
-              rev.draftId ?? null,
-              rev.reason,
-              rev.at,
-            ],
-          )
-        )[0];
-        await query(
-          `update tasks set status = 'awaiting_decision', updated_at = $3::timestamptz
-            where org_id = $1 and task_id = $2`,
-          [rev.orgId, rev.taskId, rev.at],
-        );
-      } else {
-        throw new Error("saveAlert needs either an open task or a revision");
+            params: [rev.orgId, rev.taskId, JSON.stringify(rev.options), JSON.stringify(rev.rejected), rev.draftId ?? null, rev.reason, rev.at],
+          },
+          {
+            text: `update tasks set status = 'awaiting_decision', updated_at = $3::timestamptz where org_id = $1 and task_id = $2 returning ${TASK_COLUMNS}`,
+            params: [rev.orgId, rev.taskId, rev.at],
+          },
+          ...draftInboxTail,
+        ]);
+        const revisionRow = results[0]?.[0];
+        const taskRow = results[1]?.[0] ?? locked[0];
+        const drafts = results[4] ?? [];
+        const entries = results[5] ?? [];
+        const savedEntry = entries[0];
+        if (!savedEntry) throw new Error("the inbox insert returned no row");
+        if (!taskRow || !revisionRow) throw new Error("the alert rows were not saved");
+        return { created: false, task: toTask(taskRow), revision: toRevision(revisionRow), draft: toDraft(drafts[0]), entry: { orgId: String(savedEntry.org_id), entryId: String(savedEntry.entry_id), taskId: String(savedEntry.task_id), revision: Number(savedEntry.revision), createdAt: String(savedEntry.created_at) } };
       }
 
-      const draft = input.draft;
-      await query(
-        `insert into drafts
-           (org_id, draft_id, task_id, revision, recipient, body, status, created_at, updated_at)
-         values ($1, $2, $3, $4, $5, $6, $7, $8::timestamptz, $9::timestamptz)
-         on conflict (org_id, task_id, revision) do nothing`,
-        [
-          draft.orgId,
-          draft.draftId,
-          draft.taskId,
-          draft.revision,
-          draft.recipient,
-          draft.body,
-          draft.status,
-          draft.createdAt,
-          draft.updatedAt,
-        ],
-      );
-      const entry = input.entry;
-      await query(
-        `insert into inbox_entries (org_id, entry_id, task_id, revision, created_at)
-         values ($1, $2, $3, $4, $5::timestamptz)
-         on conflict (org_id, task_id, revision) do nothing`,
-        [entry.orgId, entry.entryId, entry.taskId, entry.revision, entry.createdAt],
-      );
-      const drafts = await query<Row>(
-        `select ${DRAFT_COLUMNS} from drafts
-          where org_id = $1 and task_id = $2 and revision = $3`,
-        [draft.orgId, draft.taskId, draft.revision],
-      );
-      const entries = await query<Row>(
-        `select org_id, entry_id, task_id, revision, created_at from inbox_entries
-          where org_id = $1 and task_id = $2 and revision = $3`,
-        [entry.orgId, entry.taskId, entry.revision],
-      );
-      const savedEntry = entries[0];
-      if (!savedEntry) throw new Error("the inbox insert returned no row");
-      if (!taskRow || !revisionRow) throw new Error("the alert rows were not saved");
-      return {
-        created,
-        task: toTask(taskRow),
-        revision: toRevision(revisionRow),
-        draft: toDraft(drafts[0]),
-        entry: {
-          orgId: String(savedEntry.org_id),
-          entryId: String(savedEntry.entry_id),
-          taskId: String(savedEntry.task_id),
-          revision: Number(savedEntry.revision),
-          createdAt: String(savedEntry.created_at),
-        },
-      };
+      throw new Error("saveAlert needs either an open task or a revision");
     });
   }
 
