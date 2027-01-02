@@ -1,0 +1,53 @@
+﻿{
+  "totalRight": 70,
+  "totalQuestions": 70,
+  "percent": 100,
+  "misses": [],
+  "domainScores": [
+    {
+      "domain": "1. Bricks, Contracts and the Runtime Seam",
+      "right": 10,
+      "total": 10,
+      "percent": 100
+    },
+    {
+      "domain": "2. Evaluation and the Regression Gate",
+      "right": 11,
+      "total": 11,
+      "percent": 100
+    },
+    {
+      "domain": "3. Tools, Skills, Records and Memory",
+      "right": 10,
+      "total": 10,
+      "percent": 100
+    },
+    {
+      "domain": "4. The Ambient Bricks: Waking, Acting as Itself, Interrupting and Choosing a Model",
+      "right": 10,
+      "total": 10,
+      "percent": 100
+    },
+    {
+      "domain": "5. A Second Runtime, Proof and Choice",
+      "right": 8,
+      "total": 8,
+      "percent": 100
+    },
+    {
+      "domain": "6. Assembling, Equipping and Connecting Workers",
+      "right": 12,
+      "total": 12,
+      "percent": 100
+    },
+    {
+      "domain": "7. Handing a Worker Over and Adopting It",
+      "right": 9,
+      "total": 9,
+      "percent": 100
+    }
+  ],
+  "gateMockA": true,
+  "gateMockB": true,
+  "minDomainPercent": 100
+}
