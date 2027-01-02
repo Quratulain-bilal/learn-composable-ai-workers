@@ -22,6 +22,6 @@
 - Keys rotated/revoked.
 
 ## Handover test
-- Tester: Zeeshan Shah (did not build worker) — simulation/walkthrough based on runbook.
+- Tester: Zeeshan Shah — handover/operator tester (simulation/walkthrough based on runbook). He gave design/build-direction input before build but did not author worker code/commits himself.
 - Tasks: stop worker for one company, find held wakes, resume decision, locate trace.
 - Stuck points/fixes: clarified "list held wakes, nothing runs silently" and explicit deletion proof step (recorded in NOTES).

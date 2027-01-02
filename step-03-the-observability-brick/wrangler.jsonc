@@ -1,0 +1,121 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bricks-step-03-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-21",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "triggers": {
+    "crons": ["0 6 1 * *", "0 7 * * 1", "0 8 * * 1", "0 9 * * 1", "0 3 * * *", "30 2 * * *"]
+  },
+  "queues": {
+    "producers": [
+      { "binding": "SOURCE_EVENTS", "queue": "bricks-step-03-source-events" }
+    ],
+    "consumers": [
+      {
+        "queue": "bricks-step-03-source-events",
+        "max_retries": 3,
+        "dead_letter_queue": "bricks-step-03-source-events-dlq"
+      }
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PI_WORKER",
+        "class_name": "PiWorker"
+      },
+      {
+        "name": "SDK_WORKER",
+        "class_name": "SdkWorker"
+      },
+      {
+        "name": "CASE_FILE",
+        "class_name": "CaseFileDO"
+      },
+      {
+        "name": "COORDINATOR",
+        "class_name": "CoordinatorDO"
+      },
+      {
+        "name": "REVIEW_DRAFT",
+        "class_name": "ReviewDraftDO"
+      },
+      {
+        "name": "OAUTH_STORE",
+        "class_name": "OAuthStoreDO"
+      },
+      {
+        "name": "AUTH_STORE",
+        "class_name": "AuthStoreDO"
+      },
+      {
+        "name": "OUTREACH_STORE",
+        "class_name": "OutreachDO"
+      },
+      {
+        "name": "BRIEF_STORE",
+        "class_name": "BriefDO"
+      },
+      {
+        "name": "DUTY_RUN",
+        "class_name": "DutyRunDO"
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "bricks-step-03-monthly-close",
+      "binding": "MONTHLY_CLOSE",
+      "class_name": "MonthlyClose"
+    },
+    {
+      "name": "bricks-step-03-dream",
+      "binding": "DREAM",
+      "class_name": "Dream"
+    }
+  ],
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PiWorker", "SdkWorker"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["CaseFileDO", "CoordinatorDO"]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["ReviewDraftDO"]
+    },
+    {
+      "tag": "v4",
+      "new_sqlite_classes": ["OAuthStoreDO"]
+    },
+    {
+      "tag": "v5",
+      "new_sqlite_classes": ["OutreachDO"]
+    },
+    {
+      "tag": "v6",
+      "new_sqlite_classes": ["BriefDO"]
+    },
+    {
+      "tag": "v7",
+      "new_sqlite_classes": ["AuthStoreDO"]
+    },
+    {
+      "tag": "v8",
+      "new_sqlite_classes": ["DutyRunDO"]
+    }
+  ]
+}

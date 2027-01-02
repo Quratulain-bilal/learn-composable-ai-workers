@@ -31,7 +31,7 @@ npx tsx scripts/build-evidence-pack.ts
 - Stop switch: `control/stop-switches.yaml`, `src/contracts/stop.ts`, `src/stop/service.ts`. Fail-closed on unreadable registry. Held wakes listed on resume; none run silently.
 - Evidence pack: `scripts/build-evidence-pack.ts` generates `handover/evidence/manifest.json` (deterministic hashes).
 - Handover docs: `handover/TRUST.md`, `handover/risk.md`, `handover/RUNBOOK.md`, `handover/PRICE.md`, `handover/HANDOVER.md`, `DOES-IT-PAY.md` (redone for both workers, both runtimes, inference doubled, break-even, honest verdict), drills in `handover/drills/`.
-- Drills/handover test (real operator run, simulation/staging only): Zeeshan Shah (operator handover tester; also gave design/build-direction input), 2026-12-31 07:50 AM Asia/Karachi.
+- Drills/handover test (real operator run, simulation/staging only): Zeeshan Shah (operator handover tester). He gave design/build-direction input before build but did not author worker code/commits himself. 2026-12-31 07:50 AM Asia/Karachi.
   - `npm run typecheck` PASS (exit 0)
   - `npx vitest run tests/stop/stop.test.ts tests/stop/stop-cases.test.ts` PASS (32/32)
   - `npx tsx scripts/build-evidence-pack.ts` PASS (9 files)
