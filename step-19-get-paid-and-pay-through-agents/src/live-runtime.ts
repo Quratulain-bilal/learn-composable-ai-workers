@@ -21,7 +21,30 @@ class MemoryWaitStore implements TaskWaitStore {
   }
 }
 
-const persistentTaskWaitStore = new MemoryWaitStore();
+class DurableWaitStore implements TaskWaitStore {
+  constructor(private readonly stub: { fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> }) {}
+  async get(taskId: string) {
+    const res = await this.stub.fetch(`https://brick-store/kv?key=${encodeURIComponent(`runtime:${taskId}`)}`);
+    if (!res.ok) return null;
+    const data = (await res.json()) as { value: Record<string, unknown> | null };
+    return data.value ?? null;
+  }
+  async put(taskId: string, patch: Record<string, unknown>) {
+    const cur = (await this.get(taskId)) ?? {};
+    await this.stub.fetch(`https://brick-store/kv?key=${encodeURIComponent(`runtime:${taskId}`)}`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ value: { ...cur, ...patch } }),
+    });
+  }
+}
+
+const fallbackTaskWaitStore = new MemoryWaitStore();
+function waitStoreFor(env: Record<string, unknown>): TaskWaitStore {
+  const ns = env.COORDINATOR as { idFromName(name: string): unknown; get(id: unknown): { fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> } } | undefined;
+  if (ns && typeof ns.idFromName === "function") return new DurableWaitStore(ns.get(ns.idFromName("brick-durable-store")) as any);
+  return fallbackTaskWaitStore;
+}
 
 export async function handleRuntimeRun(
   request: Request,
@@ -60,8 +83,9 @@ export async function handleRuntimeRun(
   });
 
   let parsedOutcome: unknown = null;
+  const taskStore = waitStoreFor(env as unknown as Record<string, unknown>);
   const adapter = adapterFor(manifest, {
-    taskStore: persistentTaskWaitStore,
+    taskStore,
     execute: async (startInput: { taskId: string }) => {
       const mails = mailSearch(tenant, asOf, { query: "" });
       const bankRows = bankTransactions(tenant, asOf, {});
@@ -86,7 +110,7 @@ export async function handleRuntimeRun(
         { role: manifest.worker, schemaId: manifest.output },
       );
       parsedOutcome = outcome.result;
-      await persistentTaskWaitStore.put(startInput.taskId, {
+      await taskStore.put(startInput.taskId, {
         taskId: startInput.taskId,
         tenant,
         duty,
@@ -117,7 +141,7 @@ export async function handleRuntimeRun(
     duty,
     run,
     result: parsedOutcome,
-    taskRecord: await persistentTaskWaitStore.get(taskId),
+    taskRecord: await taskStore.get(taskId),
     eventsCount: events.length,
   });
 }

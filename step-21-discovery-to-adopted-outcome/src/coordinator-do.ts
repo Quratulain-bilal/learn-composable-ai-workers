@@ -114,6 +114,27 @@ export class CoordinatorDO extends DurableObject<CoordinatorDOEnv> {
       const entries = await this.ctx.storage.list({ prefix });
       return Response.json({ values: [...entries.values()] });
     }
+    // Atomic A2A dedupe/rate-limit claim (single DO request = serialized).
+    if (request.method === "POST" && url.pathname === "/kv-claim-a2a") {
+      const body = (await request.json().catch(() => ({}))) as { messageId?: string; companyId?: string; limit?: number; day?: string };
+      const messageId = String(body.messageId ?? "");
+      const companyId = String(body.companyId ?? "");
+      const limit = Number(body.limit ?? 10);
+      const day = String(body.day ?? "");
+      const state = (await this.ctx.storage.get<{ seen: string[]; dailyCount: Record<string, number> }>("partner:a2a-state")) ?? { seen: [], dailyCount: {} };
+      if (messageId && state.seen.includes(messageId)) {
+        return Response.json({ ok: false, reason: "duplicate_message" });
+      }
+      const count = Number(state.dailyCount[companyId] ?? 0);
+      if (companyId && count >= limit) {
+        return Response.json({ ok: false, reason: "rate_limited" });
+      }
+      if (messageId) state.seen = [...state.seen.slice(-999), messageId];
+      if (companyId) state.dailyCount[companyId] = count + 1;
+      if (day) state.dailyCount[`__day__`] = Number(day.replaceAll('-', '')) || state.dailyCount[`__day__`] || 0;
+      await this.ctx.storage.put("partner:a2a-state", state);
+      return Response.json({ ok: true, state });
+    }
     return new Response("not found", { status: 404 });
   }
 }

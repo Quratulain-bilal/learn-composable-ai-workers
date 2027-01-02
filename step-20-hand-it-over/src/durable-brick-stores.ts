@@ -190,3 +190,19 @@ export async function saveDurablePartnerState(
   if (!stub) return;
   await doPut(stub, "partner:a2a-state", state);
 }
+
+
+export async function claimDurablePartnerMessage(
+  env: Record<string, unknown> = {},
+  input: { messageId: string; companyId: string; limit: number; day: string },
+): Promise<{ ok: boolean; reason?: string } | null> {
+  const stub = stubFor(env);
+  if (!stub) return null;
+  const res = await stub.fetch("https://brick-store/kv-claim-a2a", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) return null;
+  return (await res.json()) as { ok: boolean; reason?: string };
+}

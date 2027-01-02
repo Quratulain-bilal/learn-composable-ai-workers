@@ -243,10 +243,22 @@ export async function handleLiveA2A(
     }
     // Resolve partner secrets from env (real secret), not from the public secretRef name.
     // Hydrate and persist seen message IDs and daily counts in Durable Object storage across restarts.
-    const { loadDurablePartnerState, saveDurablePartnerState } = await import("./durable-brick-stores");
+    const { loadDurablePartnerState, saveDurablePartnerState, claimDurablePartnerMessage } = await import("./durable-brick-stores");
     const envObj = env as unknown as Record<string, unknown>;
+    const messageId = String(body.messageId ?? "");
+    // Atomic dedupe/rate-limit claim in DO (prevents concurrent duplicate acceptance).
+    const atomic = await claimDurablePartnerMessage(envObj, { messageId, companyId, limit: 10, day: new Date().toISOString().slice(0,10) });
+    if (atomic && !atomic.ok) {
+      return Response.json({ ok: false, reason: atomic.reason }, { status: 403 });
+    }
     livePartnerService.importState(await loadDurablePartnerState(envObj));
     livePartnerService.setSecrets(partnerSecretsFromEnv(env));
+    // If atomic claim already reserved this message, mirror it locally to avoid double-count/reject.
+    if (atomic?.ok && messageId) {
+      const st = livePartnerService.exportState();
+      if (!st.seen.includes(messageId)) st.seen = [...st.seen, messageId];
+      livePartnerService.importState(st);
+    }
     const res = livePartnerService.receiveInbound(body as never);
     await saveDurablePartnerState(envObj, livePartnerService.exportState());
     return Response.json(res, { status: res.ok ? 200 : 403 });
